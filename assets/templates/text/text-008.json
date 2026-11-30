@@ -1,35 +1,72 @@
 {
  "id": "text-008",
  "kind": "text",
- "name": "Happily Ever After",
- "aspect": 3.4,
+ "name": "The wedding of",
+ "aspect": 2.6,
  "tags": [
-  "chữ viết tay"
+  "tạp chí"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.05,
+    0.0,
+    0.0,
     1,
-    0.9
+    0.16
    ],
-   "text": "Happily Ever After",
+   "text": "THE WEDDING OF",
    "style": {
-    "family": "Ms Madi",
-    "sizeRel": 0.62,
-    "color": "#FF7D8F69",
-    "align": "center",
-    "fitToBox": true
+    "family": "Questrial",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.2,
+    1,
+    0.5
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.32,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": false,
+    "letterSpacingPct": 0,
+    "lineHeight": 1.05
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.78,
+    1,
+    0.16
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

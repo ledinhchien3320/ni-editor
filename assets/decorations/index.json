@@ -1,113 +1,43 @@
 [
  {
-  "id": "divider-01",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-01",
+  "group": "line",
+  "aspect": 20.0
  },
  {
-  "id": "divider-02",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-02",
+  "group": "line",
+  "aspect": 20.0
  },
  {
-  "id": "divider-03",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-03",
+  "group": "line",
+  "aspect": 6.0
  },
  {
-  "id": "divider-04",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-04",
+  "group": "line",
+  "aspect": 20.0
  },
  {
-  "id": "divider-05",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-05",
+  "group": "line",
+  "aspect": 20.0
  },
  {
-  "id": "divider-06",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-06",
+  "group": "line",
+  "aspect": 0.05
  },
  {
-  "id": "divider-07",
-  "group": "divider",
-  "aspect": 10.0
+  "id": "line-07",
+  "group": "line",
+  "aspect": 20.0
  },
  {
-  "id": "divider-08",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-09",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-10",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-11",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-12",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-13",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "divider-14",
-  "group": "divider",
-  "aspect": 10.0
- },
- {
-  "id": "corner-01",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-02",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-03",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-04",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-05",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-06",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-07",
-  "group": "corner",
-  "aspect": 1.0
- },
- {
-  "id": "corner-08",
-  "group": "corner",
-  "aspect": 1.0
+  "id": "line-08",
+  "group": "line",
+  "aspect": 20.0
  },
  {
   "id": "frame-01",
@@ -142,7 +72,7 @@
  {
   "id": "frame-07",
   "group": "frame",
-  "aspect": 0.75
+  "aspect": 1.0
  },
  {
   "id": "frame-08",
@@ -152,166 +82,51 @@
  {
   "id": "frame-09",
   "group": "frame",
-  "aspect": 0.75
- },
- {
-  "id": "floral-01",
-  "group": "floral",
-  "aspect": 2.5
- },
- {
-  "id": "floral-02",
-  "group": "floral",
-  "aspect": 2.5
- },
- {
-  "id": "floral-03",
-  "group": "floral",
-  "aspect": 2.5
- },
- {
-  "id": "floral-04",
-  "group": "floral",
-  "aspect": 0.6667
- },
- {
-  "id": "floral-05",
-  "group": "floral",
-  "aspect": 1.0
- },
- {
-  "id": "floral-06",
-  "group": "floral",
-  "aspect": 2.0
- },
- {
-  "id": "floral-07",
-  "group": "floral",
-  "aspect": 3.0
- },
- {
-  "id": "floral-08",
-  "group": "floral",
-  "aspect": 2.5
- },
- {
-  "id": "floral-09",
-  "group": "floral",
-  "aspect": 1.0
- },
- {
-  "id": "floral-10",
-  "group": "floral",
-  "aspect": 1.0
- },
- {
-  "id": "floral-11",
-  "group": "floral",
-  "aspect": 2.1429
- },
- {
-  "id": "floral-12",
-  "group": "floral",
-  "aspect": 0.4
- },
- {
-  "id": "heart-01",
-  "group": "heart",
-  "aspect": 1.0
- },
- {
-  "id": "heart-02",
-  "group": "heart",
-  "aspect": 1.0
- },
- {
-  "id": "heart-03",
-  "group": "heart",
-  "aspect": 1.6
- },
- {
-  "id": "heart-04",
-  "group": "heart",
-  "aspect": 3.0
- },
- {
-  "id": "heart-05",
-  "group": "heart",
-  "aspect": 1.4
- },
- {
-  "id": "ring-01",
-  "group": "ring",
-  "aspect": 1.6667
- },
- {
-  "id": "ring-02",
-  "group": "ring",
-  "aspect": 1.4286
- },
- {
-  "id": "ring-03",
-  "group": "ring",
-  "aspect": 1.6667
- },
- {
-  "id": "monogram-01",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "monogram-02",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "monogram-03",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "monogram-04",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "monogram-05",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "monogram-06",
-  "group": "monogram",
-  "aspect": 0.8333
- },
- {
-  "id": "monogram-07",
-  "group": "monogram",
-  "aspect": 1.0
- },
- {
-  "id": "sparkle-01",
-  "group": "sparkle",
-  "aspect": 1.0
- },
- {
-  "id": "sparkle-02",
-  "group": "sparkle",
-  "aspect": 1.3333
- },
- {
-  "id": "sparkle-03",
-  "group": "sparkle",
   "aspect": 3.3333
  },
  {
-  "id": "sparkle-04",
-  "group": "sparkle",
+  "id": "frame-10",
+  "group": "frame",
+  "aspect": 0.75
+ },
+ {
+  "id": "frame-11",
+  "group": "frame",
+  "aspect": 3.3333
+ },
+ {
+  "id": "mark-01",
+  "group": "mark",
   "aspect": 1.0
  },
  {
-  "id": "sparkle-05",
-  "group": "sparkle",
-  "aspect": 1.5
+  "id": "mark-02",
+  "group": "mark",
+  "aspect": 1.0
+ },
+ {
+  "id": "mark-03",
+  "group": "mark",
+  "aspect": 1.0
+ },
+ {
+  "id": "mark-04",
+  "group": "mark",
+  "aspect": 4.0
+ },
+ {
+  "id": "mark-05",
+  "group": "mark",
+  "aspect": 0.5
+ },
+ {
+  "id": "mark-06",
+  "group": "mark",
+  "aspect": 1.0
+ },
+ {
+  "id": "mark-07",
+  "group": "mark",
+  "aspect": 1.0
  }
 ]

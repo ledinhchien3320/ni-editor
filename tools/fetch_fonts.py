@@ -61,7 +61,7 @@ def covers(path):
     cmap = TTFont(path, lazy=True).getBestCmap() or {}
     return all(ord(c) in cmap for c in SAMPLE)
 
-def instantiate(src, fn, fam_dir):
+def instantiate(src, fn, fam_dir, regular_only=False):
     """Variable fonts often default to their Thin master; ship static Regular (400) and Bold (700) instead."""
     from fontTools.varLib import instancer
     out = []
@@ -74,6 +74,8 @@ def instantiate(src, fn, fam_dir):
         if "wght" in axes:
             loc["wght"] = max(axes["wght"].minValue, min(axes["wght"].maxValue, weight))
         elif weight == 700:
+            continue
+        if regular_only and weight == 700:
             continue
         for tag, a in axes.items():
             if tag != "wght":
@@ -114,7 +116,10 @@ def main():
                     local.append((fn, dest))
             if not local:
                 print(f"  - {fam}: download failed"); continue
-            if not covers(local[0][1]):
+            cjk = category == "cjk"
+            if cjk:
+                local = local[:1]  # accent fonts: regular weight only, they are large
+            if not cjk and not covers(local[0][1]):
                 rejected.append(local[0][1]); print(f"  - {fam}: thiếu dấu tiếng Việt"); continue
             lic_name = "OFL.txt" if lic == "ofl" else "LICENSE.txt"
             lic_dest = os.path.join(CACHE, lic, slug, lic_name)
@@ -124,10 +129,10 @@ def main():
             os.makedirs(os.path.join(OUT, fam_dir), exist_ok=True)
             rel = []
             for fn, src in local:
-                if not covers(src):
+                if not cjk and not covers(src):
                     continue
                 if "[" in fn:
-                    rel += instantiate(src, fn, fam_dir)
+                    rel += instantiate(src, fn, fam_dir, regular_only=cjk)
                 else:
                     shutil.copy(src, os.path.join(OUT, fam_dir, fn)); rel.append(f"{fam_dir}/{fn}")
             shutil.copy(lic_dest, os.path.join(OUT, fam_dir, lic_name))
@@ -140,7 +145,7 @@ def main():
         shutil.copy(rejected[0], os.path.join(ROOT, "tests", "data", "non_vietnamese.ttf"))
     counts = {c: sum(1 for m in manifest if m["category"] == c) for c in cands}
     print("Tổng:", len(manifest), counts)
-    if len(manifest) < 50 or min(counts.values()) < 8:
+    if len(manifest) < 50 or min(v for k, v in counts.items() if k != "cjk") < 8 or counts.get("cjk", 0) < 2:
         sys.exit(1)
 
 if __name__ == "__main__":

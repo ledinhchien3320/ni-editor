@@ -1,38 +1,71 @@
 {
  "id": "text-103",
  "kind": "text",
- "name": "Mãi bên nhau",
- "aspect": 0.55,
+ "name": "Dấu &",
+ "aspect": 2.0,
  "tags": [
-  "dọc"
+  "tên"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.05,
-    1,
-    0.9
+    0.3,
+    0.0,
+    0.4,
+    1.0
    ],
-   "text": "Mãi\nbên\nnhau",
+   "text": "&",
    "style": {
-    "family": "Prata",
-    "sizeRel": 0.12,
-    "color": "#FF3A2E2A",
+    "family": "Spectral",
+    "sizeRel": 0.9,
+    "color": "#FFC8C8C8",
     "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.38,
+    0.42,
+    0.24
+   ],
+   "text": "{{bride}}",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "right",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 30,
-    "lineHeight": 1.5
+    "uppercase": false,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.58,
+    0.38,
+    0.42,
+    0.24
+   ],
+   "text": "{{groom}}",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": false,
+    "letterSpacingPct": 10
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

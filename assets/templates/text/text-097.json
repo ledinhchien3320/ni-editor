@@ -1,54 +1,71 @@
 {
  "id": "text-097",
  "kind": "text",
- "name": "Hẹn ước trăm năm",
- "aspect": 2.6,
+ "name": "Dấu &",
+ "aspect": 2.0,
  "tags": [
-  "tiếng Việt",
-  "chữ viết tay"
+  "tên"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.1,
-    1,
-    0.45
+    0.3,
+    0.0,
+    0.4,
+    1.0
    ],
-   "text": "Hẹn ước trăm năm",
+   "text": "&",
    "style": {
-    "family": "Prata",
-    "sizeRel": 0.2,
-    "color": "#FF8C7B6B",
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.9,
+    "color": "#FFC8C8C8",
     "align": "center",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 18
+    "fitToBox": true
    }
   },
   {
    "rect": [
-    0.05,
+    0,
+    0.38,
     0.42,
-    0.9,
-    0.5
+    0.24
    ],
-   "text": "Hand in Hand",
+   "text": "{{bride}}",
    "style": {
-    "family": "Alex Brush",
-    "sizeRel": 0.32,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
+    "family": "Cormorant",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": false,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.58,
+    0.38,
+    0.42,
+    0.24
+   ],
+   "text": "{{groom}}",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": false,
+    "letterSpacingPct": 10
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

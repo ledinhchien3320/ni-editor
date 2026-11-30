@@ -1,55 +1,50 @@
 {
  "id": "text-040",
  "kind": "text",
- "name": "Hạnh phúc ngập tràn",
- "aspect": 3.2,
+ "name": "Still Us",
+ "aspect": 2.4,
  "tags": [
-  "tiếng Việt"
- ],
- "decorations": [
-  {
-   "svg": "divider-02",
-   "rect": [
-    0.2,
-    0.02,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  },
-  {
-   "svg": "divider-02",
-   "rect": [
-    0.2,
-    0.86,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "tạp chí",
+  "chữ lớn"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.18,
+    0.0,
     1,
-    0.64
+    0.72
    ],
-   "text": "Hạnh phúc ngập tràn",
+   "text": "STILL US",
    "style": {
-    "family": "Fraunces",
-    "sizeRel": 0.3,
-    "color": "#FF3A2E2A",
+    "family": "Barlow Condensed",
+    "sizeRel": 0.68,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 4
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.18
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
-    "letterSpacingPct": 22
+    "letterSpacingPct": 40
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

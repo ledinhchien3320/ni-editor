@@ -8,8 +8,8 @@
   "4 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "linen-01"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -63,9 +63,9 @@
    ],
    "text": "Our Wedding",
    "style": {
-    "family": "WindSong",
+    "family": "Playfair Display",
     "sizeRel": 0.05,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -79,9 +79,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Playfair Display",
+    "family": "Cormorant",
     "sizeRel": 0.025,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
@@ -97,9 +97,9 @@
    ],
    "text": "{{date}} · {{venue}}",
    "style": {
-    "family": "Quicksand",
+    "family": "Montserrat",
     "sizeRel": 0.015,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 20

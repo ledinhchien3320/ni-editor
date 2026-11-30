@@ -47,11 +47,11 @@
     0.3864,
     0.126
    ],
-   "text": "Always & Forever",
+   "text": "Hello, Forever",
    "style": {
-    "family": "Pinyon Script",
+    "family": "Libre Bodoni",
     "sizeRel": 0.06,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "left",
     "fitToBox": true
    }
@@ -67,7 +67,7 @@
    "style": {
     "family": "Raleway",
     "sizeRel": 0.024,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "left",
     "fitToBox": true,
     "uppercase": true,

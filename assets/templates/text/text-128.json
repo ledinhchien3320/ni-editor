@@ -1,53 +1,47 @@
 {
  "id": "text-128",
  "kind": "text",
- "name": "Promise",
+ "name": "Chữ ký",
  "aspect": 3.0,
  "tags": [
-  "lấp lánh"
- ],
- "decorations": [
-  {
-   "svg": "sparkle-02",
-   "rect": [
-    0.0,
-    0.1,
-    0.14,
-    0.42
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  },
-  {
-   "svg": "sparkle-01",
-   "rect": [
-    0.88,
-    0.55,
-    0.1,
-    0.3
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "chữ ký"
  ],
  "texts": [
   {
    "rect": [
-    0.1,
-    0.05,
-    0.8,
-    0.9
+    0,
+    0.0,
+    1,
+    0.68
    ],
-   "text": "Promise",
+   "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Petemoss",
+    "family": "Corinthia",
     "sizeRel": 0.5,
-    "color": "#FF3A2E2A",
+    "color": "#FF3C3C3C",
     "align": "center",
     "fitToBox": true
    }
+  },
+  {
+   "rect": [
+    0,
+    0.72,
+    1,
+    0.2
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

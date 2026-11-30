@@ -9,7 +9,7 @@
  ],
  "background": {
   "kind": "color",
-  "color": "#FFEDE6EA"
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -41,11 +41,11 @@
     0.88,
     0.18
    ],
-   "text": "Tình yêu của chúng mình\n{{bride}} & {{groom}}",
+   "text": "ALWAYS\n{{bride}} & {{groom}}",
    "style": {
-    "family": "Cormorant",
+    "family": "EB Garamond",
     "sizeRel": 0.035,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "lineHeight": 1.5

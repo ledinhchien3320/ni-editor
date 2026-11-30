@@ -1,55 +1,48 @@
 {
  "id": "text-044",
  "kind": "text",
- "name": "Song hỷ",
+ "name": "Tem ngày kiểu phim",
  "aspect": 3.2,
  "tags": [
-  "tiếng Việt"
- ],
- "decorations": [
-  {
-   "svg": "divider-12",
-   "rect": [
-    0.2,
-    0.02,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  },
-  {
-   "svg": "divider-12",
-   "rect": [
-    0.2,
-    0.86,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "phim"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.18,
+    0.0,
     1,
-    0.64
+    0.6
    ],
-   "text": "Song hỷ",
+   "text": "{{date}}",
    "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.3,
-    "color": "#FF3A2E2A",
+    "family": "Chakra Petch",
+    "sizeRel": 0.5,
+    "color": "#FFE07A2F",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 22
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.66,
+    1,
+    0.3
+   ],
+   "text": "KODAK 200",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.2,
+    "color": "#FFE07A2F",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 30
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

@@ -52,7 +52,7 @@ QImage renderTemplateThumb(const Template& t, QSize size, ImageProvider& prov, c
         const double pageW = 100.0, pageH = std::max(40.0, boxH + 20);
         d.settings.kind = DocKind::PhotoDecor;
         d.settings.pageSizeMm = QSizeF(pageW, pageH);
-        page.background.color = QColor(244, 239, 233);
+        page.background.color = QColor(252, 252, 252);
         page.elements = placeTextDecor(t, QRectF((pageW - boxW) / 2, (pageH - boxH) / 2, boxW, boxH), pageH);
         d.pages.append(page);
     } else {

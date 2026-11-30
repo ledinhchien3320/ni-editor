@@ -1,58 +1,75 @@
 {
  "id": "text-109",
  "kind": "text",
- "name": "Bắt đầu mãi mãi",
- "aspect": 0.8333,
+ "name": "The Beginning",
+ "aspect": 2.4,
  "tags": [
-  "khung"
- ],
- "decorations": [
-  {
-   "svg": "monogram-06",
-   "rect": [
-    0.02,
-    0.02,
-    0.96,
-    0.96
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "tạp chí"
  ],
  "texts": [
   {
    "rect": [
-    0.12,
-    0.32,
-    0.76,
-    0.3
+    0.06,
+    0.0,
+    0.94,
+    0.45
    ],
-   "text": "Bắt đầu mãi mãi",
+   "text": "The Beginning",
    "style": {
-    "family": "Allura",
-    "sizeRel": 0.11,
-    "color": "#FF3A2E2A",
-    "align": "center",
+    "family": "Cormorant Upright",
+    "sizeRel": 0.34,
+    "color": "#FF1E1E1E",
+    "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.15,
-    0.62,
-    0.7,
-    0.1
+    0.06,
+    0.52,
+    0.94,
+    0.2
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.035,
-    "color": "#FF8C7B6B",
-    "align": "center",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.1,
+    "color": "#FF3C3C3C",
+    "align": "left",
     "fitToBox": true,
     "uppercase": true,
-    "letterSpacingPct": 25
+    "letterSpacingPct": 30
    }
+  },
+  {
+   "rect": [
+    0.06,
+    0.74,
+    0.94,
+    0.2
+   ],
+   "text": "{{venue}} · {{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.08,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-06",
+   "rect": [
+    0.0,
+    0.04,
+    0.012,
+    0.9
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
   }
  ],
  "spread": false,

@@ -1,40 +1,24 @@
 {
  "id": "text-060",
  "kind": "text",
- "name": "Tên cô dâu chú rể",
- "aspect": 1.5,
+ "name": "우리 둘",
+ "aspect": 2.6,
  "tags": [
-  "tên"
+  "Hàn"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.02,
+    0.0,
     1,
-    0.38
+    0.5
    ],
-   "text": "{{bride}}",
+   "text": "우리 둘",
    "style": {
-    "family": "Alex Brush",
-    "sizeRel": 0.27,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.38,
-    1,
-    0.2
-   ],
-   "text": "&",
-   "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.13,
-    "color": "#FFB08D57",
+    "family": "Gowun Dodum",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -44,24 +28,41 @@
     0,
     0.56,
     1,
-    0.38
+    0.18
    ],
-   "text": "{{groom}}",
+   "text": "THE TWO OF US",
    "style": {
-    "family": "Alex Brush",
-    "sizeRel": 0.27,
-    "color": "#FFB08D57",
+    "family": "Josefin Sans",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.18
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.11,
+    "color": "#FF3C3C3C",
     "align": "center",
     "fitToBox": true
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

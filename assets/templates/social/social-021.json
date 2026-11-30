@@ -39,9 +39,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Alex Brush",
+    "family": "EB Garamond",
     "sizeRel": 0.0704,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -55,9 +55,9 @@
    ],
    "text": "{{date}}",
    "style": {
-    "family": "Josefin Sans",
+    "family": "Questrial",
     "sizeRel": 0.0264,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,

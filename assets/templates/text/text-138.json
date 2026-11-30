@@ -1,43 +1,81 @@
 {
  "id": "text-138",
  "kind": "text",
- "name": "Hạnh phúc ngập tràn",
- "aspect": 2.8,
+ "name": "너와 나 · 永结同心",
+ "aspect": 2.2,
  "tags": [
-  "hoa lá",
-  "tiếng Việt"
- ],
- "decorations": [
-  {
-   "svg": "floral-03",
-   "rect": [
-    0.18,
-    0.66,
-    0.64,
-    0.26
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "Hàn",
+  "Trung"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.02,
-    1,
-    0.64
+    0.0,
+    0.8,
+    0.4
    ],
-   "text": "Hạnh phúc ngập tràn",
+   "text": "너와 나",
    "style": {
-    "family": "Birthstone",
-    "sizeRel": 0.36,
-    "color": "#FF3A2E2A",
-    "align": "center",
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "left",
     "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.46,
+    0.8,
+    0.2
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Noto Serif Display",
+    "sizeRel": 0.13,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.7,
+    0.8,
+    0.16
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.08,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.82,
+    0.0,
+    0.18,
+    0.9
+   ],
+   "text": "永\n结\n同\n心",
+   "style": {
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.14,
+    "color": "#FF8E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

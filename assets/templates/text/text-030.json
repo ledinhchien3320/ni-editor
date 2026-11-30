@@ -1,41 +1,42 @@
 {
  "id": "text-030",
  "kind": "text",
- "name": "We Do",
- "aspect": 2.6,
+ "name": "Always",
+ "aspect": 2.4,
  "tags": [
-  "chữ viết tay",
-  "ngày cưới"
+  "tạp chí",
+  "chữ lớn"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0,
+    0.0,
     1,
-    0.68
+    0.72
    ],
-   "text": "We Do",
+   "text": "ALWAYS",
    "style": {
-    "family": "Allura",
-    "sizeRel": 0.5,
-    "color": "#FF2F3E56",
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.68,
+    "color": "#FF3C3C3C",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 4
    }
   },
   {
    "rect": [
     0,
-    0.72,
+    0.78,
     1,
-    0.22
+    0.18
    ],
-   "text": "{{date}}",
+   "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.11,
-    "color": "#FF8C7B6B",
+    "family": "Josefin Sans",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
@@ -43,12 +44,12 @@
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

@@ -9,8 +9,8 @@
   "behind the scenes"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "paper-02"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -23,7 +23,7 @@
    "orientation": "portrait",
    "rotation": -4,
    "border": 0.06,
-   "borderColor": "#FFFFFFFF"
+   "borderColor": "#FFF3F3F3"
   }
  ],
  "texts": [
@@ -36,9 +36,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Allura",
+    "family": "Cormorant",
     "sizeRel": 0.055,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }

@@ -8,8 +8,8 @@
   "5 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "watercolor-01"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -71,11 +71,11 @@
     0.88,
     0.1
    ],
-   "text": "Ngày chung đôi",
+   "text": "The Wedding Of",
    "style": {
-    "family": "Birthstone",
+    "family": "Noto Serif Display",
     "sizeRel": 0.05,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -89,9 +89,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Cormorant Garamond",
+    "family": "EB Garamond",
     "sizeRel": 0.025,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
@@ -107,9 +107,9 @@
    ],
    "text": "{{date}} · {{venue}}",
    "style": {
-    "family": "Lexend",
+    "family": "Josefin Sans",
     "sizeRel": 0.015,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 20

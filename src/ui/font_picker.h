@@ -11,7 +11,7 @@ namespace ni {
 class FontPicker : public QWidget {
     Q_OBJECT
 public:
-    enum Tab { All, Favorites, Recent, Script, Serif, Sans, Display, User };
+    enum Tab { All, Favorites, Recent, Script, Serif, Sans, Display, Cjk, User };
     explicit FontPicker(FontLibrary*, QWidget* parent = nullptr);
     void setFilterTab(Tab);
     void setSearch(const QString&);

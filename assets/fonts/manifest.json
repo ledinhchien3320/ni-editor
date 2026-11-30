@@ -362,6 +362,45 @@
   "licenseFile": "Saira/OFL.txt"
  },
  {
+  "family": "Oswald",
+  "category": "sans",
+  "files": [
+   "Oswald/Oswald-Regular.ttf",
+   "Oswald/Oswald-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Oswald/OFL.txt"
+ },
+ {
+  "family": "Big Shoulders Display",
+  "category": "sans",
+  "files": [
+   "BigShouldersDisplay/BigShouldersDisplay-Regular.ttf",
+   "BigShouldersDisplay/BigShouldersDisplay-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BigShouldersDisplay/OFL.txt"
+ },
+ {
+  "family": "Space Grotesk",
+  "category": "sans",
+  "files": [
+   "SpaceGrotesk/SpaceGrotesk-Regular.ttf",
+   "SpaceGrotesk/SpaceGrotesk-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "SpaceGrotesk/OFL.txt"
+ },
+ {
+  "family": "Questrial",
+  "category": "sans",
+  "files": [
+   "Questrial/Questrial-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Questrial/OFL.txt"
+ },
+ {
   "family": "Playfair Display",
   "category": "serif",
   "files": [
@@ -682,6 +721,28 @@
   ],
   "license": "OFL",
   "licenseFile": "Arsenal/OFL.txt"
+ },
+ {
+  "family": "Cormorant Upright",
+  "category": "serif",
+  "files": [
+   "CormorantUpright/CormorantUpright-Regular.ttf",
+   "CormorantUpright/CormorantUpright-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "CormorantUpright/OFL.txt"
+ },
+ {
+  "family": "Libre Bodoni",
+  "category": "serif",
+  "files": [
+   "LibreBodoni/LibreBodoni-Italic.ttf",
+   "LibreBodoni/LibreBodoni-BoldItalic.ttf",
+   "LibreBodoni/LibreBodoni-Regular.ttf",
+   "LibreBodoni/LibreBodoni-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "LibreBodoni/OFL.txt"
  },
  {
   "family": "Great Vibes",
@@ -1417,5 +1478,68 @@
   ],
   "license": "OFL",
   "licenseFile": "Unbounded/OFL.txt"
+ },
+ {
+  "family": "Gowun Batang",
+  "category": "cjk",
+  "files": [
+   "GowunBatang/GowunBatang-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "GowunBatang/OFL.txt"
+ },
+ {
+  "family": "Nanum Myeongjo",
+  "category": "cjk",
+  "files": [
+   "NanumMyeongjo/NanumMyeongjo-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NanumMyeongjo/OFL.txt"
+ },
+ {
+  "family": "Gowun Dodum",
+  "category": "cjk",
+  "files": [
+   "GowunDodum/GowunDodum-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "GowunDodum/OFL.txt"
+ },
+ {
+  "family": "ZCOOL XiaoWei",
+  "category": "cjk",
+  "files": [
+   "ZCOOLXiaoWei/ZCOOLXiaoWei-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "ZCOOLXiaoWei/OFL.txt"
+ },
+ {
+  "family": "Ma Shan Zheng",
+  "category": "cjk",
+  "files": [
+   "MaShanZheng/MaShanZheng-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MaShanZheng/OFL.txt"
+ },
+ {
+  "family": "Noto Serif SC",
+  "category": "cjk",
+  "files": [
+   "NotoSerifSC/NotoSerifSC-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NotoSerifSC/OFL.txt"
+ },
+ {
+  "family": "Noto Serif KR",
+  "category": "cjk",
+  "files": [
+   "NotoSerifKR/NotoSerifKR-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NotoSerifKR/OFL.txt"
  }
 ]

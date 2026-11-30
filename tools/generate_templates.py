@@ -25,15 +25,21 @@ def pick(names):
     return out
 
 
-SCRIPT = pick(["Great Vibes", "Allura", "Alex Brush", "Pinyon Script", "Parisienne", "Imperial Script", "Corinthia", "Ephesis",
-               "Ms Madi", "Love Light", "Fleur De Leah", "WindSong", "Birthstone", "Dancing Script", "Moon Dance", "Petemoss"])
-SERIF = pick(["Playfair Display", "Cormorant Garamond", "Cormorant", "EB Garamond", "Prata", "Bodoni Moda", "Libre Caslon Display",
-              "Lora", "Noto Serif Display", "Fraunces", "Spectral", "Cormorant Infant"])
-SANS = pick(["Montserrat", "Be Vietnam Pro", "Josefin Sans", "Raleway", "Quicksand", "Jost", "Tenor Sans", "Urbanist", "Lexend"])
+SCRIPT = pick(["Allura", "Ephesis", "WindSong", "Corinthia", "Great Vibes", "Pinyon Script"])
+SERIF = pick(["Cormorant Garamond", "Cormorant", "EB Garamond", "Libre Bodoni", "Playfair Display", "Libre Caslon Display",
+              "Noto Serif Display", "Spectral", "Cormorant Upright", "Lora"])
+SANS = pick(["Montserrat", "Jost", "Tenor Sans", "Josefin Sans", "Questrial", "Raleway", "Urbanist", "Be Vietnam Pro"])
+CONDENSED = pick(["Oswald", "Big Shoulders Display", "Barlow Condensed"])
+STAMP = pick(["Chakra Petch"])
+KR = pick(["Gowun Batang", "Nanum Myeongjo", "Noto Serif KR", "Gowun Dodum"])
+ZH = pick(["Noto Serif SC", "ZCOOL XiaoWei"])
+ZH_BRUSH = pick(["Ma Shan Zheng"])
 
-INK, GOLD, CHAMPAGNE, ROSE, SAGE, NAVY, BURGUNDY, TAUPE, WHITE = (
-    "#FF3A2E2A", "#FFB08D57", "#FFC9A96E", "#FFB5838D", "#FF7D8F69", "#FF2F3E56", "#FF7A2E3A", "#FF8C7B6B", "#FFFFFFFF")
-TEXT_COLORS = [INK, GOLD, ROSE, SAGE, NAVY, BURGUNDY, TAUPE]
+# Minimal, Korean/Chinese editorial palette: black, greys, white over photos, one film-stamp orange.
+INK, CHARCOAL, GREY, LIGHT, WHITE, STAMP_ORANGE = "#FF1E1E1E", "#FF3C3C3C", "#FF8A8A8A", "#FFC8C8C8", "#FFFFFFFF", "#FFE07A2F"
+GOLD = CHAMPAGNE = ROSE = SAGE = NAVY = BURGUNDY = TAUPE = GREY  # legacy names used by layout recipes
+TEXT_COLORS = [INK, CHARCOAL, GREY]
+WHITE_BG = {"kind": "color", "color": WHITE}
 
 counts = {}
 
@@ -77,7 +83,7 @@ def deco_rect_centered(svg, cx, cy, w, page_aspect=1.0):
 
 # --------------------------------------------------------------------------- text decor (≥120)
 def text_templates():
-    en, vi = PHRASES["en"], PHRASES["vi"]
+    en, zh, ko = PHRASES["en"], PHRASES["zh"], PHRASES["ko"]
     n = 0
 
     def tid():
@@ -85,83 +91,104 @@ def text_templates():
         n += 1
         return f"text-{n:03d}"
 
-    # R1 script title alone
-    for i, p in enumerate(en[:16]):
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 3.4, "tags": ["chữ viết tay"],
-              "texts": [txt([0, 0.05, 1, 0.9], p, SCRIPT[i % len(SCRIPT)], 0.62, TEXT_COLORS[i % 4])]})
-    # R2 script title + spaced uppercase date
-    for i, p in enumerate(en[16:32]):
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 2.6, "tags": ["chữ viết tay", "ngày cưới"],
-              "texts": [txt([0, 0, 1, 0.68], p, SCRIPT[(i + 3) % len(SCRIPT)], 0.5, TEXT_COLORS[(i + 1) % 5]),
-                        txt([0, 0.72, 1, 0.22], "{{date}}", SANS[i % len(SANS)], 0.11, TAUPE, uppercase=True, letterSpacingPct=40)]})
-    # R3 uppercase serif between dividers
-    dividers = ["divider-01", "divider-02", "divider-03", "divider-05", "divider-06", "divider-12"]
-    for i, p in enumerate(vi[:14]):
-        d = dividers[i % len(dividers)]
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 3.2, "tags": ["tiếng Việt"],
-              "decorations": [deco(d, [0.2, 0.02, 0.6, 0.12], GOLD), deco(d, [0.2, 0.86, 0.6, 0.12], GOLD)],
-              "texts": [txt([0, 0.18, 1, 0.64], p, SERIF[i % len(SERIF)], 0.3, INK, uppercase=True, letterSpacingPct=22)]})
-    # R4 monogram
-    monos = ["monogram-01", "monogram-02", "monogram-03", "monogram-04", "monogram-05", "monogram-07"]
-    for i in range(12):
-        m = monos[i % len(monos)]
-        fam = SCRIPT[i % len(SCRIPT)] if i % 2 == 0 else SERIF[i % len(SERIF)]
-        emit({"id": tid(), "kind": "text", "name": "Chữ lồng", "aspect": 1.0, "tags": ["monogram"],
-              "decorations": [deco(m, [0.04, 0.04, 0.92, 0.92], [GOLD, SAGE, ROSE][i % 3])],
-              "texts": [txt([0.15, 0.3, 0.7, 0.4], "{{brideInitial}} & {{groomInitial}}", fam, 0.2 if i % 2 else 0.24, INK),
-                        txt([0.2, 0.68, 0.6, 0.1], "{{date}}", SANS[i % len(SANS)], 0.045, TAUPE, letterSpacingPct=30)]})
-    # R5 stacked names
+    def emit_text(name, aspect, texts, decorations=(), tags=()):
+        emit({"id": tid(), "kind": "text", "name": name, "aspect": aspect, "tags": list(tags), "texts": texts, "decorations": list(decorations)})
+
+    names = "{{bride}} & {{groom}}"
+    # R1 magazine stack: tiny spaced label, names, tiny date
     for i in range(14):
-        sc = SCRIPT[(i * 2) % len(SCRIPT)]
-        emit({"id": tid(), "kind": "text", "name": "Tên cô dâu chú rể", "aspect": 1.5, "tags": ["tên"],
-              "texts": [txt([0, 0.02, 1, 0.38], "{{bride}}", sc, 0.27, TEXT_COLORS[i % 5]),
-                        txt([0, 0.38, 1, 0.2], "&", SERIF[i % len(SERIF)], 0.13, GOLD),
-                        txt([0, 0.56, 1, 0.38], "{{groom}}", sc, 0.27, TEXT_COLORS[i % 5])]})
-    # R6 date-centric
-    for i, p in enumerate(["Save the Date", "Our Wedding", "Wedding Day", "The Big Day", "Ngày chung đôi", "Lễ thành hôn",
-                           "Hôn lễ", "Ngày hạnh phúc", "Our Day", "Mùa cưới", "Hello Forever", "Tân hôn"]):
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 2.2, "tags": ["ngày cưới"],
-              "texts": [txt([0, 0.02, 1, 0.22], p, SANS[i % len(SANS)], 0.1, TAUPE, uppercase=True, letterSpacingPct=45),
-                        txt([0, 0.25, 1, 0.5], "{{date}}", SERIF[i % len(SERIF)], 0.33, INK),
-                        txt([0, 0.76, 1, 0.22], "{{venue}}", SCRIPT[i % len(SCRIPT)], 0.14, GOLD)]})
-    # R7 Vietnamese serif + English script accent layered
-    for i in range(14):
-        v, e = vi[(14 + i) % len(vi)], en[(i * 3) % len(en)]
-        emit({"id": tid(), "kind": "text", "name": v, "aspect": 2.6, "tags": ["tiếng Việt", "chữ viết tay"],
-              "texts": [txt([0, 0.1, 1, 0.45], v, SERIF[(i + 2) % len(SERIF)], 0.2, TAUPE, uppercase=True, letterSpacingPct=18),
-                        txt([0.05, 0.42, 0.9, 0.5], e, SCRIPT[(i + 5) % len(SCRIPT)], 0.32, GOLD)]})
-    # R8 vertical column
-    for i, p in enumerate(["Love Story", "Forever", "Together", "Just Married", "Mãi bên nhau", "Chung đôi", "Đẹp đôi", "Our Day",
-                           "Viên mãn", "Pure Love"]):
-        words = p.split(" ")
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 0.55, "tags": ["dọc"],
-              "texts": [txt([0, 0.05, 1, 0.9], "\n".join(words), SANS[i % len(SANS)] if i % 2 else SERIF[i % len(SERIF)],
-                            0.12, INK, uppercase=True, letterSpacingPct=30, lineHeight=1.5)]})
-    # R9 arch / frame with phrase inside
-    for i, p in enumerate(vi[28:40]):
-        frame = ["monogram-06", "frame-04", "frame-06", "monogram-01"][i % 4]
-        a = DECOS[frame]["aspect"]
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": a, "tags": ["khung"],
-              "decorations": [deco(frame, [0.02, 0.02, 0.96, 0.96], [GOLD, ROSE, SAGE][i % 3])],
-              "texts": [txt([0.12, 0.32, 0.76, 0.3], p, SCRIPT[(i + 1) % len(SCRIPT)], 0.11, INK),
-                        txt([0.15, 0.62, 0.7, 0.1], "{{bride}} & {{groom}}", SANS[i % len(SANS)], 0.035, TAUPE, uppercase=True, letterSpacingPct=25)]})
-    # R10 sparkle accent caption
-    for i, p in enumerate(en[32:42]):
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 3.0, "tags": ["lấp lánh"],
-              "decorations": [deco("sparkle-02", [0.0, 0.1, 0.14, 0.42], GOLD), deco("sparkle-01", [0.88, 0.55, 0.1, 0.3], GOLD)],
-              "texts": [txt([0.1, 0.05, 0.8, 0.9], p, SCRIPT[(i + 7) % len(SCRIPT)], 0.5, INK)]})
-    # R11 floral underline
-    for i, p in enumerate(vi[:12]):
-        fl = ["floral-07", "floral-02", "floral-01", "floral-03"][i % 4]
-        emit({"id": tid(), "kind": "text", "name": p, "aspect": 2.8, "tags": ["hoa lá", "tiếng Việt"],
-              "decorations": [deco(fl, [0.18, 0.66, 0.64, 0.26], [SAGE, GOLD, ROSE][i % 3])],
-              "texts": [txt([0, 0.02, 1, 0.64], p, SCRIPT[(i + 4) % len(SCRIPT)], 0.36, INK)]})
-    # R12 names with heart divider
+        align = ["center", "left"][i % 2]
+        x = 0.0
+        emit_text("The wedding of", 2.6, [
+            txt([x, 0.0, 1, 0.16], "THE WEDDING OF", SANS[i % len(SANS)], 0.09, GREY, align=align, letterSpacingPct=60),
+            txt([x, 0.2, 1, 0.5], "{{bride}} &\n{{groom}}" if i % 3 == 0 else names, SERIF[i % len(SERIF)], 0.32, INK, align=align,
+                uppercase=i % 3 == 0, letterSpacingPct=8 if i % 3 == 0 else 0, lineHeight=1.05),
+            txt([x, 0.78, 1, 0.16], "{{date}}", SANS[(i + 3) % len(SANS)], 0.09, GREY, align=align, letterSpacingPct=45)], tags=["tạp chí"])
+    # R2 lowercase serif phrase + hairline + date
+    for i, p in enumerate(en[:14]):
+        emit_text(p, 3.0, [
+            txt([0, 0.0, 1, 0.55], p.lower(), SERIF[(i + 2) % len(SERIF)], 0.42, INK),
+            txt([0, 0.72, 1, 0.2], "{{date}}", SANS[i % len(SANS)], 0.1, GREY, letterSpacingPct=50)],
+            [deco("line-03", [0.42, 0.6, 0.16, 0.05], LIGHT)], ["tối giản"])
+    # R3 condensed magazine title + small caption
+    for i, p in enumerate(["FOREVER", "ALWAYS", "WEDDING", "TOGETHER", "LOVERS", "SOULMATE", "PROMISE", "ENDLESS", "DAY ONE", "OUR DAY", "I DO", "STILL US"]):
+        emit_text(p.title(), 2.4, [
+            txt([0, 0.0, 1, 0.72], p, CONDENSED[i % len(CONDENSED)], 0.68, INK if i % 2 == 0 else CHARCOAL, letterSpacingPct=4),
+            txt([0, 0.78, 1, 0.18], names, SANS[i % len(SANS)], 0.1, GREY, uppercase=True, letterSpacingPct=40)], tags=["tạp chí", "chữ lớn"])
+    # R4 film date stamp
+    for i in range(8):
+        texts = [txt([0, 0.1, 1, 0.8], "{{date}}", STAMP[0], 0.55, STAMP_ORANGE, letterSpacingPct=10, align=["right", "left"][i % 2])]
+        if i % 2 == 1:
+            texts = [txt([0, 0.0, 1, 0.6], "{{date}}", STAMP[0], 0.5, STAMP_ORANGE, letterSpacingPct=10),
+                     txt([0, 0.66, 1, 0.3], ["FILM 400", "KODAK 200", "PORTRA", "35MM"][i // 2], STAMP[0], 0.2, STAMP_ORANGE, letterSpacingPct=30)]
+        emit_text("Tem ngày kiểu phim", 3.2, texts, tags=["phim"])
+    # R5 Korean accent + English
+    for i, (k, e) in enumerate(ko):
+        emit_text(k, 2.6, [
+            txt([0, 0.0, 1, 0.5], k, KR[i % len(KR)], 0.36, INK),
+            txt([0, 0.56, 1, 0.18], e.upper(), SANS[i % len(SANS)], 0.09, GREY, letterSpacingPct=45),
+            txt([0, 0.78, 1, 0.18], names, SERIF[i % len(SERIF)], 0.11, CHARCOAL)], tags=["Hàn"])
+    # R6 Chinese accent + English
+    for i, (c, e) in enumerate(zh):
+        emit_text(c, 2.8, [
+            txt([0, 0.0, 1, 0.48], c, ZH[i % len(ZH)], 0.34, INK, letterSpacingPct=12),
+            txt([0, 0.56, 1, 0.16], e, SERIF[(i + 1) % len(SERIF)], 0.1, GREY),
+            txt([0, 0.78, 1, 0.16], "{{date}}", SANS[i % len(SANS)], 0.08, GREY, letterSpacingPct=50)], tags=["Trung"])
+    # R7 vertical Chinese with rotated English caption
+    for i, (c, e) in enumerate([z for z in zh if len(z[0].replace(" ", "")) <= 6][:8]):
+        chars = "\n".join(ch for ch in c if ch != " ")
+        emit_text(c + " (dọc)", 0.5, [
+            txt([0.2, 0.0, 0.6, 0.84], chars, ZH[i % len(ZH)], 0.1, INK, lineHeight=1.25),
+            txt([0.0, 0.9, 1.0, 0.08], names, SANS[i % len(SANS)], 0.03, GREY, uppercase=True, letterSpacingPct=30)],
+            [deco("line-03", [0.35, 0.86, 0.3, 0.02], LIGHT)], ["Trung", "dọc"])
+    # R8 囍 double happiness
+    for i in range(6):
+        emit_text("囍", 1.2, [
+            txt([0, 0.0, 1, 0.66], "囍", ZH[0], 0.6, INK if i % 2 == 0 else "#FF8E1E1E"),
+            txt([0, 0.68, 1, 0.12], "DOUBLE HAPPINESS", SANS[i % len(SANS)], 0.05, GREY, letterSpacingPct=60),
+            txt([0, 0.82, 1, 0.14], names, SERIF[i % len(SERIF)], 0.07, CHARCOAL)], tags=["Trung"])
+    # R9 two-column caption with hairline
     for i in range(10):
-        emit({"id": tid(), "kind": "text", "name": "Tên + trái tim", "aspect": 2.4, "tags": ["tên"],
-              "decorations": [deco("divider-04", [0.15, 0.44, 0.7, 0.12], ROSE if i % 2 else GOLD)],
-              "texts": [txt([0, 0.02, 1, 0.42], "{{bride}}", SERIF[i % len(SERIF)], 0.22, INK, uppercase=True, letterSpacingPct=20),
-                        txt([0, 0.56, 1, 0.42], "{{groom}}", SERIF[i % len(SERIF)], 0.22, INK, uppercase=True, letterSpacingPct=20)]})
+        left = ["Vol.01", "No.01", "Chapter 1", "Since today", "Issue 01"][i % 5]
+        emit_text("Chú thích hai cột", 5.0, [
+            txt([0, 0.05, 0.3, 0.6], left, SERIF[i % len(SERIF)], 0.4, INK, align="left"),
+            txt([0.38, 0.05, 0.62, 0.6], "{{bride}} × {{groom}}", SANS[i % len(SANS)], 0.22, CHARCOAL, align="right", letterSpacingPct=20, uppercase=True),
+            txt([0.38, 0.7, 0.62, 0.25], "{{date}}", SANS[(i + 2) % len(SANS)], 0.16, GREY, align="right", letterSpacingPct=40)],
+            [deco("line-01", [0, 0.66, 1, 0.05], LIGHT)], ["tạp chí"])
+    # R10 big thin ampersand
+    for i in range(8):
+        emit_text("Dấu &", 2.0, [
+            txt([0.3, 0.0, 0.4, 1.0], "&", SERIF[i % len(SERIF)], 0.9, LIGHT if i % 2 == 0 else GREY),
+            txt([0, 0.38, 0.42, 0.24], "{{bride}}", SERIF[(i + 1) % len(SERIF)], 0.16, INK, align="right", uppercase=i % 2 == 1, letterSpacingPct=10),
+            txt([0.58, 0.38, 0.42, 0.24], "{{groom}}", SERIF[(i + 1) % len(SERIF)], 0.16, INK, align="left", uppercase=i % 2 == 1, letterSpacingPct=10)], tags=["tên"])
+    # R11 left editorial block with vertical hairline
+    for i, p in enumerate(en[14:24]):
+        emit_text(p, 2.4, [
+            txt([0.06, 0.0, 0.94, 0.45], p, SERIF[(i + 3) % len(SERIF)], 0.34, INK, align="left"),
+            txt([0.06, 0.52, 0.94, 0.2], names, SANS[i % len(SANS)], 0.1, CHARCOAL, align="left", uppercase=True, letterSpacingPct=30),
+            txt([0.06, 0.74, 0.94, 0.2], "{{venue}} · {{date}}", SANS[(i + 1) % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=20)],
+            [deco("line-06", [0.0, 0.04, 0.012, 0.9], INK)], ["tạp chí"])
+    # R12 thin frame with spaced names
+    for i in range(10):
+        frame = ["frame-09", "frame-11"][i % 2]
+        emit_text("Khung chữ mảnh", 3.33, [
+            txt([0.06, 0.18, 0.88, 0.4], names, SERIF[i % len(SERIF)], 0.22, INK, uppercase=True, letterSpacingPct=12),
+            txt([0.06, 0.6, 0.88, 0.2], "{{date}}", SANS[i % len(SANS)], 0.11, GREY, letterSpacingPct=50)],
+            [deco(frame, [0, 0, 1, 1], CHARCOAL)], ["khung"])
+    # R13 light signature script
+    for i in range(8):
+        emit_text("Chữ ký", 3.0, [
+            txt([0, 0.0, 1, 0.68], names, SCRIPT[i % len(SCRIPT)], 0.5, INK if i % 2 == 0 else CHARCOAL),
+            txt([0, 0.72, 1, 0.2], "{{date}}", SANS[i % len(SANS)], 0.1, GREY, letterSpacingPct=55)], tags=["chữ ký"])
+    # R14 mixed: Korean title, English names, Chinese stamp
+    for i in range(8):
+        k = ko[i % len(ko)][0]
+        c = zh[i % len(zh)][0].split(" ")[0][:4]
+        emit_text(k + " · " + c, 2.2, [
+            txt([0, 0.0, 0.8, 0.4], k, KR[i % len(KR)], 0.3, INK, align="left"),
+            txt([0, 0.46, 0.8, 0.2], names, SERIF[i % len(SERIF)], 0.13, CHARCOAL, align="left"),
+            txt([0, 0.7, 0.8, 0.16], "{{date}}", SANS[i % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=45),
+            txt([0.82, 0.0, 0.18, 0.9], "\n".join(c), ZH[i % len(ZH)], 0.14, "#FF8E1E1E", lineHeight=1.1)], tags=["Hàn", "Trung"])
 
 
 # --------------------------------------------------------------------------- geometry helpers
@@ -263,7 +290,7 @@ def collage_templates():
             body = inset([0, 0, 1, 1], a, 0.08)
             cells = grid(1, count, a, 0, 0.025, body) if horizontal else grid(count, 1, a, 0, 0.025, body)
             emit({"id": tid(), "kind": "collage", "name": f"Dải phim {count} ảnh", "aspect": a, "tags": [f"{count} ảnh", "phim", "behind the scenes"],
-                  "background": {"kind": "color", "color": "#FF1F1C1A"}, "slots": slots(cells, a)})
+                  "background": WHITE_BG, "slots": slots(cells, a)})
     # polaroid
     for count in (1, 2, 3, 4):
         for v in range(2):
@@ -276,10 +303,10 @@ def collage_templates():
                 h = size
                 w = h * 0.86 / a
                 fr.append({"rect": [cx - w / 2, cy - h / 2, w, h], "orientation": "portrait", "rotation": rng.choice([-4, -3, -2, 2, 3, 4]),
-                           "border": 0.06, "borderColor": WHITE})
-            texts = [txt([0.1, 0.88, 0.8, 0.1], "{{bride}} & {{groom}}", SCRIPT[count % len(SCRIPT)], 0.055, INK)] if count < 4 else []
+                           "border": 0.06, "borderColor": "#FFF3F3F3"})
+            texts = [txt([0.1, 0.88, 0.8, 0.1], "{{bride}} & {{groom}}", SERIF[count % len(SCRIPT)], 0.055, INK)] if count < 4 else []
             emit({"id": tid(), "kind": "collage", "name": f"Polaroid {count} ảnh", "aspect": a, "tags": [f"{count} ảnh", "polaroid", "behind the scenes"],
-                  "background": {"kind": "texture", "textureId": TEXTURES[(count + v) % len(TEXTURES)]}, "slots": fr, "texts": texts})
+                  "background": WHITE_BG, "slots": fr, "texts": texts})
     # magazine with text block
     for i in range(8):
         a = [0.707, 0.8, 1.0, 1.25][i % 4]
@@ -290,13 +317,13 @@ def collage_templates():
         smalls = grid(1, count - 1, a, 0, 0.02, row)
         emit({"id": tid(), "kind": "collage", "name": "Tạp chí", "aspect": a, "tags": [f"{count} ảnh", "tạp chí"],
               "slots": slots([hero] + smalls, a),
-              "texts": [txt([body[0], body[1] + body[3] * 0.69, body[2] * 0.42, body[3] * 0.14], PHRASES["en"][i * 3], SCRIPT[i % len(SCRIPT)], 0.06, INK, align="left"),
+              "texts": [txt([body[0], body[1] + body[3] * 0.69, body[2] * 0.42, body[3] * 0.14], PHRASES["en"][i * 3], SERIF[i % len(SCRIPT)], 0.06, INK, align="left"),
                         txt([body[0], body[1] + body[3] * 0.84, body[2] * 0.42, body[3] * 0.1], "{{bride}} & {{groom}}", SANS[i % len(SANS)], 0.024, TAUPE,
                             align="left", uppercase=True, letterSpacingPct=25)]})
     # single photo with mat
     for i, a in enumerate(aspects):
         emit({"id": tid(), "kind": "collage", "name": "Một ảnh có viền", "aspect": a, "tags": ["1 ảnh"],
-              "background": {"kind": "texture", "textureId": TEXTURES[i % len(TEXTURES)]},
+              "background": WHITE_BG,
               "slots": slots([inset([0, 0, 1, 1], a, 0.08)], a)})
 
 
@@ -318,14 +345,14 @@ def social_templates():
             cells = [area] if count == 1 else split(area, count, a, 0.012)
             emit({"id": tid(), "kind": "social", "name": f"{label} — dải chữ dưới", "aspect": a, "tags": [label, f"{count} ảnh"],
                   "slots": slots(cells, a),
-                  "texts": [txt([0.05, 1 - band_h + 0.02, 0.9, band_h * 0.55], "{{bride}} & {{groom}}", SCRIPT[count % len(SCRIPT)], band_h * 0.32, INK),
+                  "texts": [txt([0.05, 1 - band_h + 0.02, 0.9, band_h * 0.55], "{{bride}} & {{groom}}", SERIF[count % len(SCRIPT)], band_h * 0.32, INK),
                             txt([0.05, 1 - band_h * 0.38, 0.9, band_h * 0.3], "{{date}}", SANS[count % len(SANS)], band_h * 0.12, TAUPE,
                                 uppercase=True, letterSpacingPct=35)]})
             # names over photo
             cells = [[0, 0, 1, 1]] if count == 1 else split([0, 0, 1, 1], count, a, 0.008)
             emit({"id": tid(), "kind": "social", "name": f"{label} — chữ trên ảnh", "aspect": a, "tags": [label, f"{count} ảnh"],
                   "slots": slots(cells, a),
-                  "texts": [txt([0.06, 0.4, 0.88, 0.2], PHRASES["en"][count + 4], SCRIPT[(count + 2) % len(SCRIPT)], 0.09 if a > 0.7 else 0.06, WHITE,
+                  "texts": [txt([0.06, 0.4, 0.88, 0.2], PHRASES["en"][count + 4], SERIF[(count + 2) % len(SCRIPT)], 0.09 if a > 0.7 else 0.06, WHITE,
                                 shadow=True, shadowColor="#80000000", shadowBlur=1.5)]})
             # side panel / top panel
             if a >= 0.8:
@@ -339,26 +366,26 @@ def social_templates():
             cells = [area] if count == 1 else split(area, count, a, 0.01)
             color = ["#FFF4EDE4", "#FFEDE6EA", "#FFE8EDE4", "#FFF7F3EE"][count - 1]
             emit({"id": tid(), "kind": "social", "name": f"{label} — khung chữ bên", "aspect": a, "tags": [label, f"{count} ảnh"],
-                  "background": {"kind": "color", "color": color},
+                  "background": WHITE_BG,
                   "slots": slots(cells, a),
-                  "texts": [txt(tr, PHRASES["vi"][count * 3] + "\n{{bride}} & {{groom}}", SERIF[count % len(SERIF)], 0.035 if a < 0.7 else 0.045, INK,
+                  "texts": [txt(tr, PHRASES["en"][count * 3].upper() + "\n{{bride}} & {{groom}}", SERIF[count % len(SERIF)], 0.035 if a < 0.7 else 0.045, INK,
                                 lineHeight=1.5)]})
             # framed on texture
             body = inset([0, 0, 1, 0.82], a, 0.07)
             cells = [body] if count == 1 else split(body, count, a, 0.015)
             emit({"id": tid(), "kind": "social", "name": f"{label} — nền giấy", "aspect": a, "tags": [label, f"{count} ảnh"],
-                  "background": {"kind": "texture", "textureId": TEXTURES[count % len(TEXTURES)]},
+                  "background": WHITE_BG,
                   "slots": slots(cells, a),
-                  "decorations": [deco("divider-03", [0.3, 0.84, 0.4, 0.04 * a], GOLD)],
-                  "texts": [txt([0.05, 0.86, 0.9, 0.12], PHRASES["en"][count * 5 % len(PHRASES["en"])], SCRIPT[(count + 5) % len(SCRIPT)], 0.06 if a > 0.7 else 0.045, INK)]})
+                  "decorations": [deco("line-03", [0.3, 0.84, 0.4, 0.04 * a], GOLD)],
+                  "texts": [txt([0.05, 0.86, 0.9, 0.12], PHRASES["en"][count * 5 % len(PHRASES["en"])], SERIF[(count + 5) % len(SCRIPT)], 0.06 if a > 0.7 else 0.045, INK)]})
     # story extras (9:16): text-only announcements and 5-photo
     for i in range(12):
         a = 0.5625
         cells = split([0.06, 0.18, 0.88, 0.62], 2 + i % 4, a, 0.012)
         emit({"id": tid(), "kind": "social", "name": "Story — thông báo", "aspect": a, "tags": ["9:16", f"{len(cells)} ảnh"],
-              "background": {"kind": "texture", "textureId": TEXTURES[i % len(TEXTURES)]},
+              "background": WHITE_BG,
               "slots": slots(cells, a, 0.03),
-              "texts": [txt([0.06, 0.04, 0.88, 0.1], ["Save the Date", "Just Married", "Our Wedding", "Ngày chung đôi"][i % 4], SCRIPT[i % len(SCRIPT)], 0.05, INK),
+              "texts": [txt([0.06, 0.04, 0.88, 0.1], ["Save the Date", "Just Married", "Our Wedding", "The Wedding Of"][i % 4], SERIF[i % len(SCRIPT)], 0.05, INK),
                         txt([0.06, 0.83, 0.88, 0.06], "{{bride}} & {{groom}}", SERIF[i % len(SERIF)], 0.025, INK, uppercase=True, letterSpacingPct=20),
                         txt([0.06, 0.9, 0.88, 0.05], "{{date}} · {{venue}}", SANS[i % len(SANS)], 0.015, TAUPE, letterSpacingPct=20)]})
 
@@ -406,11 +433,11 @@ def album_templates():
         spread("Toàn cảnh tràn trang", [[0, 0, 1, 1]], tags=["panorama", "1 ảnh"])
         # 2. intro: text left, hero right
         spread("Trang mở đầu", [[0.5, 0, 0.5, 1]], tags=["intro", "1 ảnh"],
-               bg={"kind": "texture", "textureId": "paper-02"},
-               texts=[txt([safe_x, 0.22, text_w, 0.32], "{{bride}}\n&\n{{groom}}", SCRIPT[0], 0.1, INK, lineHeight=1.1),
+               bg=WHITE_BG,
+               texts=[txt([safe_x, 0.22, text_w, 0.32], "{{bride}}\n&\n{{groom}}", SERIF[0], 0.1, INK, lineHeight=1.1),
                       txt([safe_x, 0.6, text_w, 0.06], "{{date}}", SANS[0], 0.022, TAUPE, uppercase=True, letterSpacingPct=40),
                       txt([safe_x, 0.67, text_w, 0.05], "{{venue}}", SERIF[1], 0.022, TAUPE)],
-               decos=[deco("divider-07", [0.13, 0.55, 0.24, 0.04], GOLD)])
+               decos=[deco("line-05", [0.13, 0.55, 0.24, 0.04], GOLD)])
         # 3. hero left + 2/3 stacked right
         for k in (2, 3):
             right = grid(k, 1, sa, 0, gut, page_inset(R))
@@ -425,8 +452,8 @@ def album_templates():
         spread("Dải toàn cảnh giữa", [band] + smalls, tags=["5 ảnh"])
         # 7. closing page: photo left, text right
         spread("Trang kết", [page_inset(L, 25)], tags=["kết", "1 ảnh"],
-               bg={"kind": "texture", "textureId": "linen-01"},
-               texts=[txt([0.5 + fold, 0.38, text_w, 0.14], "Thank You", SCRIPT[2], 0.12, INK),
+               bg=WHITE_BG,
+               texts=[txt([0.5 + fold, 0.38, text_w, 0.14], "Thank You", SERIF[2], 0.12, INK),
                       txt([0.5 + fold, 0.54, text_w, 0.06], "{{bride}} & {{groom}}", SERIF[0], 0.026, TAUPE, uppercase=True, letterSpacingPct=25)])
         # 8. mosaic spreads
         for count in (3, 4, 5):
@@ -435,27 +462,27 @@ def album_templates():
             spread(f"Ghép tự do {len(left) + len(right)} ảnh", left + right, tags=[f"{len(left) + len(right)} ảnh"])
         # 9. half bleed + text
         spread("Nửa tràn + chữ", [L, page_inset([0.5, 0, 0.5, 0.7], 20)], tags=["2 ảnh"],
-               texts=[txt([0.5 + fold, 0.74, text_w, 0.1], PHRASES["vi"][1], SCRIPT[3], 0.05, INK)])
+               texts=[txt([0.5 + fold, 0.74, text_w, 0.1], PHRASES["en"][1], SERIF[3], 0.05, INK)])
         # 9b. hero right + stack left (mirror)
         for k in (2, 3):
             left = grid(k, 1, sa, 0, gut, page_inset(L))
             spread(f"{k} ảnh + ảnh lớn", left + [R], tags=[f"{k + 1} ảnh"])
         # 9c. staggered three
         spread("Ba ảnh so le", [page_inset([0, 0, 0.5, 0.62], 18), page_inset([0.5, 0.0, 0.25, 0.55], 12),
-                                page_inset([0.5, 0.45, 0.5, 0.55], 18)], tags=["3 ảnh"], bg={"kind": "texture", "textureId": "paper-01"})
+                                page_inset([0.5, 0.45, 0.5, 0.55], 18)], tags=["3 ảnh"], bg=WHITE_BG)
         # 10. two-page portraits
-        spread("Hai ảnh dọc", [page_inset(L, 30), page_inset(R, 30)], tags=["2 ảnh"], bg={"kind": "texture", "textureId": "paper-01"})
+        spread("Hai ảnh dọc", [page_inset(L, 30), page_inset(R, 30)], tags=["2 ảnh"], bg=WHITE_BG)
         # single pages
         single("Một ảnh tràn trang", [[0, 0, 1, 1]], tags=["1 ảnh"])
-        single("Một ảnh có lề", [inset([0, 0, 1, 1], pa, 0.08)], tags=["1 ảnh"], bg={"kind": "texture", "textureId": "paper-02"})
+        single("Một ảnh có lề", [inset([0, 0, 1, 1], pa, 0.08)], tags=["1 ảnh"], bg=WHITE_BG)
         single("Hai ảnh", grid(2, 1, pa, 0.06, 0.02) if pa < 1 else grid(1, 2, pa, 0.06, 0.02), tags=["2 ảnh"])
         single("Bốn ảnh", grid(2, 2, pa, 0.06, 0.02), tags=["4 ảnh"])
-        single("Trang chữ", [], tags=["chữ", "intro"], bg={"kind": "texture", "textureId": "paper-02"},
-               texts=[txt([0.1, 0.35, 0.8, 0.18], "{{bride}} & {{groom}}", SCRIPT[1], 0.07, INK),
+        single("Trang chữ", [], tags=["chữ", "intro"], bg=WHITE_BG,
+               texts=[txt([0.1, 0.35, 0.8, 0.18], "{{bride}} & {{groom}}", SERIF[1], 0.07, INK),
                       txt([0.1, 0.55, 0.8, 0.06], "{{date}}", SANS[2], 0.022, TAUPE, uppercase=True, letterSpacingPct=40)],
-               decos=[deco("floral-07", [0.25, 0.27, 0.5, 0.06], SAGE)])
+               decos=[deco("line-01", [0.25, 0.27, 0.5, 0.06], SAGE)])
         single("Ảnh + chữ", [inset([0, 0, 1, 0.75], pa, 0.07)], tags=["1 ảnh"],
-               texts=[txt([0.1, 0.78, 0.8, 0.12], PHRASES["en"][5], SCRIPT[4], 0.05, INK)])
+               texts=[txt([0.1, 0.78, 0.8, 0.12], PHRASES["en"][5], SERIF[4], 0.05, INK)])
 
 
 def main():

@@ -195,3 +195,10 @@ Mẫu được phân nhóm (Album, Ghép ảnh, Mạng xã hội, Chữ decor) v
 - Danh sách font cụ thể (theo tiêu chí mục 7.5).
 - Cách thể hiện chi tiết của từng mẫu thiết kế và preset khởi đầu (theo phong cách cưới).
 - Thuật toán khớp màu cụ thể (miễn là đầu ra là các thanh trượt sửa được).
+
+## 14. Điều chỉnh phong cách (01/12/2026, theo yêu cầu studio)
+
+- Studio chủ yếu làm trên **nền trắng**: mọi mẫu ghép ảnh, mạng xã hội, album dùng nền trắng (vẫn đổi nền bằng tay được).
+- **Bỏ họa tiết sến** (trái tim, nhẫn, lấp lánh, hoa lá, đường uốn lượn, monogram vòng nguyệt quế). Bộ họa tiết chỉ còn đường kẻ mảnh, khung trơn và vài dấu nhỏ.
+- **Chữ decor theo bố cục Hàn – Trung** (tham khảo Xiaohongshu, Instagram): chữ tiếng Anh, không dùng câu tiếng Việt trong mẫu; chữ Trung/Hàn làm điểm nhấn khi hợp lý (dọc, 囍, câu ngắn kèm dịch tiếng Anh). Tên cô dâu chú rể vẫn hiển thị đủ dấu tiếng Việt.
+- Thêm font Hàn/Trung (Gowun Batang, Nanum Myeongjo, Noto Serif KR/SC, Gowun Dodum, ZCOOL XiaoWei, Ma Shan Zheng) trong nhóm "Hàn/Trung"; các font này không bắt buộc có dấu tiếng Việt.

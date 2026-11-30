@@ -19,6 +19,7 @@ FontCategory categoryFromString(const QString& s) {
     if (s == "script") return FontCategory::Script;
     if (s == "serif") return FontCategory::Serif;
     if (s == "display") return FontCategory::Display;
+    if (s == "cjk") return FontCategory::Cjk;
     return FontCategory::Sans;
 }
 QString userFontDir() { return QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + "/fonts"; }
@@ -37,6 +38,7 @@ QString categoryLabel(FontCategory c) {
         case FontCategory::Sans: return QStringLiteral("Hiện đại");
         case FontCategory::Display: return QStringLiteral("Trang trí");
         case FontCategory::User: return QStringLiteral("Của tôi");
+        case FontCategory::Cjk: return QStringLiteral("Hàn/Trung");
     }
     return {};
 }

@@ -10,8 +10,8 @@
   "1 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "linen-01"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -35,9 +35,9 @@
    ],
    "text": "Thank You",
    "style": {
-    "family": "Alex Brush",
+    "family": "EB Garamond",
     "sizeRel": 0.12,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -51,9 +51,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Playfair Display",
+    "family": "Cormorant Garamond",
     "sizeRel": 0.026,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,

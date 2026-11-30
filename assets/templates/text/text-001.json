@@ -1,35 +1,72 @@
 {
  "id": "text-001",
  "kind": "text",
- "name": "Our Wedding",
- "aspect": 3.4,
+ "name": "The wedding of",
+ "aspect": 2.6,
  "tags": [
-  "chữ viết tay"
+  "tạp chí"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.05,
+    0.0,
+    0.0,
     1,
-    0.9
+    0.16
    ],
-   "text": "Our Wedding",
+   "text": "THE WEDDING OF",
    "style": {
-    "family": "Great Vibes",
-    "sizeRel": 0.62,
-    "color": "#FF3A2E2A",
+    "family": "Montserrat",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.2,
+    1,
+    0.5
+   ],
+   "text": "{{bride}} &\n{{groom}}",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.32,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 8,
+    "lineHeight": 1.05
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.78,
+    1,
+    0.16
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

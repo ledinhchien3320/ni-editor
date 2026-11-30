@@ -1,46 +1,75 @@
 {
  "id": "text-096",
  "kind": "text",
- "name": "Đẹp đôi",
- "aspect": 2.6,
+ "name": "Chú thích hai cột",
+ "aspect": 5.0,
  "tags": [
-  "tiếng Việt",
-  "chữ viết tay"
+  "tạp chí"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.1,
-    1,
-    0.45
+    0.05,
+    0.3,
+    0.6
    ],
-   "text": "Đẹp đôi",
+   "text": "Issue 01",
    "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.2,
-    "color": "#FF8C7B6B",
-    "align": "center",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 18
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.4,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
    }
   },
   {
    "rect": [
+    0.38,
     0.05,
-    0.42,
-    0.9,
-    0.5
+    0.62,
+    0.6
    ],
-   "text": "The Story of Us",
+   "text": "{{bride}} × {{groom}}",
    "style": {
-    "family": "Allura",
-    "sizeRel": 0.32,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.22,
+    "color": "#FF3C3C3C",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 20,
+    "uppercase": true
    }
+  },
+  {
+   "rect": [
+    0.38,
+    0.7,
+    0.62,
+    0.25
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.16,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0,
+    0.66,
+    1,
+    0.05
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
   }
  ],
  "spread": false,
@@ -49,6 +78,5 @@
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

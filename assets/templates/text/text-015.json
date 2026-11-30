@@ -1,27 +1,57 @@
 {
  "id": "text-015",
  "kind": "text",
- "name": "The Big Day",
- "aspect": 3.4,
+ "name": "Our Wedding",
+ "aspect": 3.0,
  "tags": [
-  "chữ viết tay"
+  "tối giản"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.05,
+    0.0,
     1,
-    0.9
+    0.55
    ],
-   "text": "The Big Day",
+   "text": "our wedding",
    "style": {
-    "family": "Petemoss",
-    "sizeRel": 0.62,
-    "color": "#FFB5838D",
+    "family": "EB Garamond",
+    "sizeRel": 0.42,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
+  },
+  {
+   "rect": [
+    0,
+    0.72,
+    1,
+    0.2
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-03",
+   "rect": [
+    0.42,
+    0.6,
+    0.16,
+    0.05
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
   }
  ],
  "spread": false,
@@ -30,6 +60,5 @@
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

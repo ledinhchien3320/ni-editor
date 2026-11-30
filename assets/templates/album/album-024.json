@@ -10,8 +10,8 @@
   "1 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "paper-02"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -35,9 +35,9 @@
    ],
    "text": "{{bride}}\n&\n{{groom}}",
    "style": {
-    "family": "Great Vibes",
+    "family": "Cormorant Garamond",
     "sizeRel": 0.1,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "lineHeight": 1.1
@@ -54,7 +54,7 @@
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.022,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
@@ -70,9 +70,9 @@
    ],
    "text": "{{venue}}",
    "style": {
-    "family": "Cormorant Garamond",
+    "family": "Cormorant",
     "sizeRel": 0.022,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true
    }
@@ -80,14 +80,14 @@
  ],
  "decorations": [
   {
-   "svg": "divider-07",
+   "svg": "line-05",
    "rect": [
     0.13,
     0.55,
     0.24,
     0.04
    ],
-   "tint": "#FFB08D57",
+   "tint": "#FF8A8A8A",
    "rotation": 0
   }
  ],

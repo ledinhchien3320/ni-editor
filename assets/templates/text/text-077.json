@@ -1,61 +1,60 @@
 {
  "id": "text-077",
  "kind": "text",
- "name": "Ngày chung đôi",
- "aspect": 2.2,
+ "name": "永结同心 (dọc)",
+ "aspect": 0.5,
  "tags": [
-  "ngày cưới"
+  "Trung",
+  "dọc"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.02,
-    1,
-    0.22
+    0.2,
+    0.0,
+    0.6,
+    0.84
    ],
-   "text": "Ngày chung đôi",
+   "text": "永\n结\n同\n心",
    "style": {
-    "family": "Quicksand",
+    "family": "Noto Serif SC",
     "sizeRel": 0.1,
-    "color": "#FF8C7B6B",
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.25
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.9,
+    1.0,
+    0.08
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 30
    }
-  },
+  }
+ ],
+ "decorations": [
   {
+   "svg": "line-03",
    "rect": [
-    0,
-    0.25,
-    1,
-    0.5
+    0.35,
+    0.86,
+    0.3,
+    0.02
    ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Prata",
-    "sizeRel": 0.33,
-    "color": "#FF3A2E2A",
-    "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.76,
-    1,
-    0.22
-   ],
-   "text": "{{venue}}",
-   "style": {
-    "family": "Imperial Script",
-    "sizeRel": 0.14,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
-   }
+   "tint": "#FFC8C8C8",
+   "rotation": 0
   }
  ],
  "spread": false,
@@ -64,6 +63,5 @@
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

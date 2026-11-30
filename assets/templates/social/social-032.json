@@ -8,8 +8,8 @@
   "4 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "watercolor-01"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -55,14 +55,14 @@
  ],
  "decorations": [
   {
-   "svg": "divider-03",
+   "svg": "line-03",
    "rect": [
     0.3,
     0.84,
     0.4,
     0.032
    ],
-   "tint": "#FFB08D57",
+   "tint": "#FF8A8A8A",
    "rotation": 0
   }
  ],
@@ -74,11 +74,11 @@
     0.9,
     0.12
    ],
-   "text": "Love Always",
+   "text": "Our Little Forever",
    "style": {
-    "family": "Fleur De Leah",
+    "family": "Libre Bodoni",
     "sizeRel": 0.06,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }

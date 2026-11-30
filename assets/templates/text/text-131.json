@@ -1,43 +1,47 @@
 {
  "id": "text-131",
  "kind": "text",
- "name": "Ngày chung đôi",
- "aspect": 2.8,
+ "name": "Chữ ký",
+ "aspect": 3.0,
  "tags": [
-  "hoa lá",
-  "tiếng Việt"
- ],
- "decorations": [
-  {
-   "svg": "floral-07",
-   "rect": [
-    0.18,
-    0.66,
-    0.64,
-    0.26
-   ],
-   "tint": "#FF7D8F69",
-   "rotation": 0
-  }
+  "chữ ký"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.02,
+    0.0,
     1,
-    0.64
+    0.68
    ],
-   "text": "Ngày chung đôi",
+   "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Imperial Script",
-    "sizeRel": 0.36,
-    "color": "#FF3A2E2A",
+    "family": "Allura",
+    "sizeRel": 0.5,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
+  },
+  {
+   "rect": [
+    0,
+    0.72,
+    1,
+    0.2
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

@@ -37,11 +37,11 @@
     0.378,
     0.126
    ],
-   "text": "Wedding Day",
+   "text": "The Beginning",
    "style": {
-    "family": "Ephesis",
+    "family": "Cormorant Garamond",
     "sizeRel": 0.06,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "left",
     "fitToBox": true
    }
@@ -55,9 +55,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Montserrat",
+    "family": "Josefin Sans",
     "sizeRel": 0.024,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "left",
     "fitToBox": true,
     "uppercase": true,

@@ -1,55 +1,31 @@
 {
  "id": "text-041",
  "kind": "text",
- "name": "Bên nhau trọn kiếp",
+ "name": "Tem ngày kiểu phim",
  "aspect": 3.2,
  "tags": [
-  "tiếng Việt"
- ],
- "decorations": [
-  {
-   "svg": "divider-03",
-   "rect": [
-    0.2,
-    0.02,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  },
-  {
-   "svg": "divider-03",
-   "rect": [
-    0.2,
-    0.86,
-    0.6,
-    0.12
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "phim"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.18,
+    0.1,
     1,
-    0.64
+    0.8
    ],
-   "text": "Bên nhau trọn kiếp",
+   "text": "{{date}}",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.3,
-    "color": "#FF3A2E2A",
-    "align": "center",
+    "family": "Chakra Petch",
+    "sizeRel": 0.55,
+    "color": "#FFE07A2F",
+    "align": "right",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 22
+    "letterSpacingPct": 10
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

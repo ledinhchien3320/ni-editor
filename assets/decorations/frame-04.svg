@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" color="#000000"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 394 V150 A144 144 0 0 1 294 150 V394 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400" color="#000000"><path fill="none" stroke="currentColor" stroke-linecap="butt" stroke-linejoin="miter" stroke-width="1" d="M2 398 V150 A148.0 148.0 0 0 1 298 150 V398 Z"/></svg>

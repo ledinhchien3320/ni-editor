@@ -1,38 +1,71 @@
 {
  "id": "text-104",
  "kind": "text",
- "name": "Chung đôi",
- "aspect": 0.55,
+ "name": "Dấu &",
+ "aspect": 2.0,
  "tags": [
-  "dọc"
+  "tên"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.05,
-    1,
-    0.9
+    0.3,
+    0.0,
+    0.4,
+    1.0
    ],
-   "text": "Chung\nđôi",
+   "text": "&",
    "style": {
-    "family": "Lexend",
-    "sizeRel": 0.12,
-    "color": "#FF3A2E2A",
+    "family": "Cormorant Upright",
+    "sizeRel": 0.9,
+    "color": "#FF8A8A8A",
     "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.38,
+    0.42,
+    0.24
+   ],
+   "text": "{{bride}}",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "right",
     "fitToBox": true,
     "uppercase": true,
-    "letterSpacingPct": 30,
-    "lineHeight": 1.5
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.58,
+    0.38,
+    0.42,
+    0.24
+   ],
+   "text": "{{groom}}",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 10
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

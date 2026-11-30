@@ -23,7 +23,8 @@ private slots:
     void test_bundledAllVietnamese() {
         const auto fonts = lib.fonts();
         QVERIFY(fonts.size() >= 50);
-        for (const auto& f : fonts) QVERIFY2(FontLibrary::supportsVietnamese(f.family), qPrintable(f.family));
+        for (const auto& f : fonts)
+            if (f.category != FontCategory::Cjk) QVERIFY2(FontLibrary::supportsVietnamese(f.family), qPrintable(f.family));
     }
     void test_everyBundledFontHasLicense() {
         QFile f(QString(NI_ASSETS_DIR) + "/fonts/manifest.json");

@@ -1,59 +1,63 @@
 {
  "id": "text-056",
  "kind": "text",
- "name": "Chữ lồng",
- "aspect": 1.0,
+ "name": "영원히",
+ "aspect": 2.6,
  "tags": [
-  "monogram"
- ],
- "decorations": [
-  {
-   "svg": "monogram-04",
-   "rect": [
-    0.04,
-    0.04,
-    0.92,
-    0.92
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
+  "Hàn"
  ],
  "texts": [
   {
    "rect": [
-    0.15,
-    0.3,
-    0.7,
-    0.4
+    0,
+    0.0,
+    1,
+    0.5
    ],
-   "text": "{{brideInitial}} & {{groomInitial}}",
+   "text": "영원히",
    "style": {
-    "family": "Cormorant Infant",
-    "sizeRel": 0.2,
-    "color": "#FF3A2E2A",
+    "family": "Gowun Dodum",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.2,
-    0.68,
-    0.6,
-    0.1
+    0,
+    0.56,
+    1,
+    0.18
    ],
-   "text": "{{date}}",
+   "text": "FOREVER",
    "style": {
-    "family": "Raleway",
-    "sizeRel": 0.045,
-    "color": "#FF8C7B6B",
+    "family": "Questrial",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 30
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.18
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.11,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

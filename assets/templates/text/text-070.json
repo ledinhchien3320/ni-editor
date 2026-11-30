@@ -1,42 +1,27 @@
 {
  "id": "text-070",
  "kind": "text",
- "name": "Tên cô dâu chú rể",
- "aspect": 1.5,
+ "name": "喜结良缘",
+ "aspect": 2.8,
  "tags": [
-  "tên"
+  "Trung"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.02,
+    0.0,
     1,
-    0.38
+    0.48
    ],
-   "text": "{{bride}}",
+   "text": "喜结良缘",
    "style": {
-    "family": "Ms Madi",
-    "sizeRel": 0.27,
-    "color": "#FFB08D57",
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.34,
+    "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.38,
-    1,
-    0.2
-   ],
-   "text": "&",
-   "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.13,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 12
    }
   },
   {
@@ -44,24 +29,41 @@
     0,
     0.56,
     1,
-    0.38
+    0.16
    ],
-   "text": "{{groom}}",
+   "text": "A happy union",
    "style": {
-    "family": "Ms Madi",
-    "sizeRel": 0.27,
-    "color": "#FFB08D57",
+    "family": "Cormorant",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true
    }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.16
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.08,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

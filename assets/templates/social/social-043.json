@@ -9,7 +9,7 @@
  ],
  "background": {
   "kind": "color",
-  "color": "#FFE8EDE4"
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -51,11 +51,11 @@
     0.88,
     0.18
    ],
-   "text": "Ngày vui của chúng mình\n{{bride}} & {{groom}}",
+   "text": "HELLO, FOREVER\n{{bride}} & {{groom}}",
    "style": {
-    "family": "EB Garamond",
+    "family": "Libre Bodoni",
     "sizeRel": 0.035,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "lineHeight": 1.5

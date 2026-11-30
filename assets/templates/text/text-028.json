@@ -1,25 +1,24 @@
 {
  "id": "text-028",
  "kind": "text",
- "name": "Welcome to Our Wedding",
- "aspect": 2.6,
+ "name": "Day One",
+ "aspect": 3.0,
  "tags": [
-  "chữ viết tay",
-  "ngày cưới"
+  "tối giản"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0,
+    0.0,
     1,
-    0.68
+    0.55
    ],
-   "text": "Welcome to Our Wedding",
+   "text": "day one",
    "style": {
-    "family": "Petemoss",
-    "sizeRel": 0.5,
-    "color": "#FFB5838D",
+    "family": "Spectral",
+    "sizeRel": 0.42,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -29,18 +28,30 @@
     0,
     0.72,
     1,
-    0.22
+    0.2
    ],
    "text": "{{date}}",
    "style": {
-    "family": "Lexend",
-    "sizeRel": 0.11,
-    "color": "#FF8C7B6B",
+    "family": "Raleway",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 40
+    "letterSpacingPct": 50
    }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-03",
+   "rect": [
+    0.42,
+    0.6,
+    0.16,
+    0.05
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
   }
  ],
  "spread": false,
@@ -49,6 +60,5 @@
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

@@ -19,7 +19,7 @@ FontPicker::FontPicker(FontLibrary* lib, QWidget* parent) : QWidget(parent), m_l
     lay->addWidget(m_search);
     m_tabs = new QTabBar;
     for (const QString& t : {QStringLiteral("Tất cả"), QStringLiteral("Yêu thích"), QStringLiteral("Gần đây"), QStringLiteral("Viết tay"),
-                             QStringLiteral("Có chân"), QStringLiteral("Hiện đại"), QStringLiteral("Trang trí"), QStringLiteral("Của tôi")})
+                             QStringLiteral("Có chân"), QStringLiteral("Hiện đại"), QStringLiteral("Trang trí"), QStringLiteral("Hàn/Trung"), QStringLiteral("Của tôi")})
         m_tabs->addTab(t);
     m_tabs->setExpanding(false);
     m_tabs->setUsesScrollButtons(true);
@@ -89,6 +89,7 @@ void FontPicker::refresh() {
         case Serif: byCat(FontCategory::Serif); break;
         case Sans: byCat(FontCategory::Sans); break;
         case Display: byCat(FontCategory::Display); break;
+        case Cjk: byCat(FontCategory::Cjk); break;
         case User: byCat(FontCategory::User); break;
     }
     const QString q = m_search->text().trimmed();

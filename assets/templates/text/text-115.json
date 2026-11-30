@@ -1,58 +1,59 @@
 {
  "id": "text-115",
  "kind": "text",
- "name": "Thân thương",
- "aspect": 1.0,
+ "name": "Khung chữ mảnh",
+ "aspect": 3.33,
  "tags": [
   "khung"
- ],
- "decorations": [
-  {
-   "svg": "frame-06",
-   "rect": [
-    0.02,
-    0.02,
-    0.96,
-    0.96
-   ],
-   "tint": "#FFB08D57",
-   "rotation": 0
-  }
  ],
  "texts": [
   {
    "rect": [
-    0.12,
-    0.32,
-    0.76,
-    0.3
+    0.06,
+    0.18,
+    0.88,
+    0.4
    ],
-   "text": "Thân thương",
+   "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Ms Madi",
-    "sizeRel": 0.11,
-    "color": "#FF3A2E2A",
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 12
    }
   },
   {
    "rect": [
-    0.15,
-    0.62,
-    0.7,
-    0.1
+    0.06,
+    0.6,
+    0.88,
+    0.2
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "{{date}}",
    "style": {
     "family": "Montserrat",
-    "sizeRel": 0.035,
-    "color": "#FF8C7B6B",
+    "sizeRel": 0.11,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 25
+    "letterSpacingPct": 50
    }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "frame-09",
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tint": "#FF3C3C3C",
+   "rotation": 0
   }
  ],
  "spread": false,

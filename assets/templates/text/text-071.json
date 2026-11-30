@@ -1,42 +1,27 @@
 {
  "id": "text-071",
  "kind": "text",
- "name": "Tên cô dâu chú rể",
- "aspect": 1.5,
+ "name": "相守",
+ "aspect": 2.8,
  "tags": [
-  "tên"
+  "Trung"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.02,
+    0.0,
     1,
-    0.38
+    0.48
    ],
-   "text": "{{bride}}",
+   "text": "相守",
    "style": {
-    "family": "Fleur De Leah",
-    "sizeRel": 0.27,
-    "color": "#FFB5838D",
+    "family": "Noto Serif SC",
+    "sizeRel": 0.34,
+    "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.38,
-    1,
-    0.2
-   ],
-   "text": "&",
-   "style": {
-    "family": "Cormorant",
-    "sizeRel": 0.13,
-    "color": "#FFB08D57",
-    "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 12
    }
   },
   {
@@ -44,24 +29,41 @@
     0,
     0.56,
     1,
-    0.38
+    0.16
    ],
-   "text": "{{groom}}",
+   "text": "Together",
    "style": {
-    "family": "Fleur De Leah",
-    "sizeRel": 0.27,
-    "color": "#FFB5838D",
+    "family": "EB Garamond",
+    "sizeRel": 0.1,
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true
    }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.16
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.08,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
  "slots": [],
- "decorations": [],
  "imageCount": 0
 }

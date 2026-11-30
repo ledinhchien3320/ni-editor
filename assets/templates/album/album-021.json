@@ -10,8 +10,8 @@
   "intro"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "paper-02"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [],
  "texts": [
@@ -24,9 +24,9 @@
    ],
    "text": "{{bride}} & {{groom}}",
    "style": {
-    "family": "Allura",
+    "family": "Cormorant",
     "sizeRel": 0.07,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
    }
@@ -40,9 +40,9 @@
    ],
    "text": "{{date}}",
    "style": {
-    "family": "Josefin Sans",
+    "family": "Questrial",
     "sizeRel": 0.022,
-    "color": "#FF8C7B6B",
+    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
@@ -52,14 +52,14 @@
  ],
  "decorations": [
   {
-   "svg": "floral-07",
+   "svg": "line-01",
    "rect": [
     0.25,
     0.27,
     0.5,
     0.06
    ],
-   "tint": "#FF7D8F69",
+   "tint": "#FF8A8A8A",
    "rotation": 0
   }
  ],

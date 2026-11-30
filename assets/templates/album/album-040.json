@@ -9,8 +9,8 @@
   "1 ảnh"
  ],
  "background": {
-  "kind": "texture",
-  "textureId": "paper-02"
+  "kind": "color",
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {

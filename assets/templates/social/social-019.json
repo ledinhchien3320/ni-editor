@@ -9,7 +9,7 @@
  ],
  "background": {
   "kind": "color",
-  "color": "#FFF4EDE4"
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -31,11 +31,11 @@
     0.3,
     0.4
    ],
-   "text": "Về chung một nhà\n{{bride}} & {{groom}}",
+   "text": "JUST MARRIED\n{{bride}} & {{groom}}",
    "style": {
-    "family": "Cormorant Garamond",
+    "family": "Cormorant",
     "sizeRel": 0.045,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "lineHeight": 1.5

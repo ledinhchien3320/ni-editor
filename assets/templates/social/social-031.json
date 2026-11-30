@@ -9,7 +9,7 @@
  ],
  "background": {
   "kind": "color",
-  "color": "#FFF7F3EE"
+  "color": "#FFFFFFFF"
  },
  "slots": [
   {
@@ -61,11 +61,11 @@
     0.3,
     0.4
    ],
-   "text": "Nên duyên vợ chồng\n{{bride}} & {{groom}}",
+   "text": "WEDDING DAY\n{{bride}} & {{groom}}",
    "style": {
-    "family": "Prata",
+    "family": "Playfair Display",
     "sizeRel": 0.045,
-    "color": "#FF3A2E2A",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "lineHeight": 1.5

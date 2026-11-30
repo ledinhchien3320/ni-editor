@@ -11,7 +11,7 @@ namespace ni {
 // Every Vietnamese letter (all tones, upper and lower case) plus đ/Đ.
 extern const QString kVietnameseSample;
 
-enum class FontCategory { Script, Serif, Sans, Display, User };
+enum class FontCategory { Script, Serif, Sans, Display, User, Cjk };  // Cjk: Chinese/Korean accent fonts (no Vietnamese)
 
 struct FontEntry {
     QString family;

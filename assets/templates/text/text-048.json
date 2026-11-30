@@ -1,59 +1,48 @@
 {
  "id": "text-048",
  "kind": "text",
- "name": "Chữ lồng",
- "aspect": 1.0,
+ "name": "Tem ngày kiểu phim",
+ "aspect": 3.2,
  "tags": [
-  "monogram"
- ],
- "decorations": [
-  {
-   "svg": "monogram-02",
-   "rect": [
-    0.04,
-    0.04,
-    0.92,
-    0.92
-   ],
-   "tint": "#FF7D8F69",
-   "rotation": 0
-  }
+  "phim"
  ],
  "texts": [
   {
    "rect": [
-    0.15,
-    0.3,
-    0.7,
-    0.4
+    0,
+    0.0,
+    1,
+    0.6
    ],
-   "text": "{{brideInitial}} & {{groomInitial}}",
+   "text": "{{date}}",
    "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.2,
-    "color": "#FF3A2E2A",
+    "family": "Chakra Petch",
+    "sizeRel": 0.5,
+    "color": "#FFE07A2F",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 10
    }
   },
   {
    "rect": [
-    0.2,
-    0.68,
-    0.6,
-    0.1
+    0,
+    0.66,
+    1,
+    0.3
    ],
-   "text": "{{date}}",
+   "text": "35MM",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.045,
-    "color": "#FF8C7B6B",
+    "family": "Chakra Petch",
+    "sizeRel": 0.2,
+    "color": "#FFE07A2F",
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 30
    }
   }
  ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
