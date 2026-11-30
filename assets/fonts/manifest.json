@@ -1,0 +1,1334 @@
+[
+ {
+  "family": "Be Vietnam Pro",
+  "category": "sans",
+  "files": [
+   "BeVietnamPro/BeVietnamPro-Regular.ttf",
+   "BeVietnamPro/BeVietnamPro-Italic.ttf",
+   "BeVietnamPro/BeVietnamPro-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BeVietnamPro/OFL.txt"
+ },
+ {
+  "family": "Montserrat",
+  "category": "sans",
+  "files": [
+   "Montserrat/Montserrat-Italic[wght].ttf",
+   "Montserrat/Montserrat[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Montserrat/OFL.txt"
+ },
+ {
+  "family": "Inter",
+  "category": "sans",
+  "files": [
+   "Inter/Inter-Italic[opsz,wght].ttf",
+   "Inter/Inter[opsz,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Inter/OFL.txt"
+ },
+ {
+  "family": "Nunito",
+  "category": "sans",
+  "files": [
+   "Nunito/Nunito-Italic[wght].ttf",
+   "Nunito/Nunito[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Nunito/OFL.txt"
+ },
+ {
+  "family": "Nunito Sans",
+  "category": "sans",
+  "files": [
+   "NunitoSans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf",
+   "NunitoSans/NunitoSans[YTLC,opsz,wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NunitoSans/OFL.txt"
+ },
+ {
+  "family": "Lexend",
+  "category": "sans",
+  "files": [
+   "Lexend/Lexend[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Lexend/OFL.txt"
+ },
+ {
+  "family": "Quicksand",
+  "category": "sans",
+  "files": [
+   "Quicksand/Quicksand[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Quicksand/OFL.txt"
+ },
+ {
+  "family": "Josefin Sans",
+  "category": "sans",
+  "files": [
+   "JosefinSans/JosefinSans-Italic[wght].ttf",
+   "JosefinSans/JosefinSans[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "JosefinSans/OFL.txt"
+ },
+ {
+  "family": "Raleway",
+  "category": "sans",
+  "files": [
+   "Raleway/Raleway-Italic[wght].ttf",
+   "Raleway/Raleway[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Raleway/OFL.txt"
+ },
+ {
+  "family": "Work Sans",
+  "category": "sans",
+  "files": [
+   "WorkSans/WorkSans-Italic[wght].ttf",
+   "WorkSans/WorkSans[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "WorkSans/OFL.txt"
+ },
+ {
+  "family": "Manrope",
+  "category": "sans",
+  "files": [
+   "Manrope/Manrope[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Manrope/OFL.txt"
+ },
+ {
+  "family": "Plus Jakarta Sans",
+  "category": "sans",
+  "files": [
+   "PlusJakartaSans/PlusJakartaSans-Italic[wght].ttf",
+   "PlusJakartaSans/PlusJakartaSans[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PlusJakartaSans/OFL.txt"
+ },
+ {
+  "family": "Roboto",
+  "category": "sans",
+  "files": [
+   "Roboto/Roboto-Italic[wdth,wght].ttf",
+   "Roboto/Roboto[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Roboto/OFL.txt"
+ },
+ {
+  "family": "Open Sans",
+  "category": "sans",
+  "files": [
+   "OpenSans/OpenSans-Italic[wdth,wght].ttf",
+   "OpenSans/OpenSans[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "OpenSans/OFL.txt"
+ },
+ {
+  "family": "Mulish",
+  "category": "sans",
+  "files": [
+   "Mulish/Mulish-Italic[wght].ttf",
+   "Mulish/Mulish[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Mulish/OFL.txt"
+ },
+ {
+  "family": "Barlow",
+  "category": "sans",
+  "files": [
+   "Barlow/Barlow-Regular.ttf",
+   "Barlow/Barlow-Italic.ttf",
+   "Barlow/Barlow-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Barlow/OFL.txt"
+ },
+ {
+  "family": "Barlow Condensed",
+  "category": "sans",
+  "files": [
+   "BarlowCondensed/BarlowCondensed-Regular.ttf",
+   "BarlowCondensed/BarlowCondensed-Italic.ttf",
+   "BarlowCondensed/BarlowCondensed-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BarlowCondensed/OFL.txt"
+ },
+ {
+  "family": "Kanit",
+  "category": "sans",
+  "files": [
+   "Kanit/Kanit-Regular.ttf",
+   "Kanit/Kanit-Italic.ttf",
+   "Kanit/Kanit-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Kanit/OFL.txt"
+ },
+ {
+  "family": "Sarabun",
+  "category": "sans",
+  "files": [
+   "Sarabun/Sarabun-Regular.ttf",
+   "Sarabun/Sarabun-Italic.ttf",
+   "Sarabun/Sarabun-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Sarabun/OFL.txt"
+ },
+ {
+  "family": "Encode Sans",
+  "category": "sans",
+  "files": [
+   "EncodeSans/EncodeSans[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "EncodeSans/OFL.txt"
+ },
+ {
+  "family": "Signika",
+  "category": "sans",
+  "files": [
+   "Signika/Signika[GRAD,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Signika/OFL.txt"
+ },
+ {
+  "family": "Maven Pro",
+  "category": "sans",
+  "files": [
+   "MavenPro/MavenPro[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MavenPro/OFL.txt"
+ },
+ {
+  "family": "Exo 2",
+  "category": "sans",
+  "files": [
+   "Exo2/Exo2-Italic[wght].ttf",
+   "Exo2/Exo2[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Exo2/OFL.txt"
+ },
+ {
+  "family": "Archivo",
+  "category": "sans",
+  "files": [
+   "Archivo/Archivo-Italic[wdth,wght].ttf",
+   "Archivo/Archivo[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Archivo/OFL.txt"
+ },
+ {
+  "family": "Lato",
+  "category": "sans",
+  "files": [
+   "Lato/Lato-Regular.ttf",
+   "Lato/Lato-Italic.ttf",
+   "Lato/Lato-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Lato/OFL.txt"
+ },
+ {
+  "family": "Epilogue",
+  "category": "sans",
+  "files": [
+   "Epilogue/Epilogue-Italic[wght].ttf",
+   "Epilogue/Epilogue[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Epilogue/OFL.txt"
+ },
+ {
+  "family": "Commissioner",
+  "category": "sans",
+  "files": [
+   "Commissioner/Commissioner[FLAR,VOLM,slnt,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Commissioner/OFL.txt"
+ },
+ {
+  "family": "Fira Sans",
+  "category": "sans",
+  "files": [
+   "FiraSans/FiraSans-Regular.ttf",
+   "FiraSans/FiraSans-Italic.ttf",
+   "FiraSans/FiraSans-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "FiraSans/OFL.txt"
+ },
+ {
+  "family": "Source Sans 3",
+  "category": "sans",
+  "files": [
+   "SourceSans3/SourceSans3-Italic[wght].ttf",
+   "SourceSans3/SourceSans3[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "SourceSans3/OFL.txt"
+ },
+ {
+  "family": "Noto Sans",
+  "category": "sans",
+  "files": [
+   "NotoSans/NotoSans-Italic[wdth,wght].ttf",
+   "NotoSans/NotoSans[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NotoSans/OFL.txt"
+ },
+ {
+  "family": "Montserrat Alternates",
+  "category": "sans",
+  "files": [
+   "MontserratAlternates/MontserratAlternates-Regular.ttf",
+   "MontserratAlternates/MontserratAlternates-Italic.ttf",
+   "MontserratAlternates/MontserratAlternates-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MontserratAlternates/OFL.txt"
+ },
+ {
+  "family": "Saira",
+  "category": "sans",
+  "files": [
+   "Saira/Saira-Italic[wdth,wght].ttf",
+   "Saira/Saira[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Saira/OFL.txt"
+ },
+ {
+  "family": "Playfair Display",
+  "category": "serif",
+  "files": [
+   "PlayfairDisplay/PlayfairDisplay-Italic[wght].ttf",
+   "PlayfairDisplay/PlayfairDisplay[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PlayfairDisplay/OFL.txt"
+ },
+ {
+  "family": "Lora",
+  "category": "serif",
+  "files": [
+   "Lora/Lora-Italic[wght].ttf",
+   "Lora/Lora[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Lora/OFL.txt"
+ },
+ {
+  "family": "Cormorant Garamond",
+  "category": "serif",
+  "files": [
+   "CormorantGaramond/CormorantGaramond-Italic[wght].ttf",
+   "CormorantGaramond/CormorantGaramond[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "CormorantGaramond/OFL.txt"
+ },
+ {
+  "family": "Cormorant",
+  "category": "serif",
+  "files": [
+   "Cormorant/Cormorant-Italic[wght].ttf",
+   "Cormorant/Cormorant[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Cormorant/OFL.txt"
+ },
+ {
+  "family": "Cormorant Infant",
+  "category": "serif",
+  "files": [
+   "CormorantInfant/CormorantInfant-Italic[wght].ttf",
+   "CormorantInfant/CormorantInfant[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "CormorantInfant/OFL.txt"
+ },
+ {
+  "family": "Cormorant SC",
+  "category": "serif",
+  "files": [
+   "CormorantSC/CormorantSC-Regular.ttf",
+   "CormorantSC/CormorantSC-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "CormorantSC/OFL.txt"
+ },
+ {
+  "family": "EB Garamond",
+  "category": "serif",
+  "files": [
+   "EBGaramond/EBGaramond-Italic[wght].ttf",
+   "EBGaramond/EBGaramond[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "EBGaramond/OFL.txt"
+ },
+ {
+  "family": "Noto Serif",
+  "category": "serif",
+  "files": [
+   "NotoSerif/NotoSerif-Italic[wdth,wght].ttf",
+   "NotoSerif/NotoSerif[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NotoSerif/OFL.txt"
+ },
+ {
+  "family": "Noto Serif Display",
+  "category": "serif",
+  "files": [
+   "NotoSerifDisplay/NotoSerifDisplay-Italic[wdth,wght].ttf",
+   "NotoSerifDisplay/NotoSerifDisplay[wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "NotoSerifDisplay/OFL.txt"
+ },
+ {
+  "family": "Prata",
+  "category": "serif",
+  "files": [
+   "Prata/Prata-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Prata/OFL.txt"
+ },
+ {
+  "family": "Merriweather",
+  "category": "serif",
+  "files": [
+   "Merriweather/Merriweather-Italic[opsz,wdth,wght].ttf",
+   "Merriweather/Merriweather[opsz,wdth,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Merriweather/OFL.txt"
+ },
+ {
+  "family": "Crimson Pro",
+  "category": "serif",
+  "files": [
+   "CrimsonPro/CrimsonPro-Italic[wght].ttf",
+   "CrimsonPro/CrimsonPro[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "CrimsonPro/OFL.txt"
+ },
+ {
+  "family": "Old Standard TT",
+  "category": "serif",
+  "files": [
+   "OldStandardTT/OldStandard-Regular.ttf",
+   "OldStandardTT/OldStandard-Italic.ttf",
+   "OldStandardTT/OldStandard-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "OldStandardTT/OFL.txt"
+ },
+ {
+  "family": "Spectral",
+  "category": "serif",
+  "files": [
+   "Spectral/Spectral-Regular.ttf",
+   "Spectral/Spectral-Italic.ttf",
+   "Spectral/Spectral-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Spectral/OFL.txt"
+ },
+ {
+  "family": "Alegreya",
+  "category": "serif",
+  "files": [
+   "Alegreya/Alegreya-Italic[wght].ttf",
+   "Alegreya/Alegreya[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Alegreya/OFL.txt"
+ },
+ {
+  "family": "Alegreya SC",
+  "category": "serif",
+  "files": [
+   "AlegreyaSC/AlegreyaSC-Regular.ttf",
+   "AlegreyaSC/AlegreyaSC-Italic.ttf",
+   "AlegreyaSC/AlegreyaSC-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "AlegreyaSC/OFL.txt"
+ },
+ {
+  "family": "Bitter",
+  "category": "serif",
+  "files": [
+   "Bitter/Bitter-Italic[wght].ttf",
+   "Bitter/Bitter[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Bitter/OFL.txt"
+ },
+ {
+  "family": "Literata",
+  "category": "serif",
+  "files": [
+   "Literata/Literata-Italic[opsz,wght].ttf",
+   "Literata/Literata[opsz,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Literata/OFL.txt"
+ },
+ {
+  "family": "Newsreader",
+  "category": "serif",
+  "files": [
+   "Newsreader/Newsreader-Italic[opsz,wght].ttf",
+   "Newsreader/Newsreader[opsz,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Newsreader/OFL.txt"
+ },
+ {
+  "family": "Source Serif 4",
+  "category": "serif",
+  "files": [
+   "SourceSerif4/SourceSerif4-Italic[opsz,wght].ttf",
+   "SourceSerif4/SourceSerif4[opsz,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "SourceSerif4/OFL.txt"
+ },
+ {
+  "family": "Roboto Slab",
+  "category": "serif",
+  "files": [
+   "RobotoSlab/RobotoSlab[wght].ttf"
+  ],
+  "license": "Apache-2.0",
+  "licenseFile": "RobotoSlab/LICENSE.txt"
+ },
+ {
+  "family": "Taviraj",
+  "category": "serif",
+  "files": [
+   "Taviraj/Taviraj-Regular.ttf",
+   "Taviraj/Taviraj-Italic.ttf",
+   "Taviraj/Taviraj-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Taviraj/OFL.txt"
+ },
+ {
+  "family": "Trirong",
+  "category": "serif",
+  "files": [
+   "Trirong/Trirong-Regular.ttf",
+   "Trirong/Trirong-Italic.ttf",
+   "Trirong/Trirong-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Trirong/OFL.txt"
+ },
+ {
+  "family": "Petrona",
+  "category": "serif",
+  "files": [
+   "Petrona/Petrona-Italic[wght].ttf",
+   "Petrona/Petrona[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Petrona/OFL.txt"
+ },
+ {
+  "family": "Fraunces",
+  "category": "serif",
+  "files": [
+   "Fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
+   "Fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Fraunces/OFL.txt"
+ },
+ {
+  "family": "Gentium Book Plus",
+  "category": "serif",
+  "files": [
+   "GentiumBookPlus/GentiumBookPlus-Regular.ttf",
+   "GentiumBookPlus/GentiumBookPlus-Italic.ttf",
+   "GentiumBookPlus/GentiumBookPlus-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "GentiumBookPlus/OFL.txt"
+ },
+ {
+  "family": "Brygada 1918",
+  "category": "serif",
+  "files": [
+   "Brygada1918/Brygada1918-Italic[wght].ttf",
+   "Brygada1918/Brygada1918[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Brygada1918/OFL.txt"
+ },
+ {
+  "family": "Arsenal",
+  "category": "serif",
+  "files": [
+   "Arsenal/Arsenal-Regular.ttf",
+   "Arsenal/Arsenal-Italic.ttf",
+   "Arsenal/Arsenal-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Arsenal/OFL.txt"
+ },
+ {
+  "family": "Great Vibes",
+  "category": "script",
+  "files": [
+   "GreatVibes/GreatVibes-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "GreatVibes/OFL.txt"
+ },
+ {
+  "family": "Dancing Script",
+  "category": "script",
+  "files": [
+   "DancingScript/DancingScript[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "DancingScript/OFL.txt"
+ },
+ {
+  "family": "Allura",
+  "category": "script",
+  "files": [
+   "Allura/Allura-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Allura/OFL.txt"
+ },
+ {
+  "family": "Alex Brush",
+  "category": "script",
+  "files": [
+   "AlexBrush/AlexBrush-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "AlexBrush/OFL.txt"
+ },
+ {
+  "family": "Imperial Script",
+  "category": "script",
+  "files": [
+   "ImperialScript/ImperialScript-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "ImperialScript/OFL.txt"
+ },
+ {
+  "family": "Ephesis",
+  "category": "script",
+  "files": [
+   "Ephesis/Ephesis-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Ephesis/OFL.txt"
+ },
+ {
+  "family": "Corinthia",
+  "category": "script",
+  "files": [
+   "Corinthia/Corinthia-Regular.ttf",
+   "Corinthia/Corinthia-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Corinthia/OFL.txt"
+ },
+ {
+  "family": "Ms Madi",
+  "category": "script",
+  "files": [
+   "MsMadi/MsMadi-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MsMadi/OFL.txt"
+ },
+ {
+  "family": "Moon Dance",
+  "category": "script",
+  "files": [
+   "MoonDance/MoonDance-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MoonDance/OFL.txt"
+ },
+ {
+  "family": "Water Brush",
+  "category": "script",
+  "files": [
+   "WaterBrush/WaterBrush-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "WaterBrush/OFL.txt"
+ },
+ {
+  "family": "Love Light",
+  "category": "script",
+  "files": [
+   "LoveLight/LoveLight-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "LoveLight/OFL.txt"
+ },
+ {
+  "family": "Updock",
+  "category": "script",
+  "files": [
+   "Updock/Updock-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Updock/OFL.txt"
+ },
+ {
+  "family": "Fleur De Leah",
+  "category": "script",
+  "files": [
+   "FleurDeLeah/FleurDeLeah-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "FleurDeLeah/OFL.txt"
+ },
+ {
+  "family": "Petemoss",
+  "category": "script",
+  "files": [
+   "Petemoss/Petemoss-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Petemoss/OFL.txt"
+ },
+ {
+  "family": "Charm",
+  "category": "script",
+  "files": [
+   "Charm/Charm-Regular.ttf",
+   "Charm/Charm-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Charm/OFL.txt"
+ },
+ {
+  "family": "Pinyon Script",
+  "category": "script",
+  "files": [
+   "PinyonScript/PinyonScript-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PinyonScript/OFL.txt"
+ },
+ {
+  "family": "Mea Culpa",
+  "category": "script",
+  "files": [
+   "MeaCulpa/MeaCulpa-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MeaCulpa/OFL.txt"
+ },
+ {
+  "family": "Ballet",
+  "category": "script",
+  "files": [
+   "Ballet/Ballet[opsz].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Ballet/OFL.txt"
+ },
+ {
+  "family": "Babylonica",
+  "category": "script",
+  "files": [
+   "Babylonica/Babylonica-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Babylonica/OFL.txt"
+ },
+ {
+  "family": "Bonheur Royale",
+  "category": "script",
+  "files": [
+   "BonheurRoyale/BonheurRoyale-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BonheurRoyale/OFL.txt"
+ },
+ {
+  "family": "Carattere",
+  "category": "script",
+  "files": [
+   "Carattere/Carattere-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Carattere/OFL.txt"
+ },
+ {
+  "family": "Grey Qo",
+  "category": "script",
+  "files": [
+   "GreyQo/GreyQo-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "GreyQo/OFL.txt"
+ },
+ {
+  "family": "Hurricane",
+  "category": "script",
+  "files": [
+   "Hurricane/Hurricane-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Hurricane/OFL.txt"
+ },
+ {
+  "family": "Island Moments",
+  "category": "script",
+  "files": [
+   "IslandMoments/IslandMoments-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "IslandMoments/OFL.txt"
+ },
+ {
+  "family": "Kolker Brush",
+  "category": "script",
+  "files": [
+   "KolkerBrush/KolkerBrush-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "KolkerBrush/OFL.txt"
+ },
+ {
+  "family": "Licorice",
+  "category": "script",
+  "files": [
+   "Licorice/Licorice-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Licorice/OFL.txt"
+ },
+ {
+  "family": "Lavishly Yours",
+  "category": "script",
+  "files": [
+   "LavishlyYours/LavishlyYours-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "LavishlyYours/OFL.txt"
+ },
+ {
+  "family": "Meow Script",
+  "category": "script",
+  "files": [
+   "MeowScript/MeowScript-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "MeowScript/OFL.txt"
+ },
+ {
+  "family": "Ole",
+  "category": "script",
+  "files": [
+   "Ole/Ole-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Ole/OFL.txt"
+ },
+ {
+  "family": "Passions Conflict",
+  "category": "script",
+  "files": [
+   "PassionsConflict/PassionsConflict-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PassionsConflict/OFL.txt"
+ },
+ {
+  "family": "Puppies Play",
+  "category": "script",
+  "files": [
+   "PuppiesPlay/PuppiesPlay-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PuppiesPlay/OFL.txt"
+ },
+ {
+  "family": "Qwitcher Grypen",
+  "category": "script",
+  "files": [
+   "QwitcherGrypen/QwitcherGrypen-Regular.ttf",
+   "QwitcherGrypen/QwitcherGrypen-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "QwitcherGrypen/OFL.txt"
+ },
+ {
+  "family": "Send Flowers",
+  "category": "script",
+  "files": [
+   "SendFlowers/SendFlowers-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "SendFlowers/OFL.txt"
+ },
+ {
+  "family": "Splash",
+  "category": "script",
+  "files": [
+   "Splash/Splash-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Splash/OFL.txt"
+ },
+ {
+  "family": "Tapestry",
+  "category": "script",
+  "files": [
+   "Tapestry/Tapestry-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Tapestry/OFL.txt"
+ },
+ {
+  "family": "The Nautigal",
+  "category": "script",
+  "files": [
+   "TheNautigal/TheNautigal-Regular.ttf",
+   "TheNautigal/TheNautigal-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "TheNautigal/OFL.txt"
+ },
+ {
+  "family": "Vujahday Script",
+  "category": "script",
+  "files": [
+   "VujahdayScript/VujahdayScript-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "VujahdayScript/OFL.txt"
+ },
+ {
+  "family": "WindSong",
+  "category": "script",
+  "files": [
+   "WindSong/WindSong-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "WindSong/OFL.txt"
+ },
+ {
+  "family": "Birthstone",
+  "category": "script",
+  "files": [
+   "Birthstone/Birthstone-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Birthstone/OFL.txt"
+ },
+ {
+  "family": "Birthstone Bounce",
+  "category": "script",
+  "files": [
+   "BirthstoneBounce/BirthstoneBounce-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BirthstoneBounce/OFL.txt"
+ },
+ {
+  "family": "Comforter",
+  "category": "script",
+  "files": [
+   "Comforter/Comforter-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Comforter/OFL.txt"
+ },
+ {
+  "family": "Comforter Brush",
+  "category": "script",
+  "files": [
+   "ComforterBrush/ComforterBrush-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "ComforterBrush/OFL.txt"
+ },
+ {
+  "family": "Explora",
+  "category": "script",
+  "files": [
+   "Explora/Explora-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Explora/OFL.txt"
+ },
+ {
+  "family": "Estonia",
+  "category": "script",
+  "files": [
+   "Estonia/Estonia-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Estonia/OFL.txt"
+ },
+ {
+  "family": "Fuggles",
+  "category": "script",
+  "files": [
+   "Fuggles/Fuggles-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Fuggles/OFL.txt"
+ },
+ {
+  "family": "Gwendolyn",
+  "category": "script",
+  "files": [
+   "Gwendolyn/Gwendolyn-Regular.ttf",
+   "Gwendolyn/Gwendolyn-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Gwendolyn/OFL.txt"
+ },
+ {
+  "family": "Inspiration",
+  "category": "script",
+  "files": [
+   "Inspiration/Inspiration-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Inspiration/OFL.txt"
+ },
+ {
+  "family": "Lovers Quarrel",
+  "category": "script",
+  "files": [
+   "LoversQuarrel/LoversQuarrel-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "LoversQuarrel/OFL.txt"
+ },
+ {
+  "family": "Cherish",
+  "category": "script",
+  "files": [
+   "Cherish/Cherish-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Cherish/OFL.txt"
+ },
+ {
+  "family": "Twinkle Star",
+  "category": "script",
+  "files": [
+   "TwinkleStar/TwinkleStar-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "TwinkleStar/OFL.txt"
+ },
+ {
+  "family": "Smooch",
+  "category": "script",
+  "files": [
+   "Smooch/Smooch-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Smooch/OFL.txt"
+ },
+ {
+  "family": "Ingrid Darling",
+  "category": "script",
+  "files": [
+   "IngridDarling/IngridDarling-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "IngridDarling/OFL.txt"
+ },
+ {
+  "family": "Sassy Frass",
+  "category": "script",
+  "files": [
+   "SassyFrass/SassyFrass-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "SassyFrass/OFL.txt"
+ },
+ {
+  "family": "Charmonman",
+  "category": "script",
+  "files": [
+   "Charmonman/Charmonman-Regular.ttf",
+   "Charmonman/Charmonman-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Charmonman/OFL.txt"
+ },
+ {
+  "family": "Srisakdi",
+  "category": "script",
+  "files": [
+   "Srisakdi/Srisakdi-Regular.ttf",
+   "Srisakdi/Srisakdi-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Srisakdi/OFL.txt"
+ },
+ {
+  "family": "Pattaya",
+  "category": "script",
+  "files": [
+   "Pattaya/Pattaya-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Pattaya/OFL.txt"
+ },
+ {
+  "family": "Pacifico",
+  "category": "display",
+  "files": [
+   "Pacifico/Pacifico-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Pacifico/OFL.txt"
+ },
+ {
+  "family": "Lobster",
+  "category": "display",
+  "files": [
+   "Lobster/Lobster-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Lobster/OFL.txt"
+ },
+ {
+  "family": "Mali",
+  "category": "display",
+  "files": [
+   "Mali/Mali-Regular.ttf",
+   "Mali/Mali-Italic.ttf",
+   "Mali/Mali-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Mali/OFL.txt"
+ },
+ {
+  "family": "Itim",
+  "category": "display",
+  "files": [
+   "Itim/Itim-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Itim/OFL.txt"
+ },
+ {
+  "family": "Bungee",
+  "category": "display",
+  "files": [
+   "Bungee/Bungee-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Bungee/OFL.txt"
+ },
+ {
+  "family": "Bungee Shade",
+  "category": "display",
+  "files": [
+   "BungeeShade/BungeeShade-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "BungeeShade/OFL.txt"
+ },
+ {
+  "family": "Patrick Hand",
+  "category": "display",
+  "files": [
+   "PatrickHand/PatrickHand-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PatrickHand/OFL.txt"
+ },
+ {
+  "family": "Sriracha",
+  "category": "display",
+  "files": [
+   "Sriracha/Sriracha-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Sriracha/OFL.txt"
+ },
+ {
+  "family": "Chakra Petch",
+  "category": "display",
+  "files": [
+   "ChakraPetch/ChakraPetch-Regular.ttf",
+   "ChakraPetch/ChakraPetch-Italic.ttf",
+   "ChakraPetch/ChakraPetch-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "ChakraPetch/OFL.txt"
+ },
+ {
+  "family": "Philosopher",
+  "category": "display",
+  "files": [
+   "Philosopher/Philosopher-Regular.ttf",
+   "Philosopher/Philosopher-Italic.ttf",
+   "Philosopher/Philosopher-Bold.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Philosopher/OFL.txt"
+ },
+ {
+  "family": "Comfortaa",
+  "category": "display",
+  "files": [
+   "Comfortaa/Comfortaa[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Comfortaa/OFL.txt"
+ },
+ {
+  "family": "Baloo 2",
+  "category": "display",
+  "files": [
+   "Baloo2/Baloo2[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Baloo2/OFL.txt"
+ },
+ {
+  "family": "Paytone One",
+  "category": "display",
+  "files": [
+   "PaytoneOne/PaytoneOne-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "PaytoneOne/OFL.txt"
+ },
+ {
+  "family": "Lemonada",
+  "category": "display",
+  "files": [
+   "Lemonada/Lemonada[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Lemonada/OFL.txt"
+ },
+ {
+  "family": "Yeseva One",
+  "category": "display",
+  "files": [
+   "YesevaOne/YesevaOne-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "YesevaOne/OFL.txt"
+ },
+ {
+  "family": "Dosis",
+  "category": "display",
+  "files": [
+   "Dosis/Dosis[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Dosis/OFL.txt"
+ },
+ {
+  "family": "Pangolin",
+  "category": "display",
+  "files": [
+   "Pangolin/Pangolin-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Pangolin/OFL.txt"
+ },
+ {
+  "family": "Coiny",
+  "category": "display",
+  "files": [
+   "Coiny/Coiny-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Coiny/OFL.txt"
+ },
+ {
+  "family": "Playball",
+  "category": "display",
+  "files": [
+   "Playball/Playball-Regular.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Playball/OFL.txt"
+ },
+ {
+  "family": "Alumni Sans Pinstripe",
+  "category": "display",
+  "files": [
+   "AlumniSansPinstripe/AlumniSansPinstripe-Regular.ttf",
+   "AlumniSansPinstripe/AlumniSansPinstripe-Italic.ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "AlumniSansPinstripe/OFL.txt"
+ },
+ {
+  "family": "Gluten",
+  "category": "display",
+  "files": [
+   "Gluten/Gluten[slnt,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Gluten/OFL.txt"
+ },
+ {
+  "family": "Shantell Sans",
+  "category": "display",
+  "files": [
+   "ShantellSans/ShantellSans-Italic[BNCE,INFM,SPAC,wght].ttf",
+   "ShantellSans/ShantellSans[BNCE,INFM,SPAC,wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "ShantellSans/OFL.txt"
+ },
+ {
+  "family": "Unbounded",
+  "category": "display",
+  "files": [
+   "Unbounded/Unbounded[wght].ttf"
+  ],
+  "license": "OFL",
+  "licenseFile": "Unbounded/OFL.txt"
+ }
+]
