@@ -1,0 +1,627 @@
+#include "canvas_view.h"
+#include <QApplication>
+#include <QFileInfo>
+#include <QImageReader>
+#include <QKeyEvent>
+#include <QMimeData>
+#include <QPainter>
+#include <QScrollBar>
+#include <QtMath>
+#include "canvas_items.h"
+#include "crop.h"
+#include "face_detector.h"
+#include "renderer.h"
+
+namespace ni {
+
+namespace {
+constexpr double kMinSizeMm = 2.0;
+
+QPointF rotated(QPointF p, double deg) {
+    const double r = qDegreesToRadians(deg);
+    return QPointF(p.x() * std::cos(r) - p.y() * std::sin(r), p.x() * std::sin(r) + p.y() * std::cos(r));
+}
+Qt::Edges edgesFor(int h) {
+    switch (h) {
+        case 0: return Qt::LeftEdge | Qt::TopEdge;
+        case 1: return Qt::TopEdge;
+        case 2: return Qt::RightEdge | Qt::TopEdge;
+        case 3: return Qt::RightEdge;
+        case 4: return Qt::RightEdge | Qt::BottomEdge;
+        case 5: return Qt::BottomEdge;
+        case 6: return Qt::LeftEdge | Qt::BottomEdge;
+        case 7: return Qt::LeftEdge;
+    }
+    return {};
+}
+bool isCorner(int h) { return h == 0 || h == 2 || h == 4 || h == 6; }
+QString bgKey(const Page& p, QSizeF canvas, double bleed) {
+    return QStringLiteral("%1|%2|%3|%4|%5|%6x%7|%8").arg(int(p.background.kind)).arg(p.background.color.name(QColor::HexArgb))
+        .arg(p.background.textureId, p.background.imagePath).arg(p.background.blurRadiusMm).arg(canvas.width()).arg(canvas.height()).arg(bleed);
+}
+}  // namespace
+
+CanvasView::CanvasView(DocumentModel* model, ImageProvider* prov, const FontLibrary* fonts, QWidget* parent)
+    : QGraphicsView(parent), m_model(nullptr), m_prov(prov), m_fonts(fonts) {
+    setScene(new QGraphicsScene(this));
+    setRenderHints(QPainter::Antialiasing | QPainter::SmoothPixmapTransform | QPainter::TextAntialiasing);
+    setDragMode(QGraphicsView::NoDrag);
+    setAcceptDrops(true);
+    viewport()->setAcceptDrops(true);
+    setFocusPolicy(Qt::StrongFocus);
+    setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
+    setViewportUpdateMode(QGraphicsView::FullViewportUpdate);
+    setBackgroundBrush(QColor(58, 58, 60));
+    setModel(model);
+}
+
+void CanvasView::setModel(DocumentModel* model) {
+    if (m_model) disconnect(m_model, nullptr, this, nullptr);
+    m_model = model;
+    m_selection.clear();
+    m_cropId.clear();
+    if (!m_model) return;
+    connect(m_model, &DocumentModel::pageChanged, this, [this](int p) { if (p == m_page) rebuild(); });
+    connect(m_model, &DocumentModel::documentChanged, this, [this] {
+        if (m_page >= m_model->doc().pages.size()) m_page = std::max(0, int(m_model->doc().pages.size()) - 1);
+        rebuild();
+    });
+    rebuild();
+}
+
+void CanvasView::setPage(int page) {
+    m_page = page;
+    m_selection.clear();
+    m_cropId.clear();
+    rebuild();
+    emit selectionChanged(m_selection);
+}
+
+QRectF CanvasView::pageRect() const {
+    if (!m_model) return {};
+    return QRectF(QPointF(0, 0), m_model->doc().canvasSizeMm());
+}
+
+void CanvasView::rebuild() {
+    scene()->clear();
+    m_items.clear();
+    if (!m_model || m_page < 0 || m_page >= m_model->doc().pages.size()) return;
+    const Document& d = m_model->doc();
+    const double b = d.settings.bleedMm;
+    const QRectF pr = pageRect();
+    const double margin = std::max(pr.width(), pr.height()) * 0.08;
+    scene()->setSceneRect(pr.adjusted(-b - margin, -b - margin, b + margin, b + margin));
+    int z = 0;
+    for (const Element& e : d.pages[m_page].elements) {
+        ElementItem* item = nullptr;
+        switch (e.kind) {
+            case ElementKind::Image: item = new FrameItem(e, m_prov); break;
+            case ElementKind::Text: item = new TextItem(e, d.couple); break;
+            case ElementKind::Decoration: item = new DecorationItem(e, QStringLiteral(NI_ASSETS_DIR)); break;
+        }
+        item->setZValue(z++);
+        scene()->addItem(item);
+        m_items.insert(e.id, item);
+    }
+    QStringList keep;
+    for (const auto& id : m_selection)
+        if (m_items.contains(id)) keep << id;
+    if (keep != m_selection) {
+        m_selection = keep;
+        emit selectionChanged(m_selection);
+    }
+    if (!m_cropId.isEmpty()) {
+        if (auto* f = dynamic_cast<FrameItem*>(m_items.value(m_cropId))) f->setShowFullImage(true);
+        else m_cropId.clear();
+    }
+    viewport()->update();
+}
+
+void CanvasView::selectIds(const QStringList& ids) {
+    m_selection.clear();
+    for (const auto& id : ids)
+        if (m_items.contains(id)) m_selection << id;
+    viewport()->update();
+    emit selectionChanged(m_selection);
+}
+
+void CanvasView::zoomToFit() {
+    if (!m_model) return;
+    const double b = m_model->doc().settings.bleedMm;
+    const QRectF r = pageRect().adjusted(-b, -b, b, b);
+    const double m = std::max(r.width(), r.height()) * 0.04;
+    fitInView(r.adjusted(-m, -m, m, m), Qt::KeepAspectRatio);
+    emit zoomChanged(zoom());
+}
+
+void CanvasView::setZoom(double factor) {
+    QTransform t;
+    t.scale(factor, factor);
+    setTransform(t);
+    emit zoomChanged(zoom());
+}
+
+QGraphicsItem* CanvasView::itemFor(const QString& id) const { return m_items.value(id); }
+
+const Element* CanvasView::element(const QString& id) const {
+    if (!m_model || m_page >= m_model->doc().pages.size()) return nullptr;
+    for (const auto& e : m_model->doc().pages[m_page].elements)
+        if (e.id == id) return &e;
+    return nullptr;
+}
+
+QString CanvasView::elementAt(QPointF s) const {
+    if (!m_model || m_page >= m_model->doc().pages.size()) return {};
+    const auto& els = m_model->doc().pages[m_page].elements;
+    for (int i = els.size() - 1; i >= 0; --i) {
+        const Element& e = els[i];
+        if (e.hidden) continue;
+        const QPointF local = rotated(s - e.rectMm.center(), -e.rotationDeg);
+        if (QRectF(-e.rectMm.width() / 2, -e.rectMm.height() / 2, e.rectMm.width(), e.rectMm.height()).contains(local)) return e.id;
+    }
+    return {};
+}
+
+QVector<QPointF> CanvasView::handlePositions(const Element& e) const {
+    const double w = e.rectMm.width() / 2, h = e.rectMm.height() / 2;
+    const QVector<QPointF> local{{-w, -h}, {0, -h}, {w, -h}, {w, 0}, {w, h}, {0, h}, {-w, h}, {-w, 0},
+                                 {0, -h - std::max(6.0, px(28))}};
+    QVector<QPointF> out;
+    for (const auto& p : local) out << e.rectMm.center() + rotated(p, e.rotationDeg);
+    return out;
+}
+
+QPointF CanvasView::rotationHandleMm(const QString& id) const {
+    const Element* e = element(id);
+    return e ? handlePositions(*e).last() : QPointF();
+}
+
+int CanvasView::handleAt(QPointF s) const {
+    if (m_selection.size() != 1 || cropMode()) return -1;
+    const Element* e = element(m_selection.first());
+    if (!e || e->locked) return -1;
+    const auto hs = handlePositions(*e);
+    const double r = px(8);
+    for (int i = hs.size() - 1; i >= 0; --i)
+        if (QLineF(hs[i], s).length() <= r) return i;
+    return -1;
+}
+
+QPointF CanvasView::focusFor(const QString& path) const {
+    return focusPoint(sharedFaceDetector().detect(m_prov->proxy(path, 1024)));
+}
+
+void CanvasView::enterCropMode(const QString& id) {
+    auto* f = dynamic_cast<FrameItem*>(m_items.value(id));
+    const Element* e = element(id);
+    if (!f || !e || !f->hasImage() || e->locked) return;
+    m_cropId = id;
+    m_cropOrig = std::get<ImageElement>(e->data).crop;
+    f->setShowFullImage(true);
+    selectIds({id});
+}
+
+void CanvasView::exitCropMode() {
+    if (auto* f = dynamic_cast<FrameItem*>(m_items.value(m_cropId))) f->setShowFullImage(false);
+    m_cropId.clear();
+    ++m_gesture;
+    viewport()->update();
+}
+
+void CanvasView::mousePressEvent(QMouseEvent* ev) {
+    setFocus();
+    if (!m_model || ev->button() != Qt::LeftButton) return;
+    const QPointF s = mapToScene(ev->position().toPoint());
+    m_pressMm = s;
+    m_lastMove = s;
+    m_pressMods = ev->modifiers();
+    ++m_gesture;
+    m_guides.clear();
+    if (cropMode()) {
+        if (elementAt(s) == m_cropId || element(m_cropId)) {
+            const Element* e = element(m_cropId);
+            const QPointF local = rotated(s - e->rectMm.center(), -e->rotationDeg);
+            // Inside the frame or on the faint full image: pan. Clicking far outside exits crop mode.
+            auto* f = dynamic_cast<FrameItem*>(m_items.value(m_cropId));
+            const QTransform t = imageToFrame(std::get<ImageElement>(e->data).crop, f->proxy().size(), e->rectMm.size());
+            const QPointF img = t.inverted().map(local + QPointF(e->rectMm.width() / 2, e->rectMm.height() / 2));
+            if (QRectF(QPointF(0, 0), QSizeF(f->proxy().size())).contains(img)) {
+                m_mode = Mode::CropPan;
+                m_orig = *e;
+                return;
+            }
+        }
+        exitCropMode();
+    }
+    const int h = handleAt(s);
+    if (h >= 0) {
+        m_orig = *element(m_selection.first());
+        m_handle = h;
+        m_mode = h == 8 ? Mode::Rotate : Mode::Resize;
+        return;
+    }
+    const QString id = elementAt(s);
+    if (id.isEmpty()) {
+        m_mode = Mode::None;
+        selectIds({});
+        return;
+    }
+    if (ev->modifiers() & Qt::ControlModifier) {
+        const Element* e = element(id);
+        if (e && e->kind == ElementKind::Image && !std::get<ImageElement>(e->data).path.isEmpty()) {
+            m_mode = Mode::Swap;
+            m_swapFrom = id;
+            setCursor(Qt::DragCopyCursor);
+            return;
+        }
+    }
+    if (ev->modifiers() & Qt::ShiftModifier) {
+        QStringList sel = m_selection;
+        if (sel.contains(id)) sel.removeAll(id);
+        else sel << id;
+        selectIds(sel);
+    } else if (!m_selection.contains(id)) {
+        selectIds({id});
+    }
+    m_mode = Mode::Move;
+    m_origRects.clear();
+    for (const QString& sid : expandGroups(m_model->doc().pages[m_page], m_selection))
+        if (const Element* e = element(sid)) m_origRects.insert(sid, e->rectMm);
+}
+
+void CanvasView::mouseMoveEvent(QMouseEvent* ev) {
+    if (!m_model || m_mode == Mode::None) {
+        QGraphicsView::mouseMoveEvent(ev);
+        return;
+    }
+    const QPointF s = mapToScene(ev->position().toPoint());
+    const Qt::KeyboardModifiers mods = ev->modifiers() | m_pressMods;
+    const bool noSnap = mods & Qt::AltModifier;
+    const Document& d = m_model->doc();
+    const double thr = px(6);
+    QVector<QRectF> fold;
+    if (d.settings.spread) fold << QRectF(d.settings.pageSizeMm.width(), 0, 0, d.settings.pageSizeMm.height());
+    switch (m_mode) {
+        case Mode::Move: {
+            QPointF delta = s - m_pressMm;
+            QRectF uni;
+            for (auto it = m_origRects.begin(); it != m_origRects.end(); ++it) uni = uni.isNull() ? *it : uni.united(*it);
+            m_guides.clear();
+            if (!noSnap && !uni.isNull()) {
+                QVector<QRectF> others = fold;
+                for (const auto& e : d.pages[m_page].elements)
+                    if (!m_origRects.contains(e.id) && !e.hidden) others << e.rectMm;
+                SnapResult r = snapMove(uni.translated(delta), others, pageRect(), d.settings.safeMarginMm, thr);
+                delta += r.rect.topLeft() - uni.translated(delta).topLeft();
+                m_guides = r.guides;
+            }
+            const auto orig = m_origRects;
+            m_model->editPage(m_page, [&](Page& p) {
+                for (auto& e : p.elements)
+                    if (orig.contains(e.id) && !e.locked) e.rectMm = orig.value(e.id).translated(delta);
+            }, QStringLiteral("Di chuyển"), m_gesture);
+            break;
+        }
+        case Mode::Resize: {
+            const QRectF L(-m_orig.rectMm.width() / 2, -m_orig.rectMm.height() / 2, m_orig.rectMm.width(), m_orig.rectMm.height());
+            const QPointF p = rotated(s - m_orig.rectMm.center(), -m_orig.rotationDeg);
+            const Qt::Edges ed = edgesFor(m_handle);
+            QRectF n = L;
+            if (ed & Qt::LeftEdge) n.setLeft(std::min(p.x(), L.right() - kMinSizeMm));
+            if (ed & Qt::RightEdge) n.setRight(std::max(p.x(), L.left() + kMinSizeMm));
+            if (ed & Qt::TopEdge) n.setTop(std::min(p.y(), L.bottom() - kMinSizeMm));
+            if (ed & Qt::BottomEdge) n.setBottom(std::max(p.y(), L.top() + kMinSizeMm));
+            const bool isText = m_orig.kind == ElementKind::Text;
+            const bool uniform = isCorner(m_handle) && (isText || (mods & Qt::ShiftModifier));
+            double scale = 1.0;
+            if (uniform) {
+                scale = std::max(n.width() / L.width(), n.height() / L.height());
+                const QSizeF sz = L.size() * scale;
+                const QPointF anchor((ed & Qt::LeftEdge) ? L.right() : L.left(), (ed & Qt::TopEdge) ? L.bottom() : L.top());
+                n = QRectF(QPointF((ed & Qt::LeftEdge) ? anchor.x() - sz.width() : anchor.x(),
+                                   (ed & Qt::TopEdge) ? anchor.y() - sz.height() : anchor.y()), sz);
+            }
+            const QPointF center = m_orig.rectMm.center() + rotated(n.center(), m_orig.rotationDeg);
+            QRectF rect(center - QPointF(n.width() / 2, n.height() / 2), n.size());
+            m_guides.clear();
+            if (!uniform && !noSnap && qFuzzyIsNull(m_orig.rotationDeg)) {
+                QVector<QRectF> others = fold;
+                for (const auto& e : d.pages[m_page].elements)
+                    if (e.id != m_orig.id && !e.hidden) others << e.rectMm;
+                SnapResult r = snapResize(rect, ed, others, pageRect(), d.settings.safeMarginMm, thr);
+                rect = r.rect;
+                m_guides = r.guides;
+            }
+            const Element orig = m_orig;
+            m_model->editPage(m_page, [&](Page& pg) {
+                for (auto& e : pg.elements) {
+                    if (e.id != orig.id) continue;
+                    e.rectMm = rect;
+                    if (uniform && isText) {
+                        auto& t = std::get<TextElement>(e.data);
+                        t.style.sizePt = std::get<TextElement>(orig.data).style.sizePt * scale;
+                    }
+                    if (auto* im = std::get_if<ImageElement>(&e.data)) {
+                        if (const auto* inf = &im->path; !inf->isEmpty()) {
+                            const ImageInfo info = m_prov->info(im->path);
+                            if (info.exists) im->crop = clampCrop(std::get<ImageElement>(orig.data).crop, info.sizePx, rect.size());
+                        }
+                    }
+                }
+            }, QStringLiteral("Đổi kích thước"), m_gesture);
+            break;
+        }
+        case Mode::Rotate: {
+            const QPointF v = s - m_orig.rectMm.center();
+            double a = qRadiansToDegrees(std::atan2(v.x(), -v.y()));
+            if (mods & Qt::ShiftModifier) a = std::round(a / 15.0) * 15.0;
+            if (a < 0) a += 360;
+            if (a >= 359.5) a = 0;
+            setElementRect(*m_model, m_page, m_orig.id, m_orig.rectMm, a, m_gesture);
+            break;
+        }
+        case Mode::CropPan: {
+            const Element* e = element(m_cropId);
+            auto* f = dynamic_cast<FrameItem*>(m_items.value(m_cropId));
+            if (!e || !f) break;
+            const auto& ie = std::get<ImageElement>(e->data);
+            const QSize img = f->proxy().size();
+            const QTransform t = imageToFrame(ie.crop, img, e->rectMm.size());
+            const QPointF dl = rotated(s - m_lastMove, -e->rotationDeg);
+            // Map the frame-space delta into image pixels (linear part only), then move the center the other way.
+            const QTransform lin(t.m11(), t.m12(), t.m21(), t.m22(), 0, 0);
+            const QPointF di = lin.inverted().map(dl);
+            CropState c = ie.crop;
+            c.center -= QPointF((ie.crop.flipH ? -di.x() : di.x()) / img.width(), (ie.crop.flipV ? -di.y() : di.y()) / img.height());
+            c.userAdjusted = true;
+            setCrop(*m_model, m_page, m_cropId, clampCrop(c, img, e->rectMm.size()), m_gesture);
+            break;
+        }
+        case Mode::Swap:
+        case Mode::None:
+            break;
+    }
+    m_lastMove = s;
+}
+
+void CanvasView::mouseReleaseEvent(QMouseEvent* ev) {
+    if (m_mode == Mode::Swap && m_model) {
+        const QString to = elementAt(mapToScene(ev->position().toPoint()));
+        const Element* a = element(m_swapFrom);
+        const Element* b = element(to);
+        if (a && b && to != m_swapFrom && b->kind == ElementKind::Image && !b->locked && !a->locked) {
+            const QString pa = std::get<ImageElement>(a->data).path, pb = std::get<ImageElement>(b->data).path;
+            const QString ida = a->id, idb = b->id;
+            const QSizeF sa = a->rectMm.size(), sb = b->rectMm.size();
+            auto fill = [&](const QString& path, QSizeF frame) {
+                CropState c;
+                if (path.isEmpty()) return c;
+                const ImageInfo inf = m_prov->info(path);
+                return inf.exists ? autoFill(inf.sizePx, frame, focusFor(path)) : c;
+            };
+            const CropState ca = fill(pb, sa), cb = fill(pa, sb);
+            m_model->editPage(m_page, [&](Page& p) {
+                for (auto& e : p.elements) {
+                    if (e.id == ida) { auto& im = std::get<ImageElement>(e.data); im.path = pb; im.crop = ca; }
+                    if (e.id == idb) { auto& im = std::get<ImageElement>(e.data); im.path = pa; im.crop = cb; }
+                }
+            }, QStringLiteral("Đổi chỗ ảnh"));
+        }
+        unsetCursor();
+    }
+    m_mode = Mode::None;
+    m_handle = -1;
+    m_guides.clear();
+    viewport()->update();
+    QGraphicsView::mouseReleaseEvent(ev);
+}
+
+void CanvasView::mouseDoubleClickEvent(QMouseEvent* ev) {
+    const QString id = elementAt(mapToScene(ev->position().toPoint()));
+    const Element* e = element(id);
+    if (e && e->kind == ElementKind::Image) enterCropMode(id);
+}
+
+void CanvasView::wheelEvent(QWheelEvent* ev) {
+    if (cropMode()) {
+        const Element* e = element(m_cropId);
+        auto* f = dynamic_cast<FrameItem*>(m_items.value(m_cropId));
+        if (e && f) {
+            CropState c = std::get<ImageElement>(e->data).crop;
+            c.scale = std::clamp(c.scale * std::pow(1.1, ev->angleDelta().y() / 120.0), 1.0, 4.0);
+            c.userAdjusted = true;
+            setCrop(*m_model, m_page, m_cropId, clampCrop(c, f->proxy().size(), e->rectMm.size()), m_gesture);
+        }
+        return;
+    }
+    if (ev->modifiers() & Qt::ControlModifier) {
+        const double f = std::pow(1.15, ev->angleDelta().y() / 120.0);
+        const double z = std::clamp(zoom() * f, 0.05, 40.0);
+        scale(z / zoom(), z / zoom());
+        emit zoomChanged(zoom());
+        return;
+    }
+    QGraphicsView::wheelEvent(ev);
+}
+
+void CanvasView::keyPressEvent(QKeyEvent* ev) {
+    if (!m_model) return;
+    const bool ctrl = ev->modifiers() & Qt::ControlModifier;
+    const bool shift = ev->modifiers() & Qt::ShiftModifier;
+    if (cropMode() && (ev->key() == Qt::Key_Return || ev->key() == Qt::Key_Enter || ev->key() == Qt::Key_Escape)) {
+        exitCropMode();
+        return;
+    }
+    if (ctrl && ev->key() == Qt::Key_Z) { shift ? m_model->undoStack()->redo() : m_model->undoStack()->undo(); return; }
+    if (ctrl && ev->key() == Qt::Key_Y) { m_model->undoStack()->redo(); return; }
+    if (m_selection.isEmpty()) { QGraphicsView::keyPressEvent(ev); return; }
+    const double step = shift ? 5.0 : 0.5;
+    QPointF d;
+    switch (ev->key()) {
+        case Qt::Key_Left: d = {-step, 0}; break;
+        case Qt::Key_Right: d = {step, 0}; break;
+        case Qt::Key_Up: d = {0, -step}; break;
+        case Qt::Key_Down: d = {0, step}; break;
+        case Qt::Key_Delete:
+        case Qt::Key_Backspace: removeElements(*m_model, m_page, expandGroups(m_model->doc().pages[m_page], m_selection)); return;
+        case Qt::Key_Escape: selectIds({}); return;
+        case Qt::Key_D: if (ctrl) { selectIds(duplicateElements(*m_model, m_page, m_selection, QPointF(5, 5))); return; } break;
+        case Qt::Key_G:
+            if (ctrl && shift) { ungroup(*m_model, m_page, m_selection); return; }
+            if (ctrl && m_selection.size() > 1) { group(*m_model, m_page, m_selection); return; }
+            break;
+        case Qt::Key_BracketRight: if (ctrl) { for (const auto& id : m_selection) reorder(*m_model, m_page, id, shift ? 100000 : 1); return; } break;
+        case Qt::Key_BracketLeft: if (ctrl) { for (const auto& id : m_selection) reorder(*m_model, m_page, id, shift ? -100000 : -1); return; } break;
+        default: break;
+    }
+    if (!d.isNull()) {
+        moveElements(*m_model, m_page, m_selection, d, -1);
+        return;
+    }
+    QGraphicsView::keyPressEvent(ev);
+}
+
+QStringList CanvasView::imagePathsFromMime(const QMimeData* mime) const {
+    QStringList out;
+    if (!mime || !mime->hasUrls()) return out;
+    static const QStringList exts{"jpg", "jpeg", "png", "tif", "tiff", "webp", "bmp"};
+    for (const QUrl& u : mime->urls())
+        if (u.isLocalFile() && exts.contains(QFileInfo(u.toLocalFile()).suffix().toLower())) out << u.toLocalFile();
+    return out;
+}
+
+void CanvasView::dragEnterEvent(QDragEnterEvent* ev) {
+    if (!imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
+}
+
+void CanvasView::dragMoveEvent(QDragMoveEvent* ev) {
+    if (!imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
+}
+
+void CanvasView::dropEvent(QDropEvent* ev) {
+    const QStringList paths = imagePathsFromMime(ev->mimeData());
+    if (paths.isEmpty() || !m_model) return;
+    ev->acceptProposedAction();
+    const QPointF s = mapToScene(ev->position().toPoint());
+    const QString id = elementAt(s);
+    const Element* e = element(id);
+    if (e && e->kind == ElementKind::Image && !e->locked) {
+        const ImageInfo inf = m_prov->info(paths.first());
+        if (!inf.exists) return;
+        setImagePath(*m_model, m_page, id, paths.first(), autoFill(inf.sizePx, e->rectMm.size(), focusFor(paths.first())));
+        return;
+    }
+    QVector<Element> add;
+    QPointF at = s;
+    for (const QString& p : paths) {
+        const ImageInfo inf = m_prov->info(p);
+        if (!inf.exists) continue;
+        const double w = pageRect().width() / 3;
+        const double h = w * inf.sizePx.height() / std::max(1, inf.sizePx.width());
+        Element ne;
+        ne.id = newId();
+        ne.kind = ElementKind::Image;
+        ne.rectMm = QRectF(at - QPointF(w / 2, h / 2), QSizeF(w, h));
+        ImageElement ie;
+        ie.path = p;
+        ie.crop = autoFill(inf.sizePx, ne.rectMm.size(), QPointF(0.5, 0.5));
+        ne.data = ie;
+        add << ne;
+        at += QPointF(8, 8);
+    }
+    if (!add.isEmpty()) selectIds(addElements(*m_model, m_page, add, QStringLiteral("Thêm ảnh")));
+}
+
+void CanvasView::drawBackground(QPainter* p, const QRectF& rect) {
+    QGraphicsView::drawBackground(p, rect);
+    if (!m_model || m_page >= m_model->doc().pages.size()) return;
+    const Document& d = m_model->doc();
+    const double b = d.settings.bleedMm;
+    const QRectF full = pageRect().adjusted(-b, -b, b, b);
+    const QString key = bgKey(d.pages[m_page], d.canvasSizeMm(), b);
+    if (key != m_bgKey) {
+        Document bg;
+        bg.settings = d.settings;
+        Page pg = d.pages[m_page];
+        pg.elements.clear();
+        bg.pages = {pg};
+        RenderOptions o;
+        o.preview = true;
+        o.drawLogo = false;
+        o.dpi = std::clamp(int(1600 / (std::max(full.width(), full.height()) / 25.4)), 20, 150);
+        m_bgCache = renderPage(bg, 0, *m_prov, o);
+        m_bgKey = key;
+    }
+    p->save();
+    p->setRenderHint(QPainter::SmoothPixmapTransform);
+    p->drawImage(full, m_bgCache);
+    p->restore();
+}
+
+void CanvasView::drawForeground(QPainter* p, const QRectF&) {
+    if (!m_model || m_page >= m_model->doc().pages.size()) return;
+    const Document& d = m_model->doc();
+    const QRectF pr = pageRect();
+    const double b = d.settings.bleedMm;
+    p->save();
+    p->setRenderHint(QPainter::Antialiasing);
+    if (m_showBleed && b > 0) {
+        QPainterPath outer;
+        outer.addRect(pr.adjusted(-b, -b, b, b));
+        QPainterPath inner;
+        inner.addRect(pr);
+        p->fillPath(outer.subtracted(inner), QColor(220, 60, 60, 40));
+    }
+    p->setPen(QPen(QColor(0, 0, 0, 90), 0));
+    p->setBrush(Qt::NoBrush);
+    p->drawRect(pr);
+    if (m_showSafe && d.settings.safeMarginMm > 0 && d.settings.kind != DocKind::Social) {
+        const double m = d.settings.safeMarginMm;
+        p->setPen(QPen(QColor(40, 120, 220, 120), 0, Qt::DashLine));
+        if (d.settings.spread) {
+            const double w = d.settings.pageSizeMm.width();
+            p->drawRect(QRectF(m, m, w - 2 * m, pr.height() - 2 * m));
+            p->drawRect(QRectF(w + m, m, w - 2 * m, pr.height() - 2 * m));
+        } else {
+            p->drawRect(pr.adjusted(m, m, -m, -m));
+        }
+    }
+    if (d.settings.spread) {
+        p->setPen(QPen(QColor(0, 0, 0, 110), 0, Qt::DashDotLine));
+        const double x = d.settings.pageSizeMm.width();
+        p->drawLine(QPointF(x, -b), QPointF(x, pr.height() + b));
+    }
+    // selection
+    const QColor sel(30, 136, 229);
+    for (const QString& id : expandGroups(d.pages[m_page], m_selection)) {
+        const Element* e = element(id);
+        if (!e) continue;
+        p->save();
+        p->translate(e->rectMm.center());
+        p->rotate(e->rotationDeg);
+        const QRectF l(-e->rectMm.width() / 2, -e->rectMm.height() / 2, e->rectMm.width(), e->rectMm.height());
+        p->setPen(QPen(id == m_cropId ? QColor(255, 170, 0) : sel, px(id == m_cropId ? 2 : 1.5), m_selection.contains(id) ? Qt::SolidLine : Qt::DashLine));
+        p->drawRect(l);
+        p->restore();
+    }
+    if (m_selection.size() == 1 && !cropMode()) {
+        if (const Element* e = element(m_selection.first()); e && !e->locked) {
+            const auto hs = handlePositions(*e);
+            p->setPen(QPen(sel, px(1.2)));
+            p->drawLine(e->rectMm.center() + rotated(QPointF(0, -e->rectMm.height() / 2), e->rotationDeg), hs[8]);
+            p->setBrush(Qt::white);
+            const double r = px(4.5);
+            for (int i = 0; i < 8; ++i) p->drawRect(QRectF(hs[i] - QPointF(r, r), QSizeF(2 * r, 2 * r)));
+            p->setBrush(sel);
+            p->drawEllipse(hs[8], r * 1.1, r * 1.1);
+        }
+    }
+    p->setPen(QPen(QColor(230, 0, 160), px(1)));
+    for (const auto& g : m_guides) {
+        if (g.orientation == Qt::Vertical) p->drawLine(QPointF(g.posMm, -b - 20), QPointF(g.posMm, pr.height() + b + 20));
+        else p->drawLine(QPointF(-b - 20, g.posMm), QPointF(pr.width() + b + 20, g.posMm));
+    }
+    p->restore();
+}
+
+}  // namespace ni
