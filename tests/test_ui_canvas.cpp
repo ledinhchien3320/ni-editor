@@ -1,5 +1,6 @@
 #include <QtTest>
 #include <QMimeData>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include "canvas_items.h"
@@ -150,6 +151,21 @@ private slots:
         const auto& ie = std::get<ImageElement>(el(*f.model, "f2").data);
         QCOMPARE(ie.path, photo);
         QVERIFY(!ie.crop.userAdjusted);
+    }
+    void test_dropTextTemplateSignals() {
+        auto f = make();
+        QSignalSpy spy(f.view.get(), &CanvasView::templateDropped);
+        QMimeData mime;
+        mime.setData("application/x-ni-template", "text-001");
+        const QPoint at = vp(*f.view, {100, 150});
+        QDragEnterEvent enter(at, Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(f.view->viewport(), &enter);
+        QVERIFY(enter.isAccepted());
+        QDropEvent drop(at, Qt::CopyAction, &mime, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(f.view->viewport(), &drop);
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(spy[0][0].toString(), QStringLiteral("text-001"));
+        QVERIFY(QLineF(spy[0][1].toPointF(), QPointF(100, 150)).length() < 1.0);
     }
     void test_swapFrames() {
         auto f = make();

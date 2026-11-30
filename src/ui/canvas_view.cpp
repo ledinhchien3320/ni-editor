@@ -490,15 +490,22 @@ QStringList CanvasView::imagePathsFromMime(const QMimeData* mime) const {
     return out;
 }
 
+static const char* kTemplateMime = "application/x-ni-template";
+
 void CanvasView::dragEnterEvent(QDragEnterEvent* ev) {
-    if (!imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
+    if (ev->mimeData()->hasFormat(kTemplateMime) || !imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
 }
 
 void CanvasView::dragMoveEvent(QDragMoveEvent* ev) {
-    if (!imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
+    if (ev->mimeData()->hasFormat(kTemplateMime) || !imagePathsFromMime(ev->mimeData()).isEmpty()) ev->acceptProposedAction();
 }
 
 void CanvasView::dropEvent(QDropEvent* ev) {
+    if (ev->mimeData()->hasFormat(kTemplateMime)) {
+        ev->acceptProposedAction();
+        emit templateDropped(QString::fromUtf8(ev->mimeData()->data(kTemplateMime)), mapToScene(ev->position().toPoint()));
+        return;
+    }
     const QStringList paths = imagePathsFromMime(ev->mimeData());
     if (paths.isEmpty() || !m_model) return;
     ev->acceptProposedAction();

@@ -39,6 +39,7 @@ signals:
     void selectionChanged(const QStringList& ids);
     void requestCropTool(const QString& elementId);
     void zoomChanged(double);
+    void templateDropped(const QString& templateId, QPointF posMm);
 
 protected:
     void mousePressEvent(QMouseEvent*) override;
