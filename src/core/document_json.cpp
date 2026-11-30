@@ -1,4 +1,5 @@
 #include "document_json.h"
+#include <QCryptographicHash>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -202,6 +203,7 @@ std::optional<Document> fromJsonCtx(const QJsonObject& o, const PathCtx& ctx, QS
         for (const auto& ev : po["elements"].toArray()) p.elements.append(elementFromJson(ev.toObject(), ctx));
         d.pages.append(p);
     }
+    if (d.pages.isEmpty()) d.pages.append(Page{newId(), {}, {}});
     return d;
 }
 
@@ -216,6 +218,18 @@ void forEachImagePath(Document& d, const std::function<void(QString&)>& fn) {
 }
 
 }  // namespace
+
+QByteArray elementKey(const Element& e) {
+    return QJsonDocument(elementToJson(e, PathCtx{})).toJson(QJsonDocument::Compact);
+}
+
+QByteArray pageKey(const Document& d, int page) {
+    if (page < 0 || page >= d.pages.size()) return {};
+    Document one = d;
+    one.pages = {d.pages[page]};
+    one.pages[0].id.clear();
+    return QCryptographicHash::hash(QJsonDocument(toJsonCtx(one, PathCtx{})).toJson(QJsonDocument::Compact), QCryptographicHash::Sha1);
+}
 
 QString colorToString(const QColor& c) { return c.isValid() ? c.name(QColor::HexArgb) : QString(); }
 QColor colorFromString(const QString& s) { return s.isEmpty() ? QColor() : QColor(s); }

@@ -1,4 +1,5 @@
 #include "tiff_writer.h"
+#include <QFile>
 #include <tiffio.h>
 #include <vector>
 
@@ -7,7 +8,11 @@ namespace ni {
 bool writeTiff(const QImage& in, const QByteArray& icc, int dpi, const QString& path, QString* error) {
     const bool sixteen = in.depth() == 64;
     const QImage img = sixteen ? in.convertToFormat(QImage::Format_RGBX64) : in.convertToFormat(QImage::Format_RGB888);
-    TIFF* t = TIFFOpen(path.toLocal8Bit().constData(), "w");
+#ifdef _WIN32
+    TIFF* t = TIFFOpenW(path.toStdWString().c_str(), "w");  // ANSI paths would mangle Vietnamese names
+#else
+    TIFF* t = TIFFOpen(QFile::encodeName(path).constData(), "w");
+#endif
     if (!t) {
         if (error) *error = QStringLiteral("Không ghi được tệp TIFF: %1").arg(path);
         return false;

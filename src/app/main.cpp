@@ -87,9 +87,9 @@ int main(int argc, char** argv) {
     }
 
     w.show();
-    w.checkAutosaveRecovery();
+    const bool recovered = w.checkAutosaveRecovery();
     const QStringList files = args.mid(1).filter(".nidesign");
-    if (!files.isEmpty()) w.openFile(files.first());
-    else QTimer::singleShot(0, &w, [&w] { w.newDocument(); });
+    if (!recovered && !files.isEmpty()) w.openFile(files.first());
+    else if (!recovered) QTimer::singleShot(0, &w, [&w] { w.newDocument(); });
     return app.exec();
 }

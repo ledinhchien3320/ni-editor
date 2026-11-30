@@ -11,6 +11,9 @@
 namespace ni {
 
 class ElementItem;
+}
+class QPlainTextEdit;
+namespace ni {
 
 class CanvasView : public QGraphicsView {
     Q_OBJECT
@@ -28,6 +31,7 @@ public:
     bool cropMode() const { return !m_cropId.isEmpty(); }
     QString cropElementId() const { return m_cropId; }
     void enterCropMode(const QString& elementId);
+    void editTextInline(const QString& elementId);
     void exitCropMode();
     QGraphicsItem* itemFor(const QString& elementId) const;
     QPointF rotationHandleMm(const QString& elementId) const;
@@ -53,10 +57,13 @@ protected:
     void dropEvent(QDropEvent*) override;
     void drawBackground(QPainter*, const QRectF&) override;
     void drawForeground(QPainter*, const QRectF&) override;
+    bool eventFilter(QObject*, QEvent*) override;
 
 private:
     enum class Mode { None, Move, Resize, Rotate, Swap, CropPan };
     void rebuild();
+    void clearItems();
+    void commitInlineEdit(bool apply);
     const Element* element(const QString& id) const;
     QString elementAt(QPointF sceneMm) const;
     int handleAt(QPointF sceneMm) const;  // 0..7 resize handles, 8 = rotate, -1 none
@@ -71,6 +78,9 @@ private:
     int m_page = 0;
     QStringList m_selection;
     QHash<QString, ElementItem*> m_items;
+    QHash<QString, QByteArray> m_itemKeys;
+    QPlainTextEdit* m_inline = nullptr;
+    QString m_inlineId;
     QVector<SnapGuide> m_guides;
     bool m_showBleed = true, m_showSafe = true;
 

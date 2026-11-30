@@ -1,6 +1,7 @@
 #include "properties_panel.h"
 #include "paths.h"
 #include <QCheckBox>
+#include <QEvent>
 #include <QColorDialog>
 #include <QComboBox>
 #include <QDoubleSpinBox>
@@ -143,9 +144,11 @@ PropertiesPanel::PropertiesPanel(DocumentModel* model, FontLibrary* fonts, Image
         editCurrent(FStyle, [&](Element& e) { if (auto* t = std::get_if<TextElement>(&e.data)) { t->style.family = fam; t->style.styleName.clear(); } }, QStringLiteral("Đổi font"));
         m_pickerPopup->hide();
     });
+    m_text->installEventFilter(this);
     connect(m_text, &QPlainTextEdit::textChanged, this, [this] {
         if (m_updating) return;
-        const QString v = normalizeInput(m_text->toPlainText());
+        // While typing only compose to NFC; trailing spaces are trimmed when the box loses focus.
+        const QString v = m_text->toPlainText().normalized(QString::NormalizationForm_C);
         editCurrent(FText, [&](Element& e) { if (auto* t = std::get_if<TextElement>(&e.data)) t->text = v; }, QStringLiteral("Sửa chữ"));
     });
     auto styleSpin = [this](int field, QDoubleSpinBox* sb, const std::function<void(TextStyle&, double)>& fn) {
@@ -315,6 +318,16 @@ void PropertiesPanel::setSelection(int page, const QStringList& ids) {
     refresh();
 }
 
+bool PropertiesPanel::eventFilter(QObject* obj, QEvent* ev) {
+    if (obj == m_text && ev->type() == QEvent::FocusOut) {
+        const Element* e = current();
+        const auto* t = e ? std::get_if<TextElement>(&e->data) : nullptr;
+        const QString clean = normalizeInput(m_text->toPlainText());
+        if (t && clean != t->text) editCurrent(FText, [&](Element& el) { if (auto* tt = std::get_if<TextElement>(&el.data)) tt->text = clean; }, QStringLiteral("Sửa chữ"));
+    }
+    return QScrollArea::eventFilter(obj, ev);
+}
+
 const Element* PropertiesPanel::current() const {
     if (!m_model || m_ids.isEmpty() || m_page >= m_model->doc().pages.size()) return nullptr;
     for (const auto& e : m_model->doc().pages[m_page].elements)
@@ -356,7 +369,7 @@ void PropertiesPanel::refresh() {
         m_rot->setValue(e->rotationDeg); m_opacity->setValue(e->opacity * 100);
         m_lock->setChecked(e->locked); m_hide->setChecked(e->hidden);
         if (auto* t = std::get_if<TextElement>(&e->data)) {
-            if (m_text->toPlainText() != t->text) m_text->setPlainText(t->text);
+            if (m_text->toPlainText().normalized(QString::NormalizationForm_C) != t->text) m_text->setPlainText(t->text);
             m_fontBtn->setText(t->style.family.isEmpty() ? QStringLiteral("(Mặc định)") : t->style.family);
             QFont f(t->style.family);
             f.setPointSize(13);

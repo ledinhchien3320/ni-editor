@@ -23,6 +23,9 @@ public:
     void setModel(DocumentModel*);
     void setSelection(int page, const QStringList& ids);
 
+protected:
+    bool eventFilter(QObject*, QEvent*) override;
+
 signals:
     void requestCropTool(const QString& id);
     void requestReplaceImage(const QString& id);

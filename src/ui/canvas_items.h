@@ -12,6 +12,7 @@ namespace ni {
 class ElementItem : public QGraphicsItem {
 public:
     ElementItem(const Element& e);
+    void setGeometryFrom(const Element& e);  // position/rotation changed, content identical
     QRectF boundingRect() const override;
     const QString& elementId() const { return m_el.id; }
     const Element& element() const { return m_el; }
@@ -43,10 +44,16 @@ class TextItem : public ElementItem {
 public:
     TextItem(const Element& e, const CoupleInfo& couple);
     void paint(QPainter*, const QStyleOptionGraphicsItem*, QWidget*) override;
+    QRectF boundingRect() const override;
     QString displayText() const;
+    int renderCount() const { return m_renders; }
 
 private:
     CoupleInfo m_couple;
+    int m_renders = 0;
+    QImage m_cache;
+    double m_cacheScale = 0;
+    double pad() const;
 };
 
 class DecorationItem : public ElementItem {

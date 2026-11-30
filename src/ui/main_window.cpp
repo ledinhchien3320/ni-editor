@@ -10,6 +10,7 @@
 #include <QFileInfo>
 #include <QInputDialog>
 #include <QLabel>
+#include <QLockFile>
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QProgressDialog>
@@ -51,6 +52,10 @@ Document defaultDocument() {
 }  // namespace
 
 MainWindow::MainWindow(FontLibrary* fonts, QWidget* parent) : QMainWindow(parent), m_fonts(fonts) {
+    m_sessionId = newId();
+    QDir().mkpath(autosaveDir());
+    m_sessionLock = std::make_unique<QLockFile>(autosaveDir() + "/session-" + m_sessionId + ".lock");
+    m_sessionLock->tryLock(0);
     m_prov = std::make_unique<ImageProvider>(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/proxies");
     m_lib.loadDir(ni::assetsDir() + "/templates", nullptr);
     m_lib.loadDir(userTemplateDir(), nullptr);
@@ -66,8 +71,10 @@ MainWindow::MainWindow(FontLibrary* fonts, QWidget* parent) : QMainWindow(parent
 }
 
 MainWindow::~MainWindow() {
-    // Clean exit: autosave no longer needed.
-    QDir(autosaveDir()).removeRecursively();
+    // Clean exit: this session's autosave is no longer needed (other running sessions keep theirs).
+    QFile::remove(autosavePath());
+    QFile::remove(autosavePath() + ".path");
+    if (m_sessionLock) m_sessionLock->unlock();
 }
 
 void MainWindow::buildUi() {
@@ -324,6 +331,8 @@ bool MainWindow::saveTo(const QString& path) {
     }
     m_model->setFilePath(d.filePath);
     m_model->markSaved();
+    QFile::remove(autosavePath());  // a stale autosave must never be offered over a newer saved file
+    QFile::remove(autosavePath() + ".path");
     updateTitle();
     return true;
 }
@@ -499,32 +508,54 @@ void MainWindow::exportFile() {
     if (box.clickedButton() == static_cast<QAbstractButton*>(openDir)) QDesktopServices::openUrl(QUrl::fromLocalFile(s.outputDir));
 }
 
+QString MainWindow::autosavePath() const { return autosaveDir() + "/session-" + m_sessionId + ".nidesign"; }
+
 void MainWindow::autosave() {
     if (!m_model->isDirty()) return;
     QDir().mkpath(autosaveDir());
     Document d = m_model->doc();
     const QString original = d.filePath;
     QString err;
-    if (saveDocument(d, autosaveDir() + "/current.nidesign", &err)) {
-        QFile f(autosaveDir() + "/current.path");
+    if (saveDocument(d, autosavePath(), &err)) {
+        QFile f(autosavePath() + ".path");
         if (f.open(QIODevice::WriteOnly)) f.write(original.toUtf8());
     }
 }
 
-void MainWindow::checkAutosaveRecovery() {
-    const QString file = autosaveDir() + "/current.nidesign";
-    if (!QFileInfo::exists(file)) return;
+bool MainWindow::checkAutosaveRecovery() {
+    // Only sessions whose lock is stale (the app crashed) are candidates; running instances keep their own files.
+    QStringList stale;
+    QString newest;
+    for (const QFileInfo& fi : QDir(autosaveDir()).entryInfoList({"session-*.nidesign"}, QDir::Files, QDir::Time)) {
+        if (fi.absoluteFilePath() == QFileInfo(autosavePath()).absoluteFilePath()) continue;
+        QLockFile lock(fi.absolutePath() + "/" + fi.completeBaseName() + ".lock");
+        if (!lock.tryLock(0)) continue;
+        lock.unlock();
+        stale << fi.absoluteFilePath();
+        if (newest.isEmpty()) newest = fi.absoluteFilePath();
+    }
+    auto cleanup = [&] {
+        for (const QString& f : stale) {
+            QFile::remove(f);
+            QFile::remove(f + ".path");
+            QFile::remove(QFileInfo(f).absolutePath() + "/" + QFileInfo(f).completeBaseName() + ".lock");
+        }
+    };
+    if (newest.isEmpty()) return false;
     if (QMessageBox::question(this, QStringLiteral("Khôi phục"), QStringLiteral("NI Editor đã đóng bất thường lần trước. Mở lại bản lưu tự động?")) != QMessageBox::Yes) {
-        QDir(autosaveDir()).removeRecursively();
-        return;
+        cleanup();
+        return false;
     }
     QString err;
-    auto d = loadDocument(file, &err);
-    if (!d) return;
-    QFile f(autosaveDir() + "/current.path");
-    d->filePath = f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+    auto d = loadDocument(newest, &err);
+    QFile f(newest + ".path");
+    const QString original = f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()) : QString();
+    cleanup();
+    if (!d) return false;
+    d->filePath = original;
     setDocument(*d);
     m_model->editDocument([](Document&) {}, QStringLiteral("Khôi phục"));  // mark dirty so the user saves it
+    return true;
 }
 
 }  // namespace ni

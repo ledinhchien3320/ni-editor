@@ -1,4 +1,6 @@
 #pragma once
+#include <QHash>
+#include <QIcon>
 #include <QWidget>
 #include "document_model.h"
 #include "image_source.h"
@@ -19,6 +21,7 @@ public:
     void addPage();
     void duplicatePage(int);
     void deletePage(int);
+    int renderCount() const { return m_renders; }
 
 signals:
     void pageSelected(int page);
@@ -31,6 +34,8 @@ private:
     QListWidget* m_list;
     QTimer* m_debounce;
     QSet<int> m_dirty;
+    QHash<QByteArray, QIcon> m_iconCache;
+    int m_renders = 0;
 };
 
 }  // namespace ni

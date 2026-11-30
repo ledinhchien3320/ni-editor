@@ -1,4 +1,4 @@
-; Inno Setup script for NI Editor (Windows installer). Build with:  iscc /DAppVersion=0.1.0 /DSourceDir=<deploy folder> ni-editor.iss
+﻿; Inno Setup script for NI Editor (Windows installer). Build with:  iscc /DAppVersion=0.1.0 /DSourceDir=<deploy folder> ni-editor.iss
 #ifndef AppVersion
   #define AppVersion "0.1.0"
 #endif
@@ -24,7 +24,8 @@ UninstallDisplayIcon={app}\NI Editor.exe
 WizardStyle=modern
 
 [Languages]
-Name: "vi"; MessagesFile: "compiler:Languages\Vietnamese.isl"
+; Vietnamese is not an official Inno Setup translation, so the wizard uses English; our own strings stay Vietnamese.
+Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Tạo biểu tượng trên màn hình"; GroupDescription: "Biểu tượng:"

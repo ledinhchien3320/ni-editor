@@ -103,11 +103,13 @@ QImage ImageProvider::proxy(const QString& path, int maxEdge) {
             return *it;
         }
     }
-    const QString diskName = m_cacheDir.isEmpty() ? QString()
-        : QDir(m_cacheDir).filePath(QString::fromLatin1(QCryptographicHash::hash(key.toUtf8(), QCryptographicHash::Sha1).toHex()) + ".jpg");
+    const QString diskBase = m_cacheDir.isEmpty() ? QString()
+        : QDir(m_cacheDir).filePath(QString::fromLatin1(QCryptographicHash::hash(key.toUtf8(), QCryptographicHash::Sha1).toHex()));
     QImage img;
-    if (!diskName.isEmpty() && QFileInfo::exists(diskName)) {
-        img = QImage(diskName);
+    // Opaque proxies are cached as JPEG, images with transparency (logos) as PNG so alpha survives.
+    for (const char* ext : {".png", ".jpg"}) {
+        if (diskBase.isEmpty() || !img.isNull() || !QFileInfo::exists(diskBase + ext)) continue;
+        img = QImage(diskBase + ext);
         if (!img.isNull()) img.setColorSpace(QColorSpace::SRgb);
     }
     if (img.isNull()) {
@@ -117,10 +119,11 @@ QImage ImageProvider::proxy(const QString& path, int maxEdge) {
             img = img.scaled(fitRounded(img.size(), QSize(maxEdge, maxEdge)), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
         img = normalizeFormat(img, false);
         img.convertToColorSpace(QColorSpace::SRgb);
-        if (!diskName.isEmpty()) {
-            QImageWriter w(diskName, "jpg");
-            w.setQuality(90);
-            w.write(img.hasAlphaChannel() ? img.convertToFormat(QImage::Format_RGB32) : img);
+        if (!diskBase.isEmpty()) {
+            const bool alpha = img.hasAlphaChannel();
+            QImageWriter w(diskBase + (alpha ? ".png" : ".jpg"), alpha ? "png" : "jpg");
+            if (!alpha) w.setQuality(90);
+            w.write(img);
         }
     }
     QMutexLocker l(&m_mutex);

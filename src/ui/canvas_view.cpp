@@ -2,14 +2,19 @@
 #include "paths.h"
 #include <QApplication>
 #include <QFileInfo>
+#include "paths.h"
 #include <QImageReader>
 #include <QKeyEvent>
+#include <QPlainTextEdit>
+#include <QSvgRenderer>
 #include <QMimeData>
 #include <QPainter>
 #include <QScrollBar>
 #include <QtMath>
 #include "canvas_items.h"
 #include "crop.h"
+#include "document_json.h"
+#include "text_vars.h"
 #include "face_detector.h"
 #include "renderer.h"
 
@@ -61,6 +66,7 @@ void CanvasView::setModel(DocumentModel* model) {
     m_model = model;
     m_selection.clear();
     m_cropId.clear();
+    clearItems();
     if (!m_model) return;
     connect(m_model, &DocumentModel::pageChanged, this, [this](int p) { if (p == m_page) rebuild(); });
     connect(m_model, &DocumentModel::documentChanged, this, [this] {
@@ -70,7 +76,15 @@ void CanvasView::setModel(DocumentModel* model) {
     rebuild();
 }
 
+void CanvasView::clearItems() {
+    scene()->clear();
+    m_items.clear();
+    m_itemKeys.clear();
+}
+
 void CanvasView::setPage(int page) {
+    commitInlineEdit(true);
+    clearItems();
     m_page = page;
     m_selection.clear();
     m_cropId.clear();
@@ -84,26 +98,45 @@ QRectF CanvasView::pageRect() const {
 }
 
 void CanvasView::rebuild() {
-    scene()->clear();
-    m_items.clear();
-    if (!m_model || m_page < 0 || m_page >= m_model->doc().pages.size()) return;
+    if (!m_model || m_page < 0 || m_page >= m_model->doc().pages.size()) {
+        clearItems();
+        return;
+    }
     const Document& d = m_model->doc();
     const double b = d.settings.bleedMm;
     const QRectF pr = pageRect();
     const double margin = std::max(pr.width(), pr.height()) * 0.08;
     scene()->setSceneRect(pr.adjusted(-b - margin, -b - margin, b + margin, b + margin));
+    // Reuse items whose content is unchanged (moves/rotations only update geometry) so drags stay fast.
+    const QByteArray couple = (d.couple.bride + '|' + d.couple.groom + '|' + d.couple.date + '|' + d.couple.venue).toUtf8();
+    QHash<QString, ElementItem*> items;
+    QHash<QString, QByteArray> keys;
     int z = 0;
     for (const Element& e : d.pages[m_page].elements) {
-        ElementItem* item = nullptr;
-        switch (e.kind) {
-            case ElementKind::Image: item = new FrameItem(e, m_prov); break;
-            case ElementKind::Text: item = new TextItem(e, d.couple); break;
-            case ElementKind::Decoration: item = new DecorationItem(e, ni::assetsDir()); break;
+        Element shape = e;
+        shape.rectMm.moveTopLeft(QPointF(0, 0));
+        shape.rotationDeg = 0;
+        QByteArray key = elementKey(shape);
+        if (e.kind == ElementKind::Text) key += couple;
+        ElementItem* item = m_items.take(e.id);
+        if (item && m_itemKeys.value(e.id) == key) {
+            item->setGeometryFrom(e);
+        } else {
+            if (item) { scene()->removeItem(item); delete item; }
+            switch (e.kind) {
+                case ElementKind::Image: item = new FrameItem(e, m_prov); break;
+                case ElementKind::Text: item = new TextItem(e, d.couple); break;
+                case ElementKind::Decoration: item = new DecorationItem(e, ni::assetsDir()); break;
+            }
+            scene()->addItem(item);
         }
         item->setZValue(z++);
-        scene()->addItem(item);
-        m_items.insert(e.id, item);
+        items.insert(e.id, item);
+        keys.insert(e.id, key);
     }
+    for (ElementItem* left : std::as_const(m_items)) { scene()->removeItem(left); delete left; }
+    m_items = items;
+    m_itemKeys = keys;
     QStringList keep;
     for (const auto& id : m_selection)
         if (m_items.contains(id)) keep << id;
@@ -421,6 +454,66 @@ void CanvasView::mouseDoubleClickEvent(QMouseEvent* ev) {
     const QString id = elementAt(mapToScene(ev->position().toPoint()));
     const Element* e = element(id);
     if (e && e->kind == ElementKind::Image) enterCropMode(id);
+    if (e && e->kind == ElementKind::Text && !e->locked) editTextInline(id);
+}
+
+void CanvasView::editTextInline(const QString& id) {
+    const Element* e = element(id);
+    if (!e || e->kind != ElementKind::Text) return;
+    if (!m_inline) {
+        m_inline = new QPlainTextEdit(viewport());
+        m_inline->setObjectName("inlineTextEditor");
+        m_inline->setToolTip(QStringLiteral("Ctrl+Enter để xong, Esc để hủy"));
+        m_inline->installEventFilter(this);
+    }
+    selectIds({id});
+    m_inlineId = id;
+    QPolygonF poly;
+    for (const QPointF& c : {QPointF(-0.5, -0.5), QPointF(0.5, -0.5), QPointF(0.5, 0.5), QPointF(-0.5, 0.5)})
+        poly << e->rectMm.center() + rotated(QPointF(c.x() * e->rectMm.width(), c.y() * e->rectMm.height()), e->rotationDeg);
+    QRect r = mapFromScene(poly).boundingRect();
+    r.setWidth(std::max(r.width(), 260));
+    r.setHeight(std::max(r.height(), 70));
+    QFont f = m_inline->font();
+    f.setPixelSize(16);
+    m_inline->setFont(f);
+    m_inline->setGeometry(r.intersected(viewport()->rect().adjusted(0, 0, -2, -2)).isEmpty() ? QRect(20, 20, 300, 80) : r);
+    m_inline->setPlainText(std::get<TextElement>(e->data).text);
+    m_inline->selectAll();
+    m_inline->show();
+    m_inline->setFocus();
+}
+
+void CanvasView::commitInlineEdit(bool apply) {
+    if (!m_inline || m_inlineId.isEmpty()) return;
+    const QString id = m_inlineId;
+    m_inlineId.clear();
+    m_inline->hide();
+    const Element* e = element(id);
+    if (apply && e) {
+        const QString v = normalizeInput(m_inline->toPlainText());
+        if (v != std::get<TextElement>(e->data).text) setText(*m_model, m_page, id, v);
+    }
+    setFocus();
+}
+
+bool CanvasView::eventFilter(QObject* obj, QEvent* ev) {
+    if (obj == m_inline) {
+        if (ev->type() == QEvent::KeyPress) {
+            auto* k = static_cast<QKeyEvent*>(ev);
+            if ((k->key() == Qt::Key_Return || k->key() == Qt::Key_Enter) && (k->modifiers() & Qt::ControlModifier)) {
+                commitInlineEdit(true);
+                return true;
+            }
+            if (k->key() == Qt::Key_Escape) {
+                commitInlineEdit(false);
+                return true;
+            }
+        } else if (ev->type() == QEvent::FocusOut) {
+            commitInlineEdit(true);
+        }
+    }
+    return QGraphicsView::eventFilter(obj, ev);
 }
 
 void CanvasView::wheelEvent(QWheelEvent* ev) {
@@ -579,6 +672,28 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
         QPainterPath inner;
         inner.addRect(pr);
         p->fillPath(outer.subtracted(inner), QColor(220, 60, 60, 40));
+    }
+    if (d.logo.enabled && QFileInfo::exists(d.logo.path)) {
+        QImage logo;
+        if (d.logo.path.endsWith(".svg", Qt::CaseInsensitive)) {
+            QSvgRenderer r(d.logo.path);
+            const QSizeF ds = r.defaultSize();
+            logo = QImage(QSize(600, std::max(1, int(600 * ds.height() / std::max(1.0, ds.width())))), QImage::Format_ARGB32_Premultiplied);
+            logo.fill(Qt::transparent);
+            QPainter lp(&logo);
+            r.render(&lp);
+        } else {
+            logo = m_prov->proxy(d.logo.path, 1024);
+        }
+        if (!logo.isNull()) {
+            const double h = d.logo.widthMm * logo.height() / std::max(1, logo.width());
+            const QPointF c(d.logo.posNorm.x() * pr.width(), d.logo.posNorm.y() * pr.height());
+            p->save();
+            p->setOpacity(d.logo.opacity);
+            p->setRenderHint(QPainter::SmoothPixmapTransform);
+            p->drawImage(QRectF(c - QPointF(d.logo.widthMm / 2, h / 2), QSizeF(d.logo.widthMm, h)), logo);
+            p->restore();
+        }
     }
     p->setPen(QPen(QColor(0, 0, 0, 90), 0));
     p->setBrush(Qt::NoBrush);

@@ -15,8 +15,10 @@ struct RenderOptions {
     QColorSpace target = QColorSpace::SRgb;
     bool sixteenBit = false;
     bool preview = false;  // use proxies
+    int proxyMaxEdge = 2560;
     bool drawLogo = true;
     QString assetsDir = ni::assetsDir();
+    QStringList* failedImages = nullptr;  // export: images that exist but could not be decoded
 };
 
 QSize renderSizePx(const Document&, const RenderOptions&);

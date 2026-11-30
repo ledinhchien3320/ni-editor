@@ -37,7 +37,7 @@ protected:
         p.setRenderHint(QPainter::Antialiasing);
         p.save();
         p.translate(r.center());
-        p.rotate(-m_d->m_angle);
+        p.setTransform(m_d->previewRotation(), true);
         p.scale(m_d->m_flipH ? -1 : 1, m_d->m_flipV ? -1 : 1);
         p.translate(-r.center());
         p.setTransform(t, true);
@@ -252,6 +252,12 @@ void CropToolDialog::reset() {
     m_rect = QRectF(QPointF(0, 0), QSizeF(m_img.size()));
     applyAspect();
     syncUi();
+}
+
+QTransform CropToolDialog::previewRotation() const {
+    QTransform t;
+    t.rotate(m_angle);  // same direction as imageToFrame()
+    return t;
 }
 
 QSizeF CropToolDialog::resultFrameMm() const {

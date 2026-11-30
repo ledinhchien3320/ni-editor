@@ -299,6 +299,7 @@ ExportDialog::ExportDialog(const Document& d, int current, QWidget* parent) : QD
     const ExportSettings def = defaultExportSettings(d.settings.kind);
     auto* f = new QFormLayout(this);
     m_format = new QComboBox;
+    m_format->setObjectName("formatBox");
     m_format->addItem("JPEG", int(ExportFormat::Jpeg));
     m_format->addItem("PNG", int(ExportFormat::Png));
     m_format->addItem("TIFF 8-bit", int(ExportFormat::Tiff8));
@@ -308,6 +309,7 @@ ExportDialog::ExportDialog(const Document& d, int current, QWidget* parent) : QD
     m_quality->setRange(60, 100);
     m_quality->setValue(def.jpegQuality);
     m_color = new QComboBox;
+    m_color->setObjectName("colorBox");
     m_color->addItem(QStringLiteral("Theo ảnh gốc"), int(ColorTarget::Source));
     m_color->addItem("sRGB", int(ColorTarget::SRgb));
     m_color->addItem("Adobe RGB (1998)", int(ColorTarget::AdobeRgb));
@@ -361,6 +363,13 @@ ExportDialog::ExportDialog(const Document& d, int current, QWidget* parent) : QD
 void ExportDialog::updatePreview() {
     const auto fmt = ExportFormat(m_format->currentData().toInt());
     m_quality->setEnabled(fmt == ExportFormat::Jpeg);
+    if (fmt == ExportFormat::Pdf) {
+        m_color->setCurrentIndex(m_color->findData(int(ColorTarget::SRgb)));
+        m_color->setToolTip(QStringLiteral("PDF luôn xuất theo sRGB để nhà in đọc đúng màu. Dùng TIFF/JPEG nếu cần Adobe RGB."));
+    } else {
+        m_color->setToolTip(QString());
+    }
+    m_color->setEnabled(fmt != ExportFormat::Pdf);
     const QString ext = fmt == ExportFormat::Jpeg ? "jpg" : fmt == ExportFormat::Png ? "png" : fmt == ExportFormat::Pdf ? "pdf" : "tif";
     m_preview->setText(expandName(m_pattern->text(), m_doc, std::max(0, m_current)) + "." + ext);
 }
@@ -369,7 +378,7 @@ ExportSettings ExportDialog::settings() const {
     ExportSettings s;
     s.format = ExportFormat(m_format->currentData().toInt());
     s.jpegQuality = m_quality->value();
-    s.color = ColorTarget(m_color->currentData().toInt());
+    s.color = s.format == ExportFormat::Pdf ? ColorTarget::SRgb : ColorTarget(m_color->currentData().toInt());
     s.iccPath = m_icc;
     s.scale = m_scale->isEnabled() ? m_scale->currentData().toDouble() : 1.0;
     s.includeBleed = m_bleed->isChecked();

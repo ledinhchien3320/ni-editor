@@ -17,8 +17,9 @@ double coverBase(QSize img, QSizeF frame) {
 }
 
 QImage loadForRender(ImageProvider& prov, const QString& path, const RenderOptions& o) {
-    if (o.preview) return prov.proxy(path);
-    return prov.full(path, o.target, o.sixteenBit);
+    QImage img = o.preview ? prov.proxy(path, o.proxyMaxEdge) : prov.full(path, o.target, o.sixteenBit);
+    if (img.isNull() && o.failedImages && !path.isEmpty() && !o.failedImages->contains(path)) o.failedImages->append(path);
+    return img;
 }
 
 void paintImageElement(QPainter& p, const Element& e, const ImageElement& ie, ImageProvider& prov,
@@ -240,13 +241,19 @@ QPainterPath layoutText(const TextElement& t, const QString& text, const QRectF&
 }
 }  // namespace
 
-QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, const CoupleInfo& couple) {
+QPainterPath textPath(const TextElement& t, const QRectF& boxIn, double pxPerMm, const CoupleInfo& couple) {
+    // Layout (line breaks, fit-to-box) always happens at a fixed reference resolution and the vector result is
+    // scaled, so screen and print wrap identically.
+    constexpr double kRef = 10.0;
+    const double k = pxPerMm / kRef;
+    const QRectF box(0, 0, boxIn.width() / k, boxIn.height() / k);
+    QTransform out = QTransform::fromScale(k, k) * QTransform::fromTranslate(boxIn.left(), boxIn.top());
     QString text = resolveVars(t.text, couple);
     if (t.style.uppercase) text = text.toUpper();
-    const int base = std::max(1, qRound(ptToMm(t.style.sizePt) * pxPerMm));
+    const int base = std::max(1, qRound(ptToMm(t.style.sizePt) * kRef));
     int size = base;
     QPainterPath path = layoutText(t, text, box, size);
-    if (!t.style.fitToBox) return path;
+    if (!t.style.fitToBox) return out.map(path);
     auto fits = [&](const QPainterPath& pth) {
         const QRectF r = pth.boundingRect();
         return r.height() <= box.height() && r.width() <= box.width();
@@ -254,7 +261,7 @@ QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, c
     // Prefer keeping each line unbroken (names, short phrases) if that needs at most a moderate shrink.
     for (int s = base; s >= base * 0.72 && s > 2; s = int(s * 0.95)) {
         QPainterPath one = layoutText(t, text, box, s, false);
-        if (fits(one)) return one;
+        if (fits(one)) return out.map(one);
     }
     for (int i = 0; i < 40 && size > 2; ++i) {
         const QRectF r = path.boundingRect();
@@ -262,7 +269,7 @@ QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, c
         size = std::max(2, int(size * 0.93));
         path = layoutText(t, text, box, size);
     }
-    return path;
+    return out.map(path);
 }
 
 void drawText(QPainter& p, const TextElement& t, const QRectF& box, double pxPerMm, const CoupleInfo& couple) {
@@ -339,7 +346,7 @@ void paintPage(QPainter& p, const Document& d, int pageIndex, ImageProvider& pro
             QPainter lp(&logo);
             r.render(&lp);
         } else {
-            logo = prov.proxy(d.logo.path, 2048);
+            logo = loadForRender(prov, d.logo.path, o);
         }
         if (!logo.isNull()) {
             const double h = d.logo.widthMm * logo.height() / std::max(1, logo.width());

@@ -28,6 +28,13 @@ ElementItem::ElementItem(const Element& e) : m_el(e) {
     setVisible(!e.hidden);
 }
 
+void ElementItem::setGeometryFrom(const Element& e) {
+    m_el.rectMm = e.rectMm;
+    m_el.rotationDeg = e.rotationDeg;
+    setPos(e.rectMm.center());
+    setRotation(e.rotationDeg);
+}
+
 QRectF ElementItem::boundingRect() const {
     return localRect().adjusted(-2, -2, 2, 2);
 }
@@ -104,13 +111,35 @@ QString TextItem::displayText() const {
     return resolveVars(std::get<TextElement>(m_el.data).text, m_couple);
 }
 
+double TextItem::pad() const { return m_el.rectMm.height() * 0.35 + 3.0; }
+
+QRectF TextItem::boundingRect() const {
+    const double d = pad();
+    return localRect().adjusted(-d, -d, d, d);
+}
+
 void TextItem::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*) {
-    const QRectF r = localRect();
-    p->save();
-    p->translate(r.topLeft());
-    p->scale(1.0 / kTextPxPerMm, 1.0 / kTextPxPerMm);
-    drawText(*p, std::get<TextElement>(m_el.data), QRectF(QPointF(0, 0), r.size() * kTextPxPerMm), kTextPxPerMm, m_couple);
-    p->restore();
+    // Text (with blurred shadow) is rendered once per zoom level and cached; repaints just blit it.
+    const QTransform wt = p->worldTransform();
+    double scale = std::sqrt(wt.m11() * wt.m11() + wt.m12() * wt.m12());
+    const QRectF br = boundingRect();
+    scale = std::min(scale, 6000.0 / std::max(br.width(), br.height()));
+    if (m_cache.isNull() || std::abs(scale - m_cacheScale) > m_cacheScale * 0.2) {
+        ++m_renders;
+        m_cacheScale = scale;
+        m_cache = QImage(QSize(std::max(1, int(br.width() * scale)), std::max(1, int(br.height() * scale))), QImage::Format_ARGB32_Premultiplied);
+        m_cache.fill(Qt::transparent);
+        QPainter cp(&m_cache);
+        cp.setRenderHint(QPainter::Antialiasing);
+        cp.scale(scale, scale);
+        cp.translate(-br.topLeft());
+        const QRectF r = localRect();
+        cp.translate(r.topLeft());
+        cp.scale(1.0 / kTextPxPerMm, 1.0 / kTextPxPerMm);
+        drawText(cp, std::get<TextElement>(m_el.data), QRectF(QPointF(0, 0), r.size() * kTextPxPerMm), kTextPxPerMm, m_couple);
+    }
+    p->setRenderHint(QPainter::SmoothPixmapTransform);
+    p->drawImage(br, m_cache);
 }
 
 DecorationItem::DecorationItem(const Element& e, const QString& assetsDir) : ElementItem(e) {

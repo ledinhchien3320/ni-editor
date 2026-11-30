@@ -3,6 +3,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QImageReader>
 #include <QImageWriter>
 #include <QPageSize>
 #include <QPdfWriter>
@@ -77,6 +78,8 @@ QString uniquePath(const QString& dir, const QString& base, const QString& ext) 
 }
 
 QColorSpace resolveColorTarget(const ExportSettings& s, const Document& d, int pageIndex, ImageProvider& prov) {
+    // Qt's PDF writer cannot embed an ICC output intent, so PDF pixels must be sRGB to be read correctly.
+    if (s.format == ExportFormat::Pdf) return QColorSpace::SRgb;
     switch (s.color) {
         case ColorTarget::SRgb: return QColorSpace::SRgb;
         case ColorTarget::AdobeRgb: return QColorSpace::AdobeRgb;
@@ -117,11 +120,36 @@ ExportResult exportDocument(const Document& d, const ExportSettings& s, ImagePro
         r.error = QStringLiteral("Không tìm thấy ảnh gốc, hãy liên kết lại trước khi xuất:\n") + r.missingImages.join('\n');
         return r;
     }
+    QStringList unreadable;
+    for (int i : pages) {
+        auto check = [&](const QString& p) {
+            if (p.isEmpty() || unreadable.contains(p)) return;
+            QImageReader rd(p);
+            if (!rd.canRead() || !rd.size().isValid()) unreadable << p;
+        };
+        for (const auto& e : d.pages[i].elements)
+            if (auto* im = std::get_if<ImageElement>(&e.data); im && !e.hidden) check(im->path);
+        if (d.pages[i].background.kind == Background::BlurredImage) check(d.pages[i].background.imagePath);
+    }
+    if (d.logo.enabled && !d.logo.path.endsWith(".svg", Qt::CaseInsensitive)) {
+        QImageReader rd(d.logo.path);
+        if (!rd.canRead()) unreadable << d.logo.path;
+    }
+    auto unreadableError = [](const QStringList& files) {
+        return QStringLiteral("Không đọc được ảnh gốc (tệp hỏng hoặc mất kết nối NAS), hãy kiểm tra lại trước khi xuất:\n") + files.join('\n');
+    };
+    if (!unreadable.isEmpty()) {
+        r.missingImages = unreadable;
+        r.error = unreadableError(unreadable);
+        return r;
+    }
     if (!QDir().mkpath(s.outputDir)) {
         r.error = QStringLiteral("Không tạo được thư mục xuất: %1").arg(s.outputDir);
         return r;
     }
+    QStringList failed;
     RenderOptions o;
+    o.failedImages = &failed;
     o.dpi = qRound(d.settings.dpi * s.scale);
     o.includeBleed = s.includeBleed;
     o.sixteenBit = s.format == ExportFormat::Tiff16;
@@ -146,6 +174,13 @@ ExportResult exportDocument(const Document& d, const ExportSettings& s, ImagePro
             p.translate(b, b);
             paintPage(p, d, pages[n], prov, o, pxPerMm);
             p.restore();
+            if (!failed.isEmpty()) {
+                p.end();
+                QFile::remove(path);
+                r.missingImages = failed;
+                r.error = unreadableError(failed);
+                return r;
+            }
             if (progress && !progress(n + 1, pages.size())) {
                 p.end();
                 QFile::remove(path);
@@ -163,6 +198,13 @@ ExportResult exportDocument(const Document& d, const ExportSettings& s, ImagePro
         const int pi = pages[n];
         o.target = resolveColorTarget(s, d, pi, prov);
         QImage img = renderPage(d, pi, prov, o);
+        if (!failed.isEmpty()) {
+            for (const QString& f : r.files) QFile::remove(f);
+            r.files.clear();
+            r.missingImages = failed;
+            r.error = unreadableError(failed);
+            return r;
+        }
         const QString path = uniquePath(s.outputDir, expandName(s.namePattern, d, pi), ext);
         QString err;
         bool ok = false;

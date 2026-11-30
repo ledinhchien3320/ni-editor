@@ -7,6 +7,7 @@
 #include "template.h"
 
 class QLabel;
+class QLockFile;
 class QTimer;
 
 namespace ni {
@@ -38,7 +39,9 @@ public:
     void autoLayoutAlbum(const QStringList& imagePaths);
     void applyTemplateToPage(const QString& templateId);
     void insertTextDecor(const QString& templateId, std::optional<QPointF> posMm = {});
-    void checkAutosaveRecovery();
+    bool checkAutosaveRecovery();  // true if a crashed session was restored
+    void autosaveNow() { autosave(); }
+    QString autosavePath() const;
 
 protected:
     void closeEvent(QCloseEvent*) override;
@@ -68,6 +71,8 @@ private:
     QWidget* m_stripDock = nullptr;
     QLabel* m_zoomLabel = nullptr;
     QTimer* m_autosave = nullptr;
+    QString m_sessionId;
+    std::unique_ptr<QLockFile> m_sessionLock;
 };
 
 }  // namespace ni

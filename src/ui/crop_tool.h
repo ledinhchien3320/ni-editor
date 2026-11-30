@@ -32,6 +32,7 @@ public:
     QRectF cropRectPx() const { return m_rect; }
     QSize imageSizePx() const { return m_img.size(); }
     Ratio ratio() const { return m_ratio; }
+    QTransform previewRotation() const;  // rotation applied to the image in the dialog preview
 
 private:
     double targetAspect() const;  // 0 = free

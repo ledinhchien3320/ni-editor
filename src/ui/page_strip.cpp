@@ -6,6 +6,7 @@
 #include <QSet>
 #include <QTimer>
 #include <QVBoxLayout>
+#include "document_json.h"
 #include "renderer.h"
 
 namespace ni {
@@ -83,12 +84,20 @@ void PageStrip::rebuild() {
 
 void PageStrip::refreshThumb(int p) {
     if (!m_model || p < 0 || p >= m_list->count()) return;
-    RenderOptions o;
-    o.preview = true;
-    o.includeBleed = false;
-    const QSizeF c = m_model->doc().canvasSizeMm();
-    o.dpi = std::max(8, int(180 / (c.width() / 25.4)));
-    m_list->item(p)->setIcon(QIcon(QPixmap::fromImage(renderPage(m_model->doc(), p, *m_prov, o))));
+    const QByteArray key = pageKey(m_model->doc(), p);
+    auto it = m_iconCache.find(key);
+    if (it == m_iconCache.end()) {
+        ++m_renders;
+        RenderOptions o;
+        o.preview = true;
+        o.includeBleed = false;
+        o.proxyMaxEdge = 384;
+        const QSizeF c = m_model->doc().canvasSizeMm();
+        o.dpi = std::max(8, int(180 / (c.width() / 25.4)));
+        if (m_iconCache.size() > 500) m_iconCache.clear();
+        it = m_iconCache.insert(key, QIcon(QPixmap::fromImage(renderPage(m_model->doc(), p, *m_prov, o))));
+    }
+    m_list->item(p)->setIcon(*it);
 }
 
 void PageStrip::movePage(int from, int to) {

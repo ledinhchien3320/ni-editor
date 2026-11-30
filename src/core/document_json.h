@@ -13,6 +13,10 @@ std::optional<Document> loadDocument(const QString& path, QString* error);
 QStringList missingImages(const Document&);
 int relinkImage(Document&, const QString& oldPath, const QString& newPath);
 
+// Stable content keys used for change detection in the UI.
+QByteArray elementKey(const Element&);
+QByteArray pageKey(const Document&, int page);
+
 // Helpers shared with template serialization.
 QString colorToString(const QColor&);
 QColor colorFromString(const QString&);
