@@ -1,0 +1,3 @@
+{"id": "fx-album-wide", "kind": "album", "name": "Album ngang", "tags": [], "aspect": 1.333, "spread": false, "imageCount": 1,
+ "background": {"kind": "color", "color": "#FFFFFFFF"},
+ "slots": [{"rect": [0, 0, 1, 1], "orientation": "landscape"}], "texts": [], "decorations": []}

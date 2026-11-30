@@ -1,0 +1,5 @@
+{"id": "fx-text-names", "kind": "text", "name": "Tên cặp đôi", "tags": [], "aspect": 3.0, "spread": false, "imageCount": 0,
+ "background": {"kind": "color", "color": "#00000000"}, "slots": [],
+ "texts": [{"rect": [0, 0, 1, 0.7], "text": "{{bride}} & {{groom}}", "style": {"family": "Allura", "sizeRel": 0.5, "color": "#FF000000", "align": "center"}},
+           {"rect": [0, 0.75, 1, 0.25], "text": "{{date}}", "style": {"family": "Cormorant Garamond", "sizeRel": 0.15, "color": "#FF000000", "align": "center", "uppercase": true, "letterSpacingPct": 20}}],
+ "decorations": []}

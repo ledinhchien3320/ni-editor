@@ -1,0 +1,4 @@
+{"id": "fx-album-3", "kind": "album", "name": "Album 3 ảnh", "tags": ["3 ảnh"], "aspect": 0.75, "spread": false, "imageCount": 3,
+ "background": {"kind": "texture", "textureId": "paper-02"},
+ "slots": [{"rect": [0.05, 0.05, 0.9, 0.5], "orientation": "any"}, {"rect": [0.05, 0.6, 0.43, 0.35], "orientation": "any"}, {"rect": [0.52, 0.6, 0.43, 0.35], "orientation": "any"}],
+ "texts": [], "decorations": []}

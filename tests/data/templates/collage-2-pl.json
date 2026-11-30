@@ -1,0 +1,5 @@
+{"id": "fx-collage-2", "kind": "collage", "name": "Hai ảnh dọc-ngang", "tags": ["2 ảnh"], "aspect": 1.0, "spread": false, "imageCount": 2,
+ "background": {"kind": "color", "color": "#FFFFFFFF"},
+ "slots": [{"rect": [0.05, 0.05, 0.4, 0.9], "orientation": "portrait"}, {"rect": [0.5, 0.3, 0.45, 0.4], "orientation": "landscape", "cornerRadius": 0.02}],
+ "texts": [{"rect": [0.5, 0.75, 0.45, 0.15], "text": "{{bride}} & {{groom}}", "style": {"family": "Allura", "sizeRel": 0.06, "color": "#FF3A2E2A", "align": "center"}}],
+ "decorations": [{"svg": "divider-03", "rect": [0.55, 0.9, 0.35, 0.03], "tint": "#FFC9A96E"}]}
