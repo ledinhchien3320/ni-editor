@@ -6,7 +6,7 @@ set(CMAKE_AUTOMOC ON)
 option(NI_BUILD_TESTS "Build tests" ON)
 
 find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Svg Test)
-find_package(OpenCV 4.6 REQUIRED COMPONENTS core imgproc dnn objdetect)
+find_package(OpenCV 4.8 REQUIRED COMPONENTS core imgproc dnn objdetect)
 find_package(TIFF REQUIRED)
 
 set(NI_ASSETS_DIR "${CMAKE_SOURCE_DIR}/assets")
