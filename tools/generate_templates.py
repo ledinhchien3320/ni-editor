@@ -190,6 +190,79 @@ def text_templates():
             txt([0, 0.7, 0.8, 0.16], "{{date}}", SANS[i % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=45),
             txt([0.82, 0.0, 0.18, 0.9], "\n".join(c), ZH[i % len(ZH)], 0.14, "#FF8E1E1E", lineHeight=1.1)], tags=["Hàn", "Trung"])
 
+    zq, zm, km, ep = PHRASES["zh_quotes"], PHRASES["zh_mood"], PHRASES["ko_mood"], PHRASES["en_photo"]
+    # P1 one-sheet movie poster: cast line, big title, tagline, release line, billing block
+    for i, title in enumerate(ep[:12]):
+        cjk = (zm[i % len(zm)][0], ZH[i % len(ZH)]) if i % 2 == 0 else (km[i % len(km)][0], KR[i % len(KR)])
+        emit_text(title, 0.72, [
+            txt([0.06, 0.03, 0.88, 0.05], "{{bride}}      {{groom}}", SANS[i % len(SANS)], 0.022, CHARCOAL, uppercase=True, letterSpacingPct=45),
+            txt([0.06, 0.3, 0.88, 0.22], title.upper() if i % 3 else title, (CONDENSED + SERIF)[i % (len(CONDENSED) + len(SERIF))], 0.1, INK, letterSpacingPct=6),
+            txt([0.06, 0.53, 0.88, 0.07], cjk[0], cjk[1], 0.035, GREY, letterSpacingPct=25),
+            txt([0.06, 0.76, 0.88, 0.04], ["COMING SOON", "IN THEATERS {{date}}", "NOW SHOWING", "PREMIERE {{date}}"][i % 4], SANS[(i + 1) % len(SANS)], 0.02, INK, uppercase=True, letterSpacingPct=55),
+            txt([0.1, 0.83, 0.8, 0.12], "A {{venue}} FILM  ·  STARRING {{bride}} AND {{groom}}  ·  PHOTOGRAPHY BY LOVE  ·  "
+                "MUSIC BY THE WIND  ·  DIRECTED BY FATE  ·  {{date}}", CONDENSED[i % len(CONDENSED)], 0.014, GREY, uppercase=True, lineHeight=1.3)],
+            tags=["poster", "phim"])
+    # P2 teaser poster: title + date only
+    for i, title in enumerate(ep[12:20] + ["Forever", "Us"]):
+        emit_text(title + " (teaser)", 0.75, [
+            txt([0.08, 0.38, 0.84, 0.16], title, SERIF[(i + 4) % len(SERIF)], 0.08, INK),
+            txt([0.08, 0.86, 0.84, 0.04], "{{date}}", SANS[i % len(SANS)], 0.02, GREY, letterSpacingPct=70)],
+            [deco("line-03", [0.42, 0.56, 0.16, 0.01], LIGHT)], ["poster", "teaser"])
+    # P3 photo exhibition poster (Swiss grid): big number, info grid, vertical CJK title
+    for i in range(10):
+        zt = zm[(i + 3) % len(zm)]
+        emit_text("Triển lãm ảnh", 0.72, [
+            txt([0.06, 0.02, 0.6, 0.3], ["26", "01", "N°7", "35", "400"][i % 5], CONDENSED[i % len(CONDENSED)], 0.26, INK, align="left"),
+            txt([0.06, 0.62, 0.55, 0.05], "PHOTOGRAPHY EXHIBITION", SANS[i % len(SANS)], 0.018, INK, align="left", letterSpacingPct=35),
+            txt([0.06, 0.68, 0.55, 0.05], zt[1].upper(), SANS[(i + 2) % len(SANS)], 0.016, GREY, align="left", letterSpacingPct=25),
+            txt([0.06, 0.8, 0.55, 0.14], "{{bride}} & {{groom}}\n{{venue}}\n{{date}}", SANS[(i + 4) % len(SANS)], 0.017, CHARCOAL, align="left", lineHeight=1.6),
+            txt([0.78, 0.36, 0.16, 0.6], "\n".join(zt[0]), ZH[i % len(ZH)], 0.05, INK, lineHeight=1.15)],
+            [deco("line-01", [0.06, 0.6, 0.55, 0.01], INK)], ["poster", "triển lãm", "Trung"])
+    # P4 photo diary: EN title, CJK subtitle, exif line, frame counter
+    for i in range(12):
+        ko_or_zh = km[i % len(km)] if i % 2 == 0 else zm[i % len(zm)]
+        font = KR[i % len(KR)] if i % 2 == 0 else ZH[i % len(ZH)]
+        emit_text("Nhật ký ảnh", 2.4, [
+            txt([0, 0.0, 0.7, 0.36], ["A Photo Diary", "Light & Shadow", "Shot on Film", "Frame by Frame", "Slow Days", "Soft Light"][i % 6], SERIF[i % len(SERIF)], 0.28, INK, align="left"),
+            txt([0, 0.4, 0.7, 0.22], ko_or_zh[0], font, 0.15, CHARCOAL, align="left", letterSpacingPct=10),
+            txt([0, 0.76, 0.7, 0.16], ["f/1.8  ·  1/250s  ·  ISO 200", "35MM  ·  F/2.0  ·  1/125", "ISO 400  ·  f/2.8  ·  1/500s"][i % 3], SANS[i % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=20),
+            txt([0.72, 0.0, 0.28, 0.2], f"No.{i + 1:02d}", SANS[(i + 1) % len(SANS)], 0.1, GREY, align="right", letterSpacingPct=20),
+            txt([0.72, 0.76, 0.28, 0.16], "{{date}}", STAMP[0], 0.1, STAMP_ORANGE, align="right")],
+            [deco("line-01", [0, 0.68, 1, 0.02], LIGHT)], ["nhật ký ảnh", "Hàn" if i % 2 == 0 else "Trung"])
+    # P5 classical Chinese quote card: quote, translation, author
+    for i, (zh_q, en_q, author) in enumerate(zq):
+        vertical = i % 3 == 2 and len(zh_q.replace(" ", "")) <= 8
+        if vertical:
+            emit_text(zh_q, 0.6, [
+                txt([0.3, 0.02, 0.4, 0.78], "\n".join(c for c in zh_q if c != " "), ZH[i % len(ZH)], 0.08, INK, lineHeight=1.2),
+                txt([0.05, 0.84, 0.9, 0.06], en_q, SERIF[i % len(SERIF)], 0.025, GREY),
+                txt([0.05, 0.92, 0.9, 0.05], "— " + author, ZH[0], 0.02, GREY)], tags=["trích dẫn", "Trung"])
+        else:
+            emit_text(zh_q, 2.4, [
+                txt([0, 0.04, 1, 0.42], zh_q.replace(" ", "，"), ZH[i % len(ZH)], 0.17, INK, letterSpacingPct=8),
+                txt([0.08, 0.52, 0.84, 0.2], en_q, SERIF[(i + 2) % len(SERIF)], 0.075, GREY),
+                txt([0, 0.78, 1, 0.14], "— " + author, ZH[0], 0.065, GREY)], tags=["trích dẫn", "Trung"])
+    # P6 Korean mood card, asymmetric left with hairline
+    for i, (k, e) in enumerate(km):
+        emit_text(k, 2.6, [
+            txt([0.08, 0.06, 0.9, 0.4], k, KR[i % len(KR)], 0.28, INK, align="left"),
+            txt([0.08, 0.5, 0.9, 0.18], e, SERIF[i % len(SERIF)], 0.11, GREY, align="left"),
+            txt([0.08, 0.76, 0.9, 0.16], "{{bride}} & {{groom}} · {{date}}", SANS[i % len(SANS)], 0.075, GREY, align="left", letterSpacingPct=20)],
+            [deco("line-06", [0.0, 0.08, 0.012, 0.82], INK)], ["trích dẫn", "Hàn", "cảm xúc"])
+    # P7 Chinese mood stamp: big 2-4 char mood + small English
+    for i, (z, e) in enumerate(zm):
+        emit_text(z, 1.8, [
+            txt([0, 0.04, 1, 0.56], z, ZH[i % len(ZH)], 0.42, INK, letterSpacingPct=15),
+            txt([0, 0.66, 1, 0.14], e.upper(), SANS[i % len(SANS)], 0.06, GREY, letterSpacingPct=45),
+            txt([0, 0.82, 1, 0.12], "{{date}}", SANS[(i + 3) % len(SANS)], 0.05, LIGHT, letterSpacingPct=50)], tags=["Trung", "cảm xúc"])
+    # P8 roll / frame film label
+    for i in range(6):
+        emit_text("Nhãn cuộn phim", 3.6, [
+            txt([0, 0.05, 0.5, 0.4], f"ROLL {i + 1:02d}", STAMP[0], 0.3, STAMP_ORANGE if i % 2 == 0 else CHARCOAL, align="left", letterSpacingPct=15),
+            txt([0.5, 0.05, 0.5, 0.4], f"FRAME {(i * 7) % 36 + 1:02d}", STAMP[0], 0.3, STAMP_ORANGE if i % 2 == 0 else CHARCOAL, align="right", letterSpacingPct=15),
+            txt([0, 0.6, 1, 0.3], ["COLOR NEGATIVE 400  ·  35MM", "BLACK & WHITE  ·  ISO 100", "SHOT ON FILM  ·  DEVELOPED WITH LOVE"][i % 3], SANS[i % len(SANS)], 0.14, GREY, letterSpacingPct=35)],
+            tags=["nhật ký ảnh", "phim"])
+
 
 # --------------------------------------------------------------------------- geometry helpers
 def grid(rows, cols, aspect, margin, gutter, box=(0, 0, 1, 1)):
@@ -390,6 +463,46 @@ def social_templates():
                         txt([0.06, 0.9, 0.88, 0.05], "{{date}} · {{venue}}", SANS[i % len(SANS)], 0.015, TAUPE, letterSpacingPct=20)]})
 
 
+def poster_templates():
+    ep, zm, km = PHRASES["en_photo"], PHRASES["zh_mood"], PHRASES["ko_mood"]
+    n = 0
+
+    def sid():
+        nonlocal n
+        n += 1
+        return f"social-poster-{n:02d}"
+
+    for label, a in {"4:5": 0.8, "9:16": 0.5625, "1:1": 1.0}.items():
+        pool = [t for t in ep if len(t) <= 12] if a < 0.7 else ep  # narrow story format: short titles, no orphan words
+        for v in range(6):
+            title = pool[(v * 3 + int(a * 10)) % len(pool)]
+            cjk, font = (zm[v % len(zm)][0], ZH[v % len(ZH)]) if v % 2 == 0 else (km[v % len(km)][0], KR[v % len(KR)])
+            top = v % 3 == 0
+            texts = [
+                txt([0.06, 0.05 if top else 0.6, 0.88, 0.14], title.upper() if v % 2 else title, (CONDENSED + SERIF)[v % 6], 0.09 if a < 1 else 0.11, WHITE,
+                    letterSpacingPct=4, shadow=True, shadowColor="#40000000", shadowBlur=2),
+                txt([0.06, 0.2 if top else 0.75, 0.88, 0.05], cjk, font, 0.03, WHITE, letterSpacingPct=20, shadow=True, shadowColor="#40000000", shadowBlur=2),
+                txt([0.06, 0.88, 0.88, 0.03], "{{bride}}  ·  {{groom}}  ·  {{date}}", SANS[v % len(SANS)], 0.016, WHITE, uppercase=True, letterSpacingPct=40,
+                    shadow=True, shadowColor="#40000000", shadowBlur=1.5),
+                txt([0.12, 0.92, 0.76, 0.05], "A FILM BY {{groom}} & {{bride}}  ·  CINEMATOGRAPHY {{venue}}  ·  IN MEMORY OF THIS DAY",
+                    CONDENSED[v % len(CONDENSED)], 0.011, WHITE, uppercase=True, lineHeight=1.3)]
+            emit({"id": sid(), "kind": "social", "name": f"{label} — poster phim", "aspect": a, "tags": [label, "1 ảnh", "poster"],
+                  "background": WHITE_BG, "slots": slots([[0, 0, 1, 1]], a), "texts": texts})
+    # collage: photo with white poster margin below
+    for i in range(10):
+        a = [0.707, 0.8][i % 2]
+        title = ep[(i * 5) % len(ep)]
+        cjk, font = (zm[i % len(zm)][0], ZH[i % len(ZH)]) if i % 2 == 0 else (km[i % len(km)][0], KR[i % len(KR)])
+        frame = inset([0, 0, 1, 0.74], a, 0.06)
+        emit({"id": f"collage-poster-{i + 1:02d}", "kind": "collage", "name": "Poster ảnh nền trắng", "aspect": a, "tags": ["1 ảnh", "poster"],
+              "background": WHITE_BG, "slots": slots([frame], a),
+              "texts": [txt([0.06, 0.77, 0.6, 0.07], title, SERIF[i % len(SERIF)], 0.04, INK, align="left"),
+                        txt([0.06, 0.85, 0.6, 0.04], cjk, font, 0.02, GREY, align="left", letterSpacingPct=15),
+                        txt([0.66, 0.77, 0.28, 0.04], "{{date}}", SANS[i % len(SANS)], 0.014, GREY, align="right", letterSpacingPct=40),
+                        txt([0.06, 0.92, 0.88, 0.04], "{{bride}} & {{groom}}  ·  {{venue}}  ·  shot on film", SANS[(i + 2) % len(SANS)], 0.012, GREY,
+                            align="left", uppercase=True, letterSpacingPct=30)]})
+
+
 # --------------------------------------------------------------------------- album (≥80)
 ALBUM_PAGES = {"25x30-p": (250, 300), "25x30-l": (300, 250), "30x40-p": (300, 400), "30x40-l": (400, 300)}
 
@@ -491,6 +604,7 @@ def main():
     text_templates()
     collage_templates()
     social_templates()
+    poster_templates()
     album_templates()
     print(counts, sum(counts.values()))
 

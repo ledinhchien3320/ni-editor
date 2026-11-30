@@ -1,0 +1,117 @@
+{
+ "id": "text-172",
+ "kind": "text",
+ "name": "Triển lãm ảnh",
+ "aspect": 0.72,
+ "tags": [
+  "poster",
+  "triển lãm",
+  "Trung"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.02,
+    0.6,
+    0.3
+   ],
+   "text": "400",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.26,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.62,
+    0.55,
+    0.05
+   ],
+   "text": "PHOTOGRAPHY EXHIBITION",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.018,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 35
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.68,
+    0.55,
+    0.05
+   ],
+   "text": "ORDINARY DAYS",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 25
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.8,
+    0.55,
+    0.14
+   ],
+   "text": "{{bride}} & {{groom}}\n{{venue}}\n{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.017,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true,
+    "lineHeight": 1.6
+   }
+  },
+  {
+   "rect": [
+    0.78,
+    0.36,
+    0.16,
+    0.6
+   ],
+   "text": "人\n间\n烟\n火",
+   "style": {
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.15
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.06,
+    0.6,
+    0.55,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

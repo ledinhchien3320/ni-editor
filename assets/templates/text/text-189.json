@@ -1,0 +1,69 @@
+{
+ "id": "text-189",
+ "kind": "text",
+ "name": "晓看天色暮看云 行也思君 坐也思君",
+ "aspect": 2.4,
+ "tags": [
+  "trích dẫn",
+  "Trung"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.04,
+    1,
+    0.42
+   ],
+   "text": "晓看天色暮看云，行也思君，坐也思君",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.17,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.52,
+    0.84,
+    0.2
+   ],
+   "text": "Dawn the sky, dusk the clouds; walking or sitting, I miss you",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.075,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.14
+   ],
+   "text": "— 唐寅",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.065,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

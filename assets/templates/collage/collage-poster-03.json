@@ -1,0 +1,99 @@
+{
+ "id": "collage-poster-03",
+ "kind": "collage",
+ "name": "Poster ảnh nền trắng",
+ "aspect": 0.707,
+ "tags": [
+  "1 ảnh",
+  "poster"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.04242,
+    0.88,
+    0.65516
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.77,
+    0.6,
+    0.07
+   ],
+   "text": "Soft Light",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.04,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.85,
+    0.6,
+    0.04
+   ],
+   "text": "温柔的光",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.02,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.77,
+    0.28,
+    0.04
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.92,
+    0.88,
+    0.04
+   ],
+   "text": "{{bride}} & {{groom}}  ·  {{venue}}  ·  shot on film",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 30
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 1
+}

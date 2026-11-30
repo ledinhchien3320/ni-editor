@@ -1,0 +1,69 @@
+{
+ "id": "text-186",
+ "kind": "text",
+ "name": "一日不见 如三秋兮",
+ "aspect": 2.4,
+ "tags": [
+  "trích dẫn",
+  "Trung"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.04,
+    1,
+    0.42
+   ],
+   "text": "一日不见，如三秋兮",
+   "style": {
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.17,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.52,
+    0.84,
+    0.2
+   ],
+   "text": "A day without you feels like three autumns",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.075,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.78,
+    1,
+    0.14
+   ],
+   "text": "— 诗经",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.065,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

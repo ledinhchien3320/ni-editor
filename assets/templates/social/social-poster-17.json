@@ -1,0 +1,111 @@
+{
+ "id": "social-poster-17",
+ "kind": "social",
+ "name": "1:1 — poster phim",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "1 ảnh",
+  "poster"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.6,
+    0.88,
+    0.14
+   ],
+   "text": "A Photo Diary",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.11,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 4,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 2
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.75,
+    0.88,
+    0.05
+   ],
+   "text": "今日份浪漫",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.03,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 2
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.88,
+    0.88,
+    0.03
+   ],
+   "text": "{{bride}}  ·  {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.016,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 1.5
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.92,
+    0.76,
+    0.05
+   ],
+   "text": "A FILM BY {{groom}} & {{bride}}  ·  CINEMATOGRAPHY {{venue}}  ·  IN MEMORY OF THIS DAY",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.011,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "lineHeight": 1.3
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 1
+}

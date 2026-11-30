@@ -1,0 +1,111 @@
+{
+ "id": "social-poster-03",
+ "kind": "social",
+ "name": "4:5 — poster phim",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "1 ảnh",
+  "poster"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.6,
+    0.88,
+    0.14
+   ],
+   "text": "Here, Now, Us",
+   "style": {
+    "family": "Barlow Condensed",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 4,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 2
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.75,
+    0.88,
+    0.05
+   ],
+   "text": "温柔的光",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.03,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 2
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.88,
+    0.88,
+    0.03
+   ],
+   "text": "{{bride}}  ·  {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.016,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40,
+    "shadow": true,
+    "shadowColor": "#40000000",
+    "shadowBlur": 1.5
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.92,
+    0.76,
+    0.05
+   ],
+   "text": "A FILM BY {{groom}} & {{bride}}  ·  CINEMATOGRAPHY {{venue}}  ·  IN MEMORY OF THIS DAY",
+   "style": {
+    "family": "Barlow Condensed",
+    "sizeRel": 0.011,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "lineHeight": 1.3
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 1
+}

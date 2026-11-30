@@ -64,8 +64,20 @@ private slots:
                 for (QChar c : x.text) has |= (c.script() == QChar::Script_Han || c.script() == QChar::Script_Hangul);
             templatesWithCjk += has;
         }
-        QVERIFY2(templatesWithCjk >= 20, qPrintable(QString::number(templatesWithCjk)));
-        QVERIFY(lib.query("text").size() >= 120);
+        QVERIFY2(templatesWithCjk >= 60, qPrintable(QString::number(templatesWithCjk)));
+        QVERIFY(lib.query("text").size() >= 180);
+    }
+    void test_posterAndPhotoDiaryLayouts() {
+        auto tagged = [&](const QString& kind, const QString& tag) {
+            int n = 0;
+            for (const Template* t : lib.query(kind)) n += t->tags.contains(tag);
+            return n;
+        };
+        QVERIFY2(tagged("text", "poster") >= 20, qPrintable(QString::number(tagged("text", "poster"))));
+        QVERIFY(tagged("text", "nhật ký ảnh") >= 10);
+        QVERIFY(tagged("text", "trích dẫn") >= 15);
+        QVERIFY2(tagged("social", "poster") >= 12, qPrintable(QString::number(tagged("social", "poster"))));
+        QVERIFY(tagged("collage", "poster") >= 8);
     }
     void test_everyTemplateGlyphRenders() {
         // Every character a template draws must exist in its font, using long Vietnamese names for the variables.

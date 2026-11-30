@@ -1,0 +1,71 @@
+{
+ "id": "text-227",
+ "kind": "text",
+ "name": "Nhãn cuộn phim",
+ "aspect": 3.6,
+ "tags": [
+  "nhật ký ảnh",
+  "phim"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    0.5,
+    0.4
+   ],
+   "text": "ROLL 05",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.3,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.05,
+    0.5,
+    0.4
+   ],
+   "text": "FRAME 29",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.3,
+    "color": "#FFE07A2F",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.6,
+    1,
+    0.3
+   ],
+   "text": "BLACK & WHITE  ·  ISO 100",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.14,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

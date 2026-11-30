@@ -1,0 +1,65 @@
+{
+ "id": "text-160",
+ "kind": "text",
+ "name": "A Love Letter (teaser)",
+ "aspect": 0.75,
+ "tags": [
+  "poster",
+  "teaser"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.38,
+    0.84,
+    0.16
+   ],
+   "text": "A Love Letter",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.08,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.86,
+    0.84,
+    0.04
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.02,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 70
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-03",
+   "rect": [
+    0.42,
+    0.56,
+    0.16,
+    0.01
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,15 +1,334 @@
 {
- "en": ["Our Wedding", "The Wedding Of", "Save the Date", "Just Married", "Love Story", "Forever", "Always", "With Love",
-        "Our Day", "Hello, Forever", "You & Me", "Together", "Wedding Day", "Day One", "Mr & Mrs", "I Do", "Love, Always",
-        "Simply Us", "The Beginning", "Two of Us", "Our Little Forever", "Since Today", "Soulmate", "Home is You",
-        "Better Together", "A Love Story", "Moments", "Promise", "Pure Love", "Sweet Day", "First Day of Forever",
-        "Love Wins", "Happily Ever After", "Endless", "Dear You", "Lovers", "Still Us", "Hand in Hand", "Our Story", "Yours, Always"],
- "zh": [["我们结婚啦", "We are married"], ["执子之手 与子偕老", "Hand in hand, grow old together"], ["一生一世", "This life, every life"],
-        ["余生请多指教", "Take care of me for the rest of my life"], ["百年好合", "A hundred years of harmony"],
-        ["永结同心", "Forever one heart"], ["今天我们结婚了", "Today we got married"], ["爱你如初", "Love you like the first day"],
-        ["岁岁年年", "Year after year"], ["喜结良缘", "A happy union"], ["相守", "Together"], ["白首不相离", "Never apart, until our hair turns white"]],
- "ko": [["우리 결혼해요", "We're getting married"], ["결혼합니다", "We are getting married"], ["사랑해", "I love you"],
-        ["우리의 날", "Our day"], ["평생 함께", "Together for life"], ["너와 나", "You and me"], ["처음처럼", "Like the first time"],
-        ["영원히", "Forever"], ["행복하자", "Let's be happy"], ["오늘부터 우리", "From today, us"], ["함께라서 좋은 날", "A good day with you"],
-        ["우리 둘", "The two of us"]]
+ "en": [
+  "Our Wedding",
+  "The Wedding Of",
+  "Save the Date",
+  "Just Married",
+  "Love Story",
+  "Forever",
+  "Always",
+  "With Love",
+  "Our Day",
+  "Hello, Forever",
+  "You & Me",
+  "Together",
+  "Wedding Day",
+  "Day One",
+  "Mr & Mrs",
+  "I Do",
+  "Love, Always",
+  "Simply Us",
+  "The Beginning",
+  "Two of Us",
+  "Our Little Forever",
+  "Since Today",
+  "Soulmate",
+  "Home is You",
+  "Better Together",
+  "A Love Story",
+  "Moments",
+  "Promise",
+  "Pure Love",
+  "Sweet Day",
+  "First Day of Forever",
+  "Love Wins",
+  "Happily Ever After",
+  "Endless",
+  "Dear You",
+  "Lovers",
+  "Still Us",
+  "Hand in Hand",
+  "Our Story",
+  "Yours, Always"
+ ],
+ "zh": [
+  [
+   "我们结婚啦",
+   "We are married"
+  ],
+  [
+   "执子之手 与子偕老",
+   "Hand in hand, grow old together"
+  ],
+  [
+   "一生一世",
+   "This life, every life"
+  ],
+  [
+   "余生请多指教",
+   "Take care of me for the rest of my life"
+  ],
+  [
+   "百年好合",
+   "A hundred years of harmony"
+  ],
+  [
+   "永结同心",
+   "Forever one heart"
+  ],
+  [
+   "今天我们结婚了",
+   "Today we got married"
+  ],
+  [
+   "爱你如初",
+   "Love you like the first day"
+  ],
+  [
+   "岁岁年年",
+   "Year after year"
+  ],
+  [
+   "喜结良缘",
+   "A happy union"
+  ],
+  [
+   "相守",
+   "Together"
+  ],
+  [
+   "白首不相离",
+   "Never apart, until our hair turns white"
+  ]
+ ],
+ "ko": [
+  [
+   "우리 결혼해요",
+   "We're getting married"
+  ],
+  [
+   "결혼합니다",
+   "We are getting married"
+  ],
+  [
+   "사랑해",
+   "I love you"
+  ],
+  [
+   "우리의 날",
+   "Our day"
+  ],
+  [
+   "평생 함께",
+   "Together for life"
+  ],
+  [
+   "너와 나",
+   "You and me"
+  ],
+  [
+   "처음처럼",
+   "Like the first time"
+  ],
+  [
+   "영원히",
+   "Forever"
+  ],
+  [
+   "행복하자",
+   "Let's be happy"
+  ],
+  [
+   "오늘부터 우리",
+   "From today, us"
+  ],
+  [
+   "함께라서 좋은 날",
+   "A good day with you"
+  ],
+  [
+   "우리 둘",
+   "The two of us"
+  ]
+ ],
+ "zh_quotes": [
+  [
+   "人生若只如初见",
+   "If life were always like our first meeting",
+   "纳兰性德"
+  ],
+  [
+   "一日不见 如三秋兮",
+   "A day without you feels like three autumns",
+   "诗经"
+  ],
+  [
+   "两情若是久长时 又岂在朝朝暮暮",
+   "If love is to last, why must we be together every day",
+   "秦观"
+  ],
+  [
+   "山有木兮木有枝 心悦君兮君不知",
+   "The hills have trees, the trees have branches; my heart delights in you",
+   "越人歌"
+  ],
+  [
+   "晓看天色暮看云 行也思君 坐也思君",
+   "Dawn the sky, dusk the clouds; walking or sitting, I miss you",
+   "唐寅"
+  ],
+  [
+   "蓦然回首 那人却在灯火阑珊处",
+   "Turning around, there you were, where the lights grow dim",
+   "辛弃疾"
+  ],
+  [
+   "海上生明月 天涯共此时",
+   "The moon rises over the sea; far apart, we share this moment",
+   "张九龄"
+  ],
+  [
+   "愿得一心人 白头不相离",
+   "One heart, never apart until our hair turns white",
+   "卓文君"
+  ],
+  [
+   "曾经沧海难为水",
+   "Once you have seen the ocean, no other water will do",
+   "元稹"
+  ],
+  [
+   "执子之手 与子偕老",
+   "Hold your hand, grow old with you",
+   "诗经"
+  ]
+ ],
+ "zh_mood": [
+  [
+   "光影日记",
+   "A diary of light and shadow"
+  ],
+  [
+   "胶片记录",
+   "Recorded on film"
+  ],
+  [
+   "温柔的光",
+   "Gentle light"
+  ],
+  [
+   "慢慢来",
+   "Take it slow"
+  ],
+  [
+   "今日份浪漫",
+   "Today's romance"
+  ],
+  [
+   "把时间留给你",
+   "All my time, for you"
+  ],
+  [
+   "风很温柔",
+   "The wind was gentle"
+  ],
+  [
+   "记住这一刻",
+   "Remember this moment"
+  ],
+  [
+   "日落时分",
+   "At sunset"
+  ],
+  [
+   "春日来信",
+   "A letter from spring"
+  ],
+  [
+   "好天气",
+   "Good weather"
+  ],
+  [
+   "心动",
+   "Heartbeat"
+  ],
+  [
+   "人间烟火",
+   "Ordinary days"
+  ],
+  [
+   "时光慢递",
+   "Time, delivered slowly"
+  ]
+ ],
+ "ko_mood": [
+  [
+   "빛이 머무는 곳",
+   "Where the light stays"
+  ],
+  [
+   "오늘의 기록",
+   "Today's record"
+  ],
+  [
+   "사진 일기",
+   "Photo diary"
+  ],
+  [
+   "필름 한 롤",
+   "One roll of film"
+  ],
+  [
+   "천천히, 오래",
+   "Slowly, for a long time"
+  ],
+  [
+   "우리의 계절",
+   "Our season"
+  ],
+  [
+   "노을 지는 시간",
+   "When the sun sets"
+  ],
+  [
+   "기억할게",
+   "I'll remember"
+  ],
+  [
+   "바람이 좋은 날",
+   "A day with good wind"
+  ],
+  [
+   "너를 담다",
+   "Capturing you"
+  ],
+  [
+   "같은 곳을 바라보며",
+   "Looking at the same place"
+  ],
+  [
+   "순간을 영원히",
+   "This moment, forever"
+  ],
+  [
+   "봄날의 우리",
+   "Us, in spring"
+  ],
+  [
+   "다정한 하루",
+   "A tender day"
+  ]
+ ],
+ "en_photo": [
+  "Light & Shadow",
+  "Shot on Film",
+  "A Photo Diary",
+  "Golden Hour",
+  "Frame by Frame",
+  "Slow Days",
+  "Moments in Between",
+  "Developed with Love",
+  "The Way You Look at Me",
+  "Stay a Little Longer",
+  "Soft Light",
+  "Between Us",
+  "Out of Focus, In Love",
+  "A Quiet Love",
+  "Here, Now, Us",
+  "The Light Was Kind",
+  "Keep This Moment",
+  "Analog Hearts",
+  "Little Things",
+  "A Love Letter"
+ ]
 }
