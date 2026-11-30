@@ -1,0 +1,54 @@
+{
+ "id": "text-098",
+ "kind": "text",
+ "name": "Nắm tay nhau thật lâu",
+ "aspect": 2.6,
+ "tags": [
+  "tiếng Việt",
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.1,
+    1,
+    0.45
+   ],
+   "text": "Nắm tay nhau thật lâu",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.2,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 18
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.42,
+    0.9,
+    0.5
+   ],
+   "text": "Promise",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.32,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

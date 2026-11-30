@@ -1,0 +1,31 @@
+{
+ "id": "album-001",
+ "kind": "album",
+ "name": "Toàn cảnh tràn trang (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "panorama",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

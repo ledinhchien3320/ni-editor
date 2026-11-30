@@ -1,0 +1,74 @@
+{
+ "id": "collage-091",
+ "kind": "collage",
+ "name": "Polaroid 3 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "3 ảnh",
+  "polaroid",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "linen-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.0824,
+    0.26,
+    0.2752,
+    0.32
+   ],
+   "orientation": "portrait",
+   "rotation": 4,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.3624,
+    0.4,
+    0.2752,
+    0.32
+   ],
+   "orientation": "portrait",
+   "rotation": 3,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.6424,
+    0.26,
+    0.2752,
+    0.32
+   ],
+   "orientation": "portrait",
+   "rotation": -2,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.88,
+    0.8,
+    0.1
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.055,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 3
+}

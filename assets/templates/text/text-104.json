@@ -1,0 +1,38 @@
+{
+ "id": "text-104",
+ "kind": "text",
+ "name": "Chung đôi",
+ "aspect": 0.55,
+ "tags": [
+  "dọc"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Chung\nđôi",
+   "style": {
+    "family": "Lexend",
+    "sizeRel": 0.12,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 30,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

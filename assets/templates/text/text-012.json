@@ -1,0 +1,35 @@
+{
+ "id": "text-012",
+ "kind": "text",
+ "name": "Our Day",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Our Day",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.62,
+    "color": "#FF7D8F69",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

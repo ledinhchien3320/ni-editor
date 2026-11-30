@@ -1,0 +1,30 @@
+{
+ "id": "album-040",
+ "kind": "album",
+ "name": "Một ảnh có lề (25x30 ngang)",
+ "aspect": 1.2,
+ "spread": false,
+ "tags": [
+  "25x30-l",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-02"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06667,
+    0.08,
+    0.86667,
+    0.84
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

@@ -1,0 +1,50 @@
+{
+ "id": "album-059",
+ "kind": "album",
+ "name": "Ba ảnh so le (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "3 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.045,
+    0.44,
+    0.53
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52,
+    0.03,
+    0.21,
+    0.49
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.495,
+    0.44,
+    0.46
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

@@ -42,6 +42,7 @@ struct TextStyle {
     bool outline = false;
     QColor outlineColor = Qt::white;
     double outlineWidthMm = 0.3;
+    bool fitToBox = false;  // shrink the font until the text fits its box
 };
 
 struct TextElement {

@@ -1,0 +1,29 @@
+{
+ "id": "collage-105",
+ "kind": "collage",
+ "name": "Một ảnh có viền",
+ "aspect": 1.25,
+ "tags": [
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-03"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.064,
+    0.08,
+    0.872,
+    0.84
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

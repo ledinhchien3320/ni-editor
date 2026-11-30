@@ -1,0 +1,67 @@
+{
+ "id": "text-066",
+ "kind": "text",
+ "name": "Tên cô dâu chú rể",
+ "aspect": 1.5,
+ "tags": [
+  "tên"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.38
+   ],
+   "text": "{{bride}}",
+   "style": {
+    "family": "Petemoss",
+    "sizeRel": 0.27,
+    "color": "#FFB5838D",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.38,
+    1,
+    0.2
+   ],
+   "text": "&",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.13,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.56,
+    1,
+    0.38
+   ],
+   "text": "{{groom}}",
+   "style": {
+    "family": "Petemoss",
+    "sizeRel": 0.27,
+    "color": "#FFB5838D",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

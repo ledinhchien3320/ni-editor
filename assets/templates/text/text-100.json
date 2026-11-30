@@ -1,0 +1,38 @@
+{
+ "id": "text-100",
+ "kind": "text",
+ "name": "Forever",
+ "aspect": 0.55,
+ "tags": [
+  "dọc"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Forever",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.12,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 30,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

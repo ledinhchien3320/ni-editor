@@ -1,0 +1,65 @@
+{
+ "id": "text-113",
+ "kind": "text",
+ "name": "Hạnh phúc giản đơn",
+ "aspect": 0.8333,
+ "tags": [
+  "khung"
+ ],
+ "decorations": [
+  {
+   "svg": "monogram-06",
+   "rect": [
+    0.02,
+    0.02,
+    0.96,
+    0.96
+   ],
+   "tint": "#FFB5838D",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.32,
+    0.76,
+    0.3
+   ],
+   "text": "Hạnh phúc giản đơn",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.11,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.62,
+    0.7,
+    0.1
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Quicksand",
+    "sizeRel": 0.035,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

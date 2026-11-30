@@ -1,0 +1,48 @@
+{
+ "id": "text-132",
+ "kind": "text",
+ "name": "Trăm năm hạnh phúc",
+ "aspect": 2.8,
+ "tags": [
+  "hoa lá",
+  "tiếng Việt"
+ ],
+ "decorations": [
+  {
+   "svg": "floral-02",
+   "rect": [
+    0.18,
+    0.66,
+    0.64,
+    0.26
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.64
+   ],
+   "text": "Trăm năm hạnh phúc",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.36,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

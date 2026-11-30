@@ -1,0 +1,50 @@
+{
+ "id": "social-002",
+ "kind": "social",
+ "name": "1:1 — chữ trên ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.4,
+    0.88,
+    0.2
+   ],
+   "text": "Mr & Mrs",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "shadow": true,
+    "shadowColor": "#80000000",
+    "shadowBlur": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

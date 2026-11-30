@@ -1,0 +1,69 @@
+{
+ "id": "collage-093",
+ "kind": "collage",
+ "name": "Polaroid 4 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "4 ảnh",
+  "polaroid",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "watercolor-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.1252,
+    0.12,
+    0.3096,
+    0.36
+   ],
+   "orientation": "portrait",
+   "rotation": -2,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.5652,
+    0.14,
+    0.3096,
+    0.36
+   ],
+   "orientation": "portrait",
+   "rotation": 3,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.1452,
+    0.54,
+    0.3096,
+    0.36
+   ],
+   "orientation": "portrait",
+   "rotation": 4,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.5452,
+    0.52,
+    0.3096,
+    0.36
+   ],
+   "orientation": "portrait",
+   "rotation": 3,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  }
+ ],
+ "texts": [],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 4
+}

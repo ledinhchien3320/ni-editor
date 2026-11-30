@@ -1,0 +1,71 @@
+{
+ "id": "collage-085",
+ "kind": "collage",
+ "name": "Dải phim 5 ảnh",
+ "aspect": 1.414,
+ "tags": [
+  "5 ảnh",
+  "phim",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FF1F1C1A"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.05658,
+    0.08,
+    0.16322,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.23748,
+    0.08,
+    0.16322,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.41839,
+    0.08,
+    0.16322,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.59929,
+    0.08,
+    0.16322,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7802,
+    0.08,
+    0.16322,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "texts": [],
+ "decorations": [],
+ "imageCount": 5
+}

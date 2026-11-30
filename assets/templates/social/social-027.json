@@ -1,0 +1,68 @@
+{
+ "id": "social-027",
+ "kind": "social",
+ "name": "4:5 — khung chữ bên",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "3 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFE8EDE4"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.36,
+    0,
+    0.64,
+    0.3968
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36,
+    0.4048,
+    0.64,
+    0.35232
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36,
+    0.76512,
+    0.64,
+    0.23488
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.03,
+    0.3,
+    0.3,
+    0.4
+   ],
+   "text": "Ngày vui của chúng mình\n{{bride}} & {{groom}}",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.045,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 3
+}

@@ -1,0 +1,58 @@
+{
+ "id": "social-023",
+ "kind": "social",
+ "name": "4:5 — khung chữ bên",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFEDE6EA"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.36,
+    0,
+    0.64,
+    0.3968
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36,
+    0.4048,
+    0.64,
+    0.5952
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.03,
+    0.3,
+    0.3,
+    0.4
+   ],
+   "text": "Tình yêu của chúng mình\n{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.045,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 2
+}

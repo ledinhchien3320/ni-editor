@@ -1,0 +1,35 @@
+{
+ "id": "text-009",
+ "kind": "text",
+ "name": "Together",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Together",
+   "style": {
+    "family": "Love Light",
+    "sizeRel": 0.62,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

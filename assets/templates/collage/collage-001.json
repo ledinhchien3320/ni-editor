@@ -1,0 +1,40 @@
+{
+ "id": "collage-001",
+ "kind": "collage",
+ "name": "Lưới 2 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "2 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0.0,
+    0.5,
+    1.0
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}

@@ -1,0 +1,80 @@
+{
+ "id": "social-014",
+ "kind": "social",
+ "name": "1:1 — chữ trên ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    0.392,
+    0.5952
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.4,
+    0,
+    0.26133,
+    0.5952
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.6032,
+    0.66133,
+    0.3968
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66933,
+    0,
+    0.33067,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.4,
+    0.88,
+    0.2
+   ],
+   "text": "Together",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "shadow": true,
+    "shadowColor": "#80000000",
+    "shadowBlur": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 4
+}

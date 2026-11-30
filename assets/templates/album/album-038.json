@@ -1,0 +1,40 @@
+{
+ "id": "album-038",
+ "kind": "album",
+ "name": "Hai ảnh dọc (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.12,
+    0.4,
+    0.76
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.55,
+    0.12,
+    0.4,
+    0.76
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}

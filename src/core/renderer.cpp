@@ -176,12 +176,11 @@ QStringList graphemes(const QString& s) {
 }
 }  // namespace
 
-QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, const CoupleInfo& couple) {
-    QString text = resolveVars(t.text, couple);
-    if (t.style.uppercase) text = text.toUpper();
+namespace {
+QPainterPath layoutText(const TextElement& t, const QString& text, const QRectF& box, int pixelSize, bool wrap = true) {
     QFont font(t.style.family);
     if (!t.style.styleName.isEmpty()) font.setStyleName(t.style.styleName);
-    font.setPixelSize(std::max(1, qRound(ptToMm(t.style.sizePt) * pxPerMm)));
+    font.setPixelSize(std::max(1, pixelSize));
     font.setHintingPreference(QFont::PreferNoHinting);
     // Letter spacing is applied between whole letters (grapheme clusters) so Vietnamese tone marks stay on
     // their letter; Qt's own letter spacing would also shift mark glyphs.
@@ -206,14 +205,14 @@ QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, c
     for (const QString& para : text.split('\n')) {
         QTextLayout layout(para, layoutFont);
         QTextOption opt;
-        opt.setWrapMode(QTextOption::WordWrap);
+        opt.setWrapMode(wrap ? QTextOption::WordWrap : QTextOption::NoWrap);
         layout.setTextOption(opt);
         layout.beginLayout();
         bool any = false;
         while (true) {
             QTextLine l = layout.createLine();
             if (!l.isValid()) break;
-            l.setLineWidth(box.width());
+            l.setLineWidth(wrap ? box.width() : 1e9);
             lines.append(measure(para.mid(l.textStart(), l.textLength()).trimmed()));
             any = true;
         }
@@ -236,6 +235,32 @@ QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, c
             }
         }
         y += lineH;
+    }
+    return path;
+}
+}  // namespace
+
+QPainterPath textPath(const TextElement& t, const QRectF& box, double pxPerMm, const CoupleInfo& couple) {
+    QString text = resolveVars(t.text, couple);
+    if (t.style.uppercase) text = text.toUpper();
+    const int base = std::max(1, qRound(ptToMm(t.style.sizePt) * pxPerMm));
+    int size = base;
+    QPainterPath path = layoutText(t, text, box, size);
+    if (!t.style.fitToBox) return path;
+    auto fits = [&](const QPainterPath& pth) {
+        const QRectF r = pth.boundingRect();
+        return r.height() <= box.height() && r.width() <= box.width();
+    };
+    // Prefer keeping each line unbroken (names, short phrases) if that needs at most a moderate shrink.
+    for (int s = base; s >= base * 0.72 && s > 2; s = int(s * 0.95)) {
+        QPainterPath one = layoutText(t, text, box, s, false);
+        if (fits(one)) return one;
+    }
+    for (int i = 0; i < 40 && size > 2; ++i) {
+        const QRectF r = path.boundingRect();
+        if (r.height() <= box.height() && r.width() <= box.width()) break;
+        size = std::max(2, int(size * 0.93));
+        path = layoutText(t, text, box, size);
     }
     return path;
 }

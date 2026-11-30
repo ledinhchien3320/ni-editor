@@ -1,0 +1,40 @@
+{
+ "id": "collage-006",
+ "kind": "collage",
+ "name": "Lưới 2 ảnh",
+ "aspect": 1.25,
+ "tags": [
+  "2 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.048,
+    0.06,
+    0.904,
+    0.4225
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.048,
+    0.5175,
+    0.904,
+    0.4225
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.02
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}

@@ -1,0 +1,35 @@
+{
+ "id": "text-008",
+ "kind": "text",
+ "name": "Happily Ever After",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Happily Ever After",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.62,
+    "color": "#FF7D8F69",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

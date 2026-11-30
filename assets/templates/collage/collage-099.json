@@ -1,0 +1,75 @@
+{
+ "id": "collage-099",
+ "kind": "collage",
+ "name": "Tạp chí",
+ "aspect": 0.707,
+ "tags": [
+  "2 ảnh",
+  "tạp chí"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.03535,
+    0.9,
+    0.59475
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.455,
+    0.66727,
+    0.495,
+    0.29738
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.67657,
+    0.378,
+    0.1301
+   ],
+   "text": "Two Hearts, One Love",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.06,
+    "color": "#FF3A2E2A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.81596,
+    0.378,
+    0.09293
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Quicksand",
+    "sizeRel": 0.024,
+    "color": "#FF8C7B6B",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 2
+}

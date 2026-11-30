@@ -1,0 +1,35 @@
+{
+ "id": "text-004",
+ "kind": "text",
+ "name": "Love Story",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Love Story",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.62,
+    "color": "#FF7D8F69",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

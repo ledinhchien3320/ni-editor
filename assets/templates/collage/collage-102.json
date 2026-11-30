@@ -1,0 +1,85 @@
+{
+ "id": "collage-102",
+ "kind": "collage",
+ "name": "Tạp chí",
+ "aspect": 1.25,
+ "tags": [
+  "3 ảnh",
+  "tạp chí"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.05,
+    0.92,
+    0.576
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.454,
+    0.662,
+    0.245,
+    0.288
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.715,
+    0.662,
+    0.245,
+    0.288
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.671,
+    0.3864,
+    0.126
+   ],
+   "text": "Bride & Groom",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.06,
+    "color": "#FF3A2E2A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.806,
+    0.3864,
+    0.09
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.024,
+    "color": "#FF8C7B6B",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

@@ -1,0 +1,70 @@
+{
+ "id": "album-073",
+ "kind": "album",
+ "name": "Dải toàn cảnh giữa (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "5 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0.06,
+    1,
+    0.56
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.66,
+    0.22275,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25225,
+    0.66,
+    0.22275,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.66,
+    0.22275,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75225,
+    0.66,
+    0.22275,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 5
+}

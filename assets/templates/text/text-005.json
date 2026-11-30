@@ -1,0 +1,35 @@
+{
+ "id": "text-005",
+ "kind": "text",
+ "name": "Forever & Always",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Forever & Always",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.62,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

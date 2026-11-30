@@ -1,0 +1,48 @@
+{
+ "id": "text-136",
+ "kind": "text",
+ "name": "Lễ thành hôn",
+ "aspect": 2.8,
+ "tags": [
+  "hoa lá",
+  "tiếng Việt"
+ ],
+ "decorations": [
+  {
+   "svg": "floral-02",
+   "rect": [
+    0.18,
+    0.66,
+    0.64,
+    0.26
+   ],
+   "tint": "#FFB5838D",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.64
+   ],
+   "text": "Lễ thành hôn",
+   "style": {
+    "family": "Fleur De Leah",
+    "sizeRel": 0.36,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

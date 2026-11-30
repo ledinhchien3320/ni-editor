@@ -1,0 +1,80 @@
+{
+ "id": "album-072",
+ "kind": "album",
+ "name": "Lưới 6 ảnh (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "6 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.06667,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.35956,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.65244,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.06667,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.35956,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.65244,
+    0.45,
+    0.28089
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 6
+}

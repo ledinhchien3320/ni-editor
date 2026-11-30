@@ -1,0 +1,35 @@
+{
+ "id": "text-003",
+ "kind": "text",
+ "name": "Just Married",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Just Married",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.62,
+    "color": "#FFB5838D",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

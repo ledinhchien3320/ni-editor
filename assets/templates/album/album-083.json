@@ -1,0 +1,30 @@
+{
+ "id": "album-083",
+ "kind": "album",
+ "name": "Một ảnh tràn trang (30x40 ngang)",
+ "aspect": 1.3333,
+ "spread": false,
+ "tags": [
+  "30x40-l",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

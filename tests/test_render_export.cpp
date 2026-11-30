@@ -158,6 +158,35 @@ private slots:
         const double d0 = dotCenterX(0), d1 = dotCenterX(60);
         QVERIFY2(qAbs(d1 - (d0 + 0.6 * px)) < 2.0, qPrintable(QString("dot moved %1, letter moved %2").arg(d1 - d0).arg(0.6 * px)));
     }
+    void test_fitToBoxShrinksLongText() {
+        TextElement t;
+        t.text = QStringLiteral("{{bride}} & {{groom}}");
+        t.style.family = "Allura";
+        t.style.sizePt = 60;
+        CoupleInfo c{QStringLiteral("Nguyễn Thị Ngọc Ánh"), QStringLiteral("Trần Hoàng Đức Huy"), "", ""};
+        const QRectF box(0, 0, 600, 120);  // px, at 10 px/mm
+        const QRectF loose = textPath(t, box, 10, c).boundingRect();
+        QVERIFY(loose.height() > box.height());  // overflows without fitting
+        t.style.fitToBox = true;
+        const QRectF fitted = textPath(t, box, 10, c).boundingRect();
+        QVERIFY2(fitted.height() <= box.height() + 1 && fitted.width() <= box.width() + 1,
+                 qPrintable(QString("%1x%2").arg(fitted.width()).arg(fitted.height())));
+        t.text = "Lan";  // short text keeps its size
+        QCOMPARE(textPath(t, box, 10, c).boundingRect().height(), [&] { t.style.fitToBox = false; return textPath(t, box, 10, c).boundingRect().height(); }());
+    }
+    void test_fitToBoxPrefersOneLine() {
+        TextElement t;
+        t.text = QStringLiteral("Ngọc Ánh & Đức Huy");
+        t.style.family = "Allura";
+        t.style.sizePt = 60;  // 212 px at 10 px/mm
+        t.style.fitToBox = true;
+        const int px = qRound(ptToMm(60) * 10);
+        const double oneLineW = textPath(t, QRectF(0, 0, 100000, 1000), 10, {}).boundingRect().width();
+        const QRectF box(0, 0, oneLineW * 0.85, px * 3.0);  // two wrapped lines would fit the height
+        const QRectF r = textPath(t, box, 10, {}).boundingRect();
+        QVERIFY2(r.height() < px * 1.4, qPrintable(QString("height %1 vs font %2").arg(r.height()).arg(px)));
+        QVERIFY(r.width() <= box.width() + 1);
+    }
     void test_hiddenElementSkipped() {
         Document d = simpleDoc(QSizeF(100, 100));
         Element e = imageEl(blue, QRectF(0, 0, 100, 100));

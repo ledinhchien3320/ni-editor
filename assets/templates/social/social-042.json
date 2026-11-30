@@ -1,0 +1,70 @@
+{
+ "id": "social-042",
+ "kind": "social",
+ "name": "9:16 — chữ trên ảnh",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.3982
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.4027,
+    1,
+    0.23712
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.64432,
+    1,
+    0.35568
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.4,
+    0.88,
+    0.2
+   ],
+   "text": "Happily Ever After",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "shadow": true,
+    "shadowColor": "#80000000",
+    "shadowBlur": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

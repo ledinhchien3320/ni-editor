@@ -1,0 +1,78 @@
+{
+ "id": "social-015",
+ "kind": "social",
+ "name": "1:1 — khung chữ bên",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFF7F3EE"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.36,
+    0,
+    0.252,
+    0.325
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.622,
+    0,
+    0.378,
+    0.325
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36,
+    0.335,
+    0.64,
+    0.325
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36,
+    0.67,
+    0.64,
+    0.33
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.03,
+    0.3,
+    0.3,
+    0.4
+   ],
+   "text": "Nên duyên vợ chồng\n{{bride}} & {{groom}}",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.045,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 4
+}

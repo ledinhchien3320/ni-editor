@@ -1,0 +1,60 @@
+{
+ "id": "album-076",
+ "kind": "album",
+ "name": "Ghép tự do 4 ảnh (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.15267,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17592,
+    0.05,
+    0.30533,
+    0.9
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.2748,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.79805,
+    0.05,
+    0.1832,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

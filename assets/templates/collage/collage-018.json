@@ -1,0 +1,80 @@
+{
+ "id": "collage-018",
+ "kind": "collage",
+ "name": "Lưới 6 ảnh",
+ "aspect": 1.25,
+ "tags": [
+  "6 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.048,
+    0.06,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35867,
+    0.06,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66933,
+    0.06,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.048,
+    0.5175,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35867,
+    0.5175,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66933,
+    0.5175,
+    0.28267,
+    0.4225
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 6
+}

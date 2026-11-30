@@ -1,0 +1,54 @@
+{
+ "id": "text-092",
+ "kind": "text",
+ "name": "Tình yêu mãi xanh",
+ "aspect": 2.6,
+ "tags": [
+  "tiếng Việt",
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.1,
+    1,
+    0.45
+   ],
+   "text": "Tình yêu mãi xanh",
+   "style": {
+    "family": "Cormorant Infant",
+    "sizeRel": 0.2,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 18
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.42,
+    0.9,
+    0.5
+   ],
+   "text": "Bride & Groom",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.32,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

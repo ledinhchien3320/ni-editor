@@ -1,0 +1,61 @@
+{
+ "id": "collage-083",
+ "kind": "collage",
+ "name": "Dải phim 4 ảnh",
+ "aspect": 1.414,
+ "tags": [
+  "4 ảnh",
+  "phim",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FF1F1C1A"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.05658,
+    0.08,
+    0.20845,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.28271,
+    0.08,
+    0.20845,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.50884,
+    0.08,
+    0.20845,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.73497,
+    0.08,
+    0.20845,
+    0.84
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

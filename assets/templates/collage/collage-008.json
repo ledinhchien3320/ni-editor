@@ -1,0 +1,50 @@
+{
+ "id": "collage-008",
+ "kind": "collage",
+ "name": "Lưới 3 ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "3 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.032,
+    0.29333,
+    0.936
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35333,
+    0.032,
+    0.29333,
+    0.936
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66667,
+    0.032,
+    0.29333,
+    0.936
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

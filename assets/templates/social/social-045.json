@@ -1,0 +1,95 @@
+{
+ "id": "social-045",
+ "kind": "social",
+ "name": "9:16 — dải chữ dưới",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    0.5928,
+    0.17847
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.18522,
+    0.5928,
+    0.35694
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.6048,
+    0,
+    0.3952,
+    0.54217
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.54892,
+    1,
+    0.27108
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.84,
+    0.9,
+    0.099
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.0576,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.9316,
+    0.9,
+    0.054
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Quicksand",
+    "sizeRel": 0.021599999999999998,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 4
+}

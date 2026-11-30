@@ -1,0 +1,110 @@
+{
+ "id": "collage-023",
+ "kind": "collage",
+ "name": "Lưới 9 ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "9 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.032,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35333,
+    0.032,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66667,
+    0.032,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.04,
+    0.34933,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35333,
+    0.34933,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66667,
+    0.34933,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.04,
+    0.66667,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.35333,
+    0.66667,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  },
+  {
+   "rect": [
+    0.66667,
+    0.66667,
+    0.29333,
+    0.30133
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.02
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 9
+}

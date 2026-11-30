@@ -1,0 +1,58 @@
+{
+ "id": "text-126",
+ "kind": "text",
+ "name": "All of Me",
+ "aspect": 3.0,
+ "tags": [
+  "lấp lánh"
+ ],
+ "decorations": [
+  {
+   "svg": "sparkle-02",
+   "rect": [
+    0.0,
+    0.1,
+    0.14,
+    0.42
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  },
+  {
+   "svg": "sparkle-01",
+   "rect": [
+    0.88,
+    0.55,
+    0.1,
+    0.3
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.05,
+    0.8,
+    0.9
+   ],
+   "text": "All of Me",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.5,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

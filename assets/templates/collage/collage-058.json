@@ -1,0 +1,70 @@
+{
+ "id": "collage-058",
+ "kind": "collage",
+ "name": "Ảnh lớn + 4 ảnh nhỏ",
+ "aspect": 1.0,
+ "tags": [
+  "5 ảnh",
+  "ảnh lớn"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.3896,
+    0.92,
+    0.5704
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.215,
+    0.3296
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.275,
+    0.04,
+    0.215,
+    0.3296
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51,
+    0.04,
+    0.215,
+    0.3296
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.745,
+    0.04,
+    0.215,
+    0.3296
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 5
+}

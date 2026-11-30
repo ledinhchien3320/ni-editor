@@ -1,0 +1,48 @@
+{
+ "id": "text-140",
+ "kind": "text",
+ "name": "Ngày vui của chúng mình",
+ "aspect": 2.8,
+ "tags": [
+  "hoa lá",
+  "tiếng Việt"
+ ],
+ "decorations": [
+  {
+   "svg": "floral-02",
+   "rect": [
+    0.18,
+    0.66,
+    0.64,
+    0.26
+   ],
+   "tint": "#FF7D8F69",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.64
+   ],
+   "text": "Ngày vui của chúng mình",
+   "style": {
+    "family": "Moon Dance",
+    "sizeRel": 0.36,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

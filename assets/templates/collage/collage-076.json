@@ -1,0 +1,80 @@
+{
+ "id": "collage-076",
+ "kind": "collage",
+ "name": "Ghép tự do 6 ảnh",
+ "aspect": 1.414,
+ "tags": [
+  "6 ảnh",
+  "mosaic"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02122,
+    0.03,
+    0.3703,
+    0.29833
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02122,
+    0.34633,
+    0.3703,
+    0.29833
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.40424,
+    0.03,
+    0.24686,
+    0.61467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02122,
+    0.66267,
+    0.62989,
+    0.30733
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66384,
+    0.03,
+    0.31495,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66384,
+    0.6012,
+    0.31495,
+    0.3688
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 6
+}

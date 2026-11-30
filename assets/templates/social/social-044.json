@@ -1,0 +1,79 @@
+{
+ "id": "social-044",
+ "kind": "social",
+ "name": "9:16 — nền giấy",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "3 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "linen-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.03938,
+    0.86,
+    0.29313
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.34094,
+    0.56333,
+    0.43969
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.64833,
+    0.34094,
+    0.28167,
+    0.43969
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "divider-03",
+   "rect": [
+    0.3,
+    0.84,
+    0.4,
+    0.0225
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.86,
+    0.9,
+    0.12
+   ],
+   "text": "Love Wins",
+   "style": {
+    "family": "Love Light",
+    "sizeRel": 0.045,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "imageCount": 3
+}

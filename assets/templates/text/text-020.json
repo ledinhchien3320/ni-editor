@@ -1,0 +1,54 @@
+{
+ "id": "text-020",
+ "kind": "text",
+ "name": "Hello Forever",
+ "aspect": 2.6,
+ "tags": [
+  "chữ viết tay",
+  "ngày cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.68
+   ],
+   "text": "Hello Forever",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.5,
+    "color": "#FF2F3E56",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.72,
+    1,
+    0.22
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.11,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

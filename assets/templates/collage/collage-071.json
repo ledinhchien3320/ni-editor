@@ -1,0 +1,70 @@
+{
+ "id": "collage-071",
+ "kind": "collage",
+ "name": "Ghép tự do 5 ảnh",
+ "aspect": 1.25,
+ "tags": [
+  "5 ảnh",
+  "mosaic"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.024,
+    0.03,
+    0.37504,
+    0.3688
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.024,
+    0.4168,
+    0.37504,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.41344,
+    0.03,
+    0.56256,
+    0.3688
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.41344,
+    0.4168,
+    0.3289,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75674,
+    0.4168,
+    0.21926,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 5
+}

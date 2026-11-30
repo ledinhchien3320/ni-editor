@@ -1,0 +1,64 @@
+{
+ "id": "text-047",
+ "kind": "text",
+ "name": "Chữ lồng",
+ "aspect": 1.0,
+ "tags": [
+  "monogram"
+ ],
+ "decorations": [
+  {
+   "svg": "monogram-01",
+   "rect": [
+    0.04,
+    0.04,
+    0.92,
+    0.92
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.15,
+    0.3,
+    0.7,
+    0.4
+   ],
+   "text": "{{brideInitial}} & {{groomInitial}}",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.24,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.68,
+    0.6,
+    0.1
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

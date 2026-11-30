@@ -1,0 +1,47 @@
+{
+ "id": "album-088",
+ "kind": "album",
+ "name": "Ảnh + chữ (30x40 ngang)",
+ "aspect": 1.3333,
+ "spread": false,
+ "tags": [
+  "30x40-l",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.0525,
+    0.07,
+    0.895,
+    0.61
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.78,
+    0.8,
+    0.12
+   ],
+   "text": "Mr & Mrs",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.05,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 1
+}

@@ -1,0 +1,48 @@
+{
+ "id": "social-003",
+ "kind": "social",
+ "name": "1:1 — khung chữ bên",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFF4EDE4"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.36,
+    0,
+    0.64,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.03,
+    0.3,
+    0.3,
+    0.4
+   ],
+   "text": "Về chung một nhà\n{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.045,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 1
+}

@@ -1,0 +1,38 @@
+{
+ "id": "text-103",
+ "kind": "text",
+ "name": "Mãi bên nhau",
+ "aspect": 0.55,
+ "tags": [
+  "dọc"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "Mãi\nbên\nnhau",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.12,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 30,
+    "lineHeight": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

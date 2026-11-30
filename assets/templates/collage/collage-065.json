@@ -1,0 +1,60 @@
+{
+ "id": "collage-065",
+ "kind": "collage",
+ "name": "Ghép tự do 4 ảnh",
+ "aspect": 1.414,
+ "tags": [
+  "4 ảnh",
+  "mosaic"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02122,
+    0.03,
+    0.41144,
+    0.5532
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.44539,
+    0.03,
+    0.20572,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02122,
+    0.6012,
+    0.62989,
+    0.3688
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66384,
+    0.03,
+    0.31495,
+    0.94
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

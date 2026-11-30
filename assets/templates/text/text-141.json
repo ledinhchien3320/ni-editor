@@ -1,0 +1,48 @@
+{
+ "id": "text-141",
+ "kind": "text",
+ "name": "Tân hôn",
+ "aspect": 2.8,
+ "tags": [
+  "hoa lá",
+  "tiếng Việt"
+ ],
+ "decorations": [
+  {
+   "svg": "floral-01",
+   "rect": [
+    0.18,
+    0.66,
+    0.64,
+    0.26
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.64
+   ],
+   "text": "Tân hôn",
+   "style": {
+    "family": "Petemoss",
+    "sizeRel": 0.36,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

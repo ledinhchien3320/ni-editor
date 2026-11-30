@@ -1,0 +1,69 @@
+{
+ "id": "social-024",
+ "kind": "social",
+ "name": "4:5 — nền giấy",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-03"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.056,
+    0.86,
+    0.4176
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.4856,
+    0.86,
+    0.2784
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "divider-03",
+   "rect": [
+    0.3,
+    0.84,
+    0.4,
+    0.032
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.86,
+    0.9,
+    0.12
+   ],
+   "text": "With Love",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.06,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "imageCount": 2
+}

@@ -1,0 +1,30 @@
+{
+ "id": "album-084",
+ "kind": "album",
+ "name": "Một ảnh có lề (30x40 ngang)",
+ "aspect": 1.3333,
+ "spread": false,
+ "tags": [
+  "30x40-l",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-02"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.88,
+    0.84
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

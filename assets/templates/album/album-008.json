@@ -1,0 +1,66 @@
+{
+ "id": "album-008",
+ "kind": "album",
+ "name": "Trang kết (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "kết",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "linen-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.08333,
+    0.4,
+    0.83333
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.55,
+    0.38,
+    0.42,
+    0.14
+   ],
+   "text": "Thank You",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.12,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.55,
+    0.54,
+    0.42,
+    0.06
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.026,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 1
+}

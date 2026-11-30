@@ -237,7 +237,7 @@ QJsonObject textStyleToJson(const TextStyle& s) {
             {"lineHeight", s.lineHeight}, {"align", alignToString(s.align)}, {"uppercase", s.uppercase},
             {"shadow", s.shadow}, {"shadowColor", colorToString(s.shadowColor)}, {"shadowBlur", s.shadowBlurMm},
             {"shadowOffset", pointToJson(s.shadowOffsetMm)}, {"outline", s.outline},
-            {"outlineColor", colorToString(s.outlineColor)}, {"outlineWidth", s.outlineWidthMm}};
+            {"outlineColor", colorToString(s.outlineColor)}, {"outlineWidth", s.outlineWidthMm}, {"fitToBox", s.fitToBox}};
 }
 TextStyle textStyleFromJson(const QJsonObject& o) {
     TextStyle s;
@@ -256,6 +256,7 @@ TextStyle textStyleFromJson(const QJsonObject& o) {
     s.outline = o["outline"].toBool();
     if (o.contains("outlineColor")) s.outlineColor = colorFromString(o["outlineColor"].toString());
     s.outlineWidthMm = o["outlineWidth"].toDouble(0.3);
+    s.fitToBox = o["fitToBox"].toBool();
     return s;
 }
 

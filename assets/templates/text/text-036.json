@@ -1,0 +1,60 @@
+{
+ "id": "text-036",
+ "kind": "text",
+ "name": "Về chung một nhà",
+ "aspect": 3.2,
+ "tags": [
+  "tiếng Việt"
+ ],
+ "decorations": [
+  {
+   "svg": "divider-05",
+   "rect": [
+    0.2,
+    0.02,
+    0.6,
+    0.12
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  },
+  {
+   "svg": "divider-05",
+   "rect": [
+    0.2,
+    0.86,
+    0.6,
+    0.12
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.18,
+    1,
+    0.64
+   ],
+   "text": "Về chung một nhà",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.3,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 22
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

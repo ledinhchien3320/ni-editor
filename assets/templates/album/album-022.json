@@ -1,0 +1,47 @@
+{
+ "id": "album-022",
+ "kind": "album",
+ "name": "Ảnh + chữ (25x30 dọc)",
+ "aspect": 0.8333,
+ "spread": false,
+ "tags": [
+  "25x30-p",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.05833,
+    0.86,
+    0.63333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.78,
+    0.8,
+    0.12
+   ],
+   "text": "Mr & Mrs",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.05,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 1
+}

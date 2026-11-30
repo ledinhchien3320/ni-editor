@@ -1,0 +1,35 @@
+{
+ "id": "text-011",
+ "kind": "text",
+ "name": "With Love",
+ "aspect": 3.4,
+ "tags": [
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.9
+   ],
+   "text": "With Love",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.62,
+    "color": "#FFB5838D",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

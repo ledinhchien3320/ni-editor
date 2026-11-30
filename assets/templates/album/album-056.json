@@ -1,0 +1,57 @@
+{
+ "id": "album-056",
+ "kind": "album",
+ "name": "Nửa tràn + chữ (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53333,
+    0.05,
+    0.43333,
+    0.6
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.54167,
+    0.74,
+    0.43333,
+    0.1
+   ],
+   "text": "Trăm năm hạnh phúc",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.05,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 2
+}

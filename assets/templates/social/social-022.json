@@ -1,0 +1,60 @@
+{
+ "id": "social-022",
+ "kind": "social",
+ "name": "4:5 — chữ trên ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.6624
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.6688,
+    1,
+    0.3312
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.4,
+    0.88,
+    0.2
+   ],
+   "text": "The Beginning of Forever",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "shadow": true,
+    "shadowColor": "#80000000",
+    "shadowBlur": 1.5
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 2
+}

@@ -1,0 +1,62 @@
+{
+ "id": "collage-089",
+ "kind": "collage",
+ "name": "Polaroid 2 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "2 ảnh",
+  "polaroid",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-03"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.1194,
+    0.24,
+    0.3612,
+    0.42
+   ],
+   "orientation": "portrait",
+   "rotation": 4,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  },
+  {
+   "rect": [
+    0.5194,
+    0.31,
+    0.3612,
+    0.42
+   ],
+   "orientation": "portrait",
+   "rotation": 2,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.88,
+    0.8,
+    0.1
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.055,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 2
+}

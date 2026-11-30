@@ -1,0 +1,95 @@
+{
+ "id": "album-068",
+ "kind": "album",
+ "name": "Trang mở đầu (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "intro",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-02"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.01875,
+    0.22,
+    0.45,
+    0.32
+   ],
+   "text": "{{bride}}\n&\n{{groom}}",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.1,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.01875,
+    0.6,
+    0.45,
+    0.06
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.022,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.01875,
+    0.67,
+    0.45,
+    0.05
+   ],
+   "text": "{{venue}}",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.022,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "divider-07",
+   "rect": [
+    0.13,
+    0.55,
+    0.24,
+    0.04
+   ],
+   "tint": "#FFB08D57",
+   "rotation": 0
+  }
+ ],
+ "imageCount": 1
+}

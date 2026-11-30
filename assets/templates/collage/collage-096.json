@@ -1,0 +1,85 @@
+{
+ "id": "collage-096",
+ "kind": "collage",
+ "name": "Tạp chí",
+ "aspect": 0.8,
+ "tags": [
+  "3 ảnh",
+  "tạp chí"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.04,
+    0.9,
+    0.5888
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.455,
+    0.6656,
+    0.2375,
+    0.2944
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7125,
+    0.6656,
+    0.2375,
+    0.2944
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.6748,
+    0.378,
+    0.1288
+   ],
+   "text": "Love Story",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.06,
+    "color": "#FF3A2E2A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.8128,
+    0.378,
+    0.092
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.024,
+    "color": "#FF8C7B6B",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

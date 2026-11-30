@@ -1,0 +1,69 @@
+{
+ "id": "text-082",
+ "kind": "text",
+ "name": "Mùa cưới",
+ "aspect": 2.2,
+ "tags": [
+  "ngày cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.22
+   ],
+   "text": "Mùa cưới",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.1,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.25,
+    1,
+    0.5
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Cormorant Infant",
+    "sizeRel": 0.33,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.76,
+    1,
+    0.22
+   ],
+   "text": "{{venue}}",
+   "style": {
+    "family": "Fleur De Leah",
+    "sizeRel": 0.14,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

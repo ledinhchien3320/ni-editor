@@ -1,0 +1,90 @@
+{
+ "id": "collage-080",
+ "kind": "collage",
+ "name": "Ghép tự do 7 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "7 ảnh",
+  "mosaic"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.03,
+    0.358,
+    0.1784
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.2264,
+    0.358,
+    0.3568
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.406,
+    0.03,
+    0.23867,
+    0.5532
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.6012,
+    0.358,
+    0.3688
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.406,
+    0.6012,
+    0.23867,
+    0.3688
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66267,
+    0.03,
+    0.30733,
+    0.30733
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66267,
+    0.35533,
+    0.30733,
+    0.61467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 7
+}

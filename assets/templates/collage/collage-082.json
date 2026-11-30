@@ -1,0 +1,51 @@
+{
+ "id": "collage-082",
+ "kind": "collage",
+ "name": "Dải phim 3 ảnh",
+ "aspect": 0.707,
+ "tags": [
+  "3 ảnh",
+  "phim",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FF1F1C1A"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.08,
+    0.05656,
+    0.84,
+    0.28384
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.08,
+    0.35808,
+    0.84,
+    0.28384
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.08,
+    0.6596,
+    0.84,
+    0.28384
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

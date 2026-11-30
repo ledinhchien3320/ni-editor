@@ -1,0 +1,69 @@
+{
+ "id": "text-080",
+ "kind": "text",
+ "name": "Ngày hạnh phúc",
+ "aspect": 2.2,
+ "tags": [
+  "ngày cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.22
+   ],
+   "text": "Ngày hạnh phúc",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.1,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.25,
+    1,
+    0.5
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.33,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.76,
+    1,
+    0.22
+   ],
+   "text": "{{venue}}",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.14,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

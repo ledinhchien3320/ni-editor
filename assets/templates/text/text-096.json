@@ -1,0 +1,54 @@
+{
+ "id": "text-096",
+ "kind": "text",
+ "name": "Đẹp đôi",
+ "aspect": 2.6,
+ "tags": [
+  "tiếng Việt",
+  "chữ viết tay"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.1,
+    1,
+    0.45
+   ],
+   "text": "Đẹp đôi",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.2,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 18
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.42,
+    0.9,
+    0.5
+   ],
+   "text": "The Story of Us",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.32,
+    "color": "#FFB08D57",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

@@ -1,0 +1,60 @@
+{
+ "id": "collage-013",
+ "kind": "collage",
+ "name": "Lưới 4 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "4 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.5,
+    0.5
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0.0,
+    0.5,
+    0.5
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

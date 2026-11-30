@@ -1,0 +1,50 @@
+{
+ "id": "collage-087",
+ "kind": "collage",
+ "name": "Polaroid 1 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "1 ảnh",
+  "polaroid",
+  "behind the scenes"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-02"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.2334,
+    0.16,
+    0.5332,
+    0.62
+   ],
+   "orientation": "portrait",
+   "rotation": -4,
+   "border": 0.06,
+   "borderColor": "#FFFFFFFF"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.88,
+    0.8,
+    0.1
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.055,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 1
+}

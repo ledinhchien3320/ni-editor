@@ -1,0 +1,54 @@
+{
+ "id": "text-029",
+ "kind": "text",
+ "name": "I Do",
+ "aspect": 2.6,
+ "tags": [
+  "chữ viết tay",
+  "ngày cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.68
+   ],
+   "text": "I Do",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.5,
+    "color": "#FF7D8F69",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.72,
+    1,
+    0.22
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.11,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "decorations": [],
+ "imageCount": 0
+}

@@ -1,0 +1,112 @@
+{
+ "id": "social-059",
+ "kind": "social",
+ "name": "Story — thông báo",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "linen-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.18,
+    0.3472,
+    0.2453
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.03
+  },
+  {
+   "rect": [
+    0.4192,
+    0.18,
+    0.5208,
+    0.2453
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.03
+  },
+  {
+   "rect": [
+    0.06,
+    0.43205,
+    0.5208,
+    0.36795
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.03
+  },
+  {
+   "rect": [
+    0.5928,
+    0.43205,
+    0.3472,
+    0.36795
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.03
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.1
+   ],
+   "text": "Our Wedding",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.05,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.83,
+    0.88,
+    0.06
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.025,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.9,
+    0.88,
+    0.05
+   ],
+   "text": "{{date}} · {{venue}}",
+   "style": {
+    "family": "Quicksand",
+    "sizeRel": 0.015,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 4
+}

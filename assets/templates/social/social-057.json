@@ -1,0 +1,92 @@
+{
+ "id": "social-057",
+ "kind": "social",
+ "name": "Story — thông báo",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-02"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.18,
+    0.88,
+    0.30662
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.03
+  },
+  {
+   "rect": [
+    0.06,
+    0.49337,
+    0.88,
+    0.30663
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.03
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.1
+   ],
+   "text": "Save the Date",
+   "style": {
+    "family": "Love Light",
+    "sizeRel": 0.05,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.83,
+    0.88,
+    0.06
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.025,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.9,
+    0.88,
+    0.05
+   ],
+   "text": "{{date}} · {{venue}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.015,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  }
+ ],
+ "spread": false,
+ "decorations": [],
+ "imageCount": 2
+}

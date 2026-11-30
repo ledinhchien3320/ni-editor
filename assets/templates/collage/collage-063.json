@@ -1,0 +1,50 @@
+{
+ "id": "collage-063",
+ "kind": "collage",
+ "name": "Ghép tự do 3 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "3 ảnh",
+  "mosaic"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.03,
+    0.461,
+    0.30733
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.35533,
+    0.461,
+    0.61467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.509,
+    0.03,
+    0.461,
+    0.94
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

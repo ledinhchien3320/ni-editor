@@ -1,0 +1,29 @@
+{
+ "id": "collage-106",
+ "kind": "collage",
+ "name": "Một ảnh có viền",
+ "aspect": 0.707,
+ "tags": [
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "linen-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.08,
+    0.05656,
+    0.84,
+    0.88688
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "spread": false,
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

@@ -1,0 +1,65 @@
+{
+ "id": "social-001",
+ "kind": "social",
+ "name": "1:1 — dải chữ dưới",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.78
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.8,
+    0.9,
+    0.121
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.0704,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.9164,
+    0.9,
+    0.066
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.0264,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

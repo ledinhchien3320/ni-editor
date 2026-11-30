@@ -1,0 +1,40 @@
+{
+ "id": "album-016",
+ "kind": "album",
+ "name": "Hai ảnh dọc (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "texture",
+  "textureId": "paper-01"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.1,
+    0.38,
+    0.8
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.56,
+    0.1,
+    0.38,
+    0.8
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}

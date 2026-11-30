@@ -1,0 +1,75 @@
+{
+ "id": "social-037",
+ "kind": "social",
+ "name": "9:16 — dải chữ dưới",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.27108
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.27783,
+    1,
+    0.54217
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.84,
+    0.9,
+    0.099
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.0576,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.9316,
+    0.9,
+    0.054
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.021599999999999998,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 2
+}

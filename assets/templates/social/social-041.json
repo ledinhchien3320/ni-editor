@@ -1,0 +1,85 @@
+{
+ "id": "social-041",
+ "kind": "social",
+ "name": "9:16 — dải chữ dưới",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    0.65867,
+    0.40663
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67067,
+    0,
+    0.32933,
+    0.40663
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0,
+    0.41337,
+    1,
+    0.40663
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.84,
+    0.9,
+    0.099
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.0576,
+    "color": "#FF3A2E2A",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.9316,
+    0.9,
+    0.054
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.021599999999999998,
+    "color": "#FF8C7B6B",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

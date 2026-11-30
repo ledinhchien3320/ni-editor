@@ -1,0 +1,40 @@
+{
+ "id": "album-063",
+ "kind": "album",
+ "name": "Hai ảnh (30x40 dọc)",
+ "aspect": 0.75,
+ "spread": false,
+ "tags": [
+  "30x40-p",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.045,
+    0.88,
+    0.4475
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.5075,
+    0.88,
+    0.4475
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}
