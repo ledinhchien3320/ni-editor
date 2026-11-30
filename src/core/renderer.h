@@ -5,6 +5,7 @@
 #include <QPainterPath>
 #include "document.h"
 #include "image_source.h"
+#include "paths.h"
 
 namespace ni {
 
@@ -15,7 +16,7 @@ struct RenderOptions {
     bool sixteenBit = false;
     bool preview = false;  // use proxies
     bool drawLogo = true;
-    QString assetsDir = QStringLiteral(NI_ASSETS_DIR);
+    QString assetsDir = ni::assetsDir();
 };
 
 QSize renderSizePx(const Document&, const RenderOptions&);

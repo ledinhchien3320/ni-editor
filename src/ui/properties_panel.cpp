@@ -1,4 +1,5 @@
 #include "properties_panel.h"
+#include "paths.h"
 #include <QCheckBox>
 #include <QColorDialog>
 #include <QComboBox>
@@ -244,7 +245,7 @@ PropertiesPanel::PropertiesPanel(DocumentModel* model, FontLibrary* fonts, Image
     pf->addRow(QStringLiteral("Màu nền"), m_bgColor);
     m_texture = new QComboBox;
     m_texture->addItem(QStringLiteral("(Không)"), QString());
-    QFile tf2(QStringLiteral(NI_ASSETS_DIR) + "/textures/index.json");
+    QFile tf2(ni::assetsDir() + "/textures/index.json");
     if (tf2.open(QIODevice::ReadOnly))
         for (const auto& v : QJsonDocument::fromJson(tf2.readAll()).array()) m_texture->addItem(v.toObject()["label"].toString(), v.toObject()["id"].toString());
     pf->addRow(QStringLiteral("Giấy nền"), m_texture);

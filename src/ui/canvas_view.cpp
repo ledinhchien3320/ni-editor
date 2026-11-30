@@ -1,4 +1,5 @@
 #include "canvas_view.h"
+#include "paths.h"
 #include <QApplication>
 #include <QFileInfo>
 #include <QImageReader>
@@ -97,7 +98,7 @@ void CanvasView::rebuild() {
         switch (e.kind) {
             case ElementKind::Image: item = new FrameItem(e, m_prov); break;
             case ElementKind::Text: item = new TextItem(e, d.couple); break;
-            case ElementKind::Decoration: item = new DecorationItem(e, QStringLiteral(NI_ASSETS_DIR)); break;
+            case ElementKind::Decoration: item = new DecorationItem(e, ni::assetsDir()); break;
         }
         item->setZValue(z++);
         scene()->addItem(item);

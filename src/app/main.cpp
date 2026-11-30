@@ -8,6 +8,7 @@
 #include "image_source.h"
 #include "template.h"
 #include "main_window.h"
+#include "paths.h"
 #include "auto_layout.h"
 #include "canvas_view.h"
 #include <QTimer>
@@ -16,12 +17,12 @@ namespace {
 int renderTemplateSheets(const QString& outDir) {
     ni::FontLibrary fonts;
     QString err;
-    if (!fonts.loadBundled(QStringLiteral(NI_ASSETS_DIR) + "/fonts", &err)) {
+    if (!fonts.loadBundled(ni::assetsDir() + "/fonts", &err)) {
         std::cerr << err.toStdString() << std::endl;
         return 1;
     }
     ni::TemplateLibrary lib;
-    lib.loadDir(QStringLiteral(NI_ASSETS_DIR) + "/templates", nullptr);
+    lib.loadDir(ni::assetsDir() + "/templates", nullptr);
     ni::ImageProvider prov(QDir::temp().filePath("ni-sheet-cache"));
     const QString ph = QDir::temp().filePath("ni-placeholders");
     QDir().mkpath(outDir);
@@ -59,7 +60,7 @@ int main(int argc, char** argv) {
 
     ni::FontLibrary fonts;
     QString err;
-    fonts.loadBundled(QStringLiteral(NI_ASSETS_DIR) + "/fonts", &err);
+    fonts.loadBundled(ni::assetsDir() + "/fonts", &err);
     fonts.loadUserFonts();
     ni::MainWindow w(&fonts);
 

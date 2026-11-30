@@ -1,4 +1,5 @@
 #include "face_detector.h"
+#include "paths.h"
 #include <QFileInfo>
 #include <QMutex>
 #include <QMutexLocker>
@@ -70,7 +71,7 @@ QPointF focusPoint(const QVector<QRectF>& faces) {
 FaceDetector& sharedFaceDetector() {
     static FaceDetector det;
     static bool loaded = [] {
-        QStringList candidates{QStringLiteral(NI_ASSETS_DIR) + "/models/face_detection_yunet_2023mar.onnx"};
+        QStringList candidates{ni::assetsDir() + "/models/face_detection_yunet_2023mar.onnx"};
         for (const auto& c : candidates)
             if (det.load(c, nullptr)) return true;
         return false;

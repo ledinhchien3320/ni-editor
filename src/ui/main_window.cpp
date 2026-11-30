@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "paths.h"
 #include <QAction>
 #include <QApplication>
 #include <QCloseEvent>
@@ -51,7 +52,7 @@ Document defaultDocument() {
 
 MainWindow::MainWindow(FontLibrary* fonts, QWidget* parent) : QMainWindow(parent), m_fonts(fonts) {
     m_prov = std::make_unique<ImageProvider>(QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + "/proxies");
-    m_lib.loadDir(QStringLiteral(NI_ASSETS_DIR) + "/templates", nullptr);
+    m_lib.loadDir(ni::assetsDir() + "/templates", nullptr);
     m_lib.loadDir(userTemplateDir(), nullptr);
     m_model = std::make_unique<DocumentModel>(defaultDocument());
     buildUi();
