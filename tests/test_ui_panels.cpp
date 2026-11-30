@@ -1,5 +1,6 @@
 #include <QtTest>
 #include <QDoubleSpinBox>
+#include <QListWidget>
 #include <QPlainTextEdit>
 #include <QStandardPaths>
 #include <QTemporaryDir>
@@ -87,6 +88,33 @@ private slots:
         for (const QString kind : {"text", "collage", "social", "album"}) QCOMPARE(b.tabCount(kind), int(lib.query(kind).size()));
         b.setImageCountFilter(3);
         QCOMPARE(b.tabCount("collage"), int(lib.query("collage", 3).size()));
+    }
+    void test_templateBrowserMatchesDocumentShape() {
+        TemplateLibrary lib;
+        lib.loadDir(QString(NI_ASSETS_DIR) + "/templates", nullptr);
+        ImageProvider prov(tmp.filePath("c5"));
+        TemplateBrowser b(&lib, &prov);
+        b.setDocumentShape(1.5, true);  // 30x40 portrait spread
+        const auto ids = b.itemIds("album");
+        QVERIFY(!ids.isEmpty());
+        for (const QString& id : ids) {
+            const Template* t = lib.byId(id);
+            QVERIFY(t->spread);
+            QVERIFY2(qAbs(t->aspect - 1.5) < 0.05, qPrintable(id));
+        }
+    }
+    void test_templateItemsHaveThumbnailSize() {
+        TemplateLibrary lib;
+        lib.loadDir(QString(NI_ASSETS_DIR) + "/templates", nullptr);
+        ImageProvider prov(tmp.filePath("c6"));
+        TemplateBrowser b(&lib, &prov);
+        b.resize(380, 700);
+        b.show();
+        QVERIFY(QTest::qWaitForWindowExposed(&b));
+        b.showKind("album");
+        auto* list = b.findChild<QListWidget*>("list-album");
+        QVERIFY(list);
+        QVERIFY2(list->visualItemRect(list->item(0)).height() >= 140, qPrintable(QString::number(list->visualItemRect(list->item(0)).height())));
     }
     void test_pageStripReorder() {
         DocumentModel m(doc());

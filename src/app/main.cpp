@@ -7,6 +7,10 @@
 #include "font_library.h"
 #include "image_source.h"
 #include "template.h"
+#include "main_window.h"
+#include "auto_layout.h"
+#include "canvas_view.h"
+#include <QTimer>
 
 namespace {
 int renderTemplateSheets(const QString& outDir) {
@@ -48,12 +52,43 @@ int main(int argc, char** argv) {
     QApplication app(argc, argv);
     QApplication::setOrganizationName("Namitaly");
     QApplication::setApplicationName("NI Editor");
+    QApplication::setApplicationVersion(QStringLiteral(NI_VERSION));
     const QStringList args = app.arguments();
     const int sheetIdx = args.indexOf("--render-template-sheet");
     if (sheetIdx >= 0 && sheetIdx + 1 < args.size()) return renderTemplateSheets(args[sheetIdx + 1]);
-    QMainWindow w;
-    w.setWindowTitle("NI Editor");
-    w.resize(1400, 900);
+
+    ni::FontLibrary fonts;
+    QString err;
+    fonts.loadBundled(QStringLiteral(NI_ASSETS_DIR) + "/fonts", &err);
+    fonts.loadUserFonts();
+    ni::MainWindow w(&fonts);
+
+    const int shotIdx = args.indexOf("--screenshot");
+    if (shotIdx >= 0 && shotIdx + 1 < args.size()) {
+        // Demo: a 30x40 album spread filled by the auto layout with the given photos (args after the png path).
+        ni::Document d;
+        d.settings.kind = ni::DocKind::Album;
+        d.settings.pageSizeMm = QSizeF(300, 400);
+        d.settings.spread = true;
+        d.settings.bleedMm = 3;
+        d.couple = {QStringLiteral("Ngọc Ánh"), QStringLiteral("Đức Huy"), QStringLiteral("12.12.2026"), QStringLiteral("Glow House")};
+        d.pages << ni::Page{ni::newId(), {}, {}};
+        w.setDocument(d);
+        w.resize(1600, 1000);
+        w.show();
+        const QStringList photos = args.mid(shotIdx + 2);
+        if (!photos.isEmpty()) w.autoLayoutAlbum(photos);
+        QTimer::singleShot(6000, &w, [&w, out = args[shotIdx + 1]] {
+            w.canvas()->zoomToFit();
+            QTimer::singleShot(300, &w, [&w, out] { w.grab().save(out); QApplication::quit(); });
+        });
+        return app.exec();
+    }
+
     w.show();
+    w.checkAutosaveRecovery();
+    const QStringList files = args.mid(1).filter(".nidesign");
+    if (!files.isEmpty()) w.openFile(files.first());
+    else QTimer::singleShot(0, &w, [&w] { w.newDocument(); });
     return app.exec();
 }

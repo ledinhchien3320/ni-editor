@@ -21,6 +21,9 @@ public:
     void setImageCountFilter(int count);  // 0 = all
     int tabCount(const QString& kind) const;
     void showKind(const QString& kind);
+    // Album templates are limited to the document's spread mode and closest size; other kinds are sorted by aspect match.
+    void setDocumentShape(double canvasAspect, bool spread);
+    QStringList itemIds(const QString& kind) const;
     static constexpr const char* kMime = "application/x-ni-template";
 
 signals:
@@ -40,6 +43,8 @@ private:
     QQueue<QListWidgetItem*> m_pending;
     QTimer* m_timer;
     int m_filter = 0;
+    double m_aspect = 0;
+    bool m_spread = false;
 };
 
 }  // namespace ni

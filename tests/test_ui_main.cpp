@@ -1,0 +1,121 @@
+#include <QtTest>
+#include <QStandardPaths>
+#include <QTemporaryDir>
+#include "canvas_items.h"
+#include "canvas_view.h"
+#include "dialogs.h"
+#include "document_json.h"
+#include "font_library.h"
+#include "main_window.h"
+
+using namespace ni;
+
+class TestUiMain : public QObject {
+    Q_OBJECT
+    QTemporaryDir tmp;
+    FontLibrary fonts;
+    QStringList photos;
+private slots:
+    void initTestCase() {
+        QCoreApplication::setOrganizationName("Namitaly");
+        QCoreApplication::setApplicationName("NI Editor Test");
+        QStandardPaths::setTestModeEnabled(true);
+        QString err;
+        QVERIFY(fonts.loadBundled(QString(NI_ASSETS_DIR) + "/fonts", &err));
+        for (int i = 0; i < 12; ++i) {
+            QImage img(i % 3 == 0 ? 400 : 600, i % 3 == 0 ? 600 : 400, QImage::Format_RGB32);
+            img.fill(QColor::fromHsv(i * 30, 120, 200));
+            photos << tmp.filePath(QString("p%1.jpg").arg(i, 2, 10, QChar('0')));
+            img.save(photos.last());
+        }
+    }
+    void test_newAlbumDialogCreatesSpreads() {
+        NewDocumentDialog dlg;
+        dlg.selectAlbum(QStringLiteral("30x40"), true, true, 10);
+        Document d = dlg.document();
+        QCOMPARE(d.settings.kind, DocKind::Album);
+        QCOMPARE(d.pages.size(), 10);
+        QVERIFY(d.settings.spread);
+        QCOMPARE(d.settings.pageSizeMm, QSizeF(300, 400));
+        QCOMPARE(d.settings.bleedMm, 3.0);
+        dlg.selectSocial(QStringLiteral("social-9x16"));
+        QCOMPARE(dlg.document().settings.kind, DocKind::Social);
+        QCOMPARE(dlg.document().settings.bleedMm, 0.0);
+    }
+    void test_coupleInfoUpdatesTexts() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.pageSizeMm = QSizeF(200, 200);
+        Page p;
+        p.id = newId();
+        Element t;
+        t.id = "t";
+        t.kind = ElementKind::Text;
+        t.rectMm = QRectF(10, 10, 100, 30);
+        t.data = TextElement{"{{bride}} & {{groom}}", {}};
+        p.elements << t;
+        d.pages << p;
+        w.setDocument(d);
+        w.setCoupleInfo({QStringLiteral("Ngọc Ánh"), QStringLiteral("Đức Huy"), "", ""});
+        auto* item = dynamic_cast<TextItem*>(w.canvas()->itemFor("t"));
+        QVERIFY(item);
+        QCOMPARE(item->displayText(), QStringLiteral("Ngọc Ánh & Đức Huy"));
+    }
+    void test_exportDialogDefaultsSocial() {
+        Document d;
+        d.settings.kind = DocKind::Social;
+        d.settings.pageSizeMm = QSizeF(91.44, 114.3);
+        d.pages << Page{newId(), {}, {}};
+        ExportDialog dlg(d, 0);
+        const ExportSettings s = dlg.settings();
+        QCOMPARE(s.format, ExportFormat::Jpeg);
+        QCOMPARE(s.color, ColorTarget::SRgb);
+        QVERIFY(!s.includeBleed);
+    }
+    void test_openWithMissingImagesShowsRelink() {
+        Document d;
+        d.settings.pageSizeMm = QSizeF(200, 200);
+        Page p;
+        p.id = newId();
+        Element f;
+        f.id = "f";
+        f.kind = ElementKind::Image;
+        f.rectMm = QRectF(0, 0, 100, 100);
+        f.data = ImageElement{tmp.filePath("gone/missing.jpg"), {}, 0, 0, Qt::white};
+        p.elements << f;
+        d.pages << p;
+        QString err;
+        QVERIFY(saveDocument(d, tmp.filePath("missing.nidesign"), &err));
+        MainWindow w(&fonts);
+        QVERIFY(w.openFile(tmp.filePath("missing.nidesign")));
+        auto* dlg = w.findChild<QDialog*>("relinkDialog");
+        QVERIFY(dlg);
+        QVERIFY(dlg->isVisible());
+    }
+    void test_autoLayoutMenuFillsAlbum() {
+        MainWindow w(&fonts);
+        NewDocumentDialog nd;
+        nd.selectAlbum(QStringLiteral("30x40"), true, true, 1);
+        w.setDocument(nd.document());
+        w.autoLayoutAlbum(photos);
+        QStringList placed;
+        for (const auto& pg : w.document().pages)
+            for (const auto& e : pg.elements)
+                if (auto* im = std::get_if<ImageElement>(&e.data))
+                    if (!im->path.isEmpty()) placed << im->path;
+        QCOMPARE(placed.size(), photos.size());
+        QCOMPARE(QSet<QString>(placed.begin(), placed.end()).size(), photos.size());
+        QVERIFY(w.document().pages.size() >= 3);
+    }
+    void test_saveAndTitle() {
+        MainWindow w(&fonts);
+        NewDocumentDialog nd;
+        nd.selectSocial("social-1x1");
+        w.setDocument(nd.document());
+        QVERIFY(w.saveTo(tmp.filePath("post.nidesign")));
+        QVERIFY(w.windowTitle().contains("post"));
+        QVERIFY(QFile::exists(tmp.filePath("post.nidesign")));
+    }
+};
+QTEST_MAIN(TestUiMain)
+#include "test_ui_main.moc"
