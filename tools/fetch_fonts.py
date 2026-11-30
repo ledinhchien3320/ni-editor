@@ -61,6 +61,37 @@ def covers(path):
     cmap = TTFont(path, lazy=True).getBestCmap() or {}
     return all(ord(c) in cmap for c in SAMPLE)
 
+def instantiate(src, fn, fam_dir):
+    """Variable fonts often default to their Thin master; ship static Regular (400) and Bold (700) instead."""
+    from fontTools.varLib import instancer
+    out = []
+    base = fn.split("[")[0].rstrip("-")
+    italic = "Italic" in fn
+    font = TTFont(src)
+    axes = {a.axisTag: a for a in font["fvar"].axes}
+    for weight, label in ((400, "Italic" if italic else "Regular"), (700, "BoldItalic" if italic else "Bold")):
+        loc = {}
+        if "wght" in axes:
+            loc["wght"] = max(axes["wght"].minValue, min(axes["wght"].maxValue, weight))
+        elif weight == 700:
+            continue
+        for tag, a in axes.items():
+            if tag != "wght":
+                loc[tag] = a.defaultValue
+        try:
+            inst = instancer.instantiateVariableFont(TTFont(src), loc, updateFontNames=True)
+        except ValueError:
+            inst = instancer.instantiateVariableFont(TTFont(src), loc)
+            for rec in inst["name"].names:
+                if rec.nameID == 2:
+                    rec.string = label.replace("BoldItalic", "Bold Italic")
+            inst["OS/2"].usWeightClass = weight
+        root = base.replace("-Italic", "")
+        name = f"{root}-{label}.ttf"
+        inst.save(os.path.join(OUT, fam_dir, name))
+        out.append(f"{fam_dir}/{name}")
+    return out
+
 def main():
     cands = json.load(open(os.path.join(ROOT, "tools", "font_candidates.json"), encoding="utf-8"))
     if os.path.isdir(OUT):
@@ -93,7 +124,11 @@ def main():
             os.makedirs(os.path.join(OUT, fam_dir), exist_ok=True)
             rel = []
             for fn, src in local:
-                if covers(src):
+                if not covers(src):
+                    continue
+                if "[" in fn:
+                    rel += instantiate(src, fn, fam_dir)
+                else:
                     shutil.copy(src, os.path.join(OUT, fam_dir, fn)); rel.append(f"{fam_dir}/{fn}")
             shutil.copy(lic_dest, os.path.join(OUT, fam_dir, lic_name))
             manifest.append({"family": fam, "category": category, "files": rel,

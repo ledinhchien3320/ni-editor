@@ -14,8 +14,10 @@
   "family": "Montserrat",
   "category": "sans",
   "files": [
-   "Montserrat/Montserrat-Italic[wght].ttf",
-   "Montserrat/Montserrat[wght].ttf"
+   "Montserrat/Montserrat-Italic.ttf",
+   "Montserrat/Montserrat-BoldItalic.ttf",
+   "Montserrat/Montserrat-Regular.ttf",
+   "Montserrat/Montserrat-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Montserrat/OFL.txt"
@@ -24,8 +26,10 @@
   "family": "Inter",
   "category": "sans",
   "files": [
-   "Inter/Inter-Italic[opsz,wght].ttf",
-   "Inter/Inter[opsz,wght].ttf"
+   "Inter/Inter-Italic.ttf",
+   "Inter/Inter-BoldItalic.ttf",
+   "Inter/Inter-Regular.ttf",
+   "Inter/Inter-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Inter/OFL.txt"
@@ -34,8 +38,10 @@
   "family": "Nunito",
   "category": "sans",
   "files": [
-   "Nunito/Nunito-Italic[wght].ttf",
-   "Nunito/Nunito[wght].ttf"
+   "Nunito/Nunito-Italic.ttf",
+   "Nunito/Nunito-BoldItalic.ttf",
+   "Nunito/Nunito-Regular.ttf",
+   "Nunito/Nunito-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Nunito/OFL.txt"
@@ -44,8 +50,10 @@
   "family": "Nunito Sans",
   "category": "sans",
   "files": [
-   "NunitoSans/NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf",
-   "NunitoSans/NunitoSans[YTLC,opsz,wdth,wght].ttf"
+   "NunitoSans/NunitoSans-Italic.ttf",
+   "NunitoSans/NunitoSans-BoldItalic.ttf",
+   "NunitoSans/NunitoSans-Regular.ttf",
+   "NunitoSans/NunitoSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "NunitoSans/OFL.txt"
@@ -54,7 +62,8 @@
   "family": "Lexend",
   "category": "sans",
   "files": [
-   "Lexend/Lexend[wght].ttf"
+   "Lexend/Lexend-Regular.ttf",
+   "Lexend/Lexend-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Lexend/OFL.txt"
@@ -63,7 +72,8 @@
   "family": "Quicksand",
   "category": "sans",
   "files": [
-   "Quicksand/Quicksand[wght].ttf"
+   "Quicksand/Quicksand-Regular.ttf",
+   "Quicksand/Quicksand-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Quicksand/OFL.txt"
@@ -72,8 +82,10 @@
   "family": "Josefin Sans",
   "category": "sans",
   "files": [
-   "JosefinSans/JosefinSans-Italic[wght].ttf",
-   "JosefinSans/JosefinSans[wght].ttf"
+   "JosefinSans/JosefinSans-Italic.ttf",
+   "JosefinSans/JosefinSans-BoldItalic.ttf",
+   "JosefinSans/JosefinSans-Regular.ttf",
+   "JosefinSans/JosefinSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "JosefinSans/OFL.txt"
@@ -82,8 +94,10 @@
   "family": "Raleway",
   "category": "sans",
   "files": [
-   "Raleway/Raleway-Italic[wght].ttf",
-   "Raleway/Raleway[wght].ttf"
+   "Raleway/Raleway-Italic.ttf",
+   "Raleway/Raleway-BoldItalic.ttf",
+   "Raleway/Raleway-Regular.ttf",
+   "Raleway/Raleway-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Raleway/OFL.txt"
@@ -92,8 +106,10 @@
   "family": "Work Sans",
   "category": "sans",
   "files": [
-   "WorkSans/WorkSans-Italic[wght].ttf",
-   "WorkSans/WorkSans[wght].ttf"
+   "WorkSans/WorkSans-Italic.ttf",
+   "WorkSans/WorkSans-BoldItalic.ttf",
+   "WorkSans/WorkSans-Regular.ttf",
+   "WorkSans/WorkSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "WorkSans/OFL.txt"
@@ -102,7 +118,8 @@
   "family": "Manrope",
   "category": "sans",
   "files": [
-   "Manrope/Manrope[wght].ttf"
+   "Manrope/Manrope-Regular.ttf",
+   "Manrope/Manrope-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Manrope/OFL.txt"
@@ -111,8 +128,10 @@
   "family": "Plus Jakarta Sans",
   "category": "sans",
   "files": [
-   "PlusJakartaSans/PlusJakartaSans-Italic[wght].ttf",
-   "PlusJakartaSans/PlusJakartaSans[wght].ttf"
+   "PlusJakartaSans/PlusJakartaSans-Italic.ttf",
+   "PlusJakartaSans/PlusJakartaSans-BoldItalic.ttf",
+   "PlusJakartaSans/PlusJakartaSans-Regular.ttf",
+   "PlusJakartaSans/PlusJakartaSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "PlusJakartaSans/OFL.txt"
@@ -121,8 +140,10 @@
   "family": "Roboto",
   "category": "sans",
   "files": [
-   "Roboto/Roboto-Italic[wdth,wght].ttf",
-   "Roboto/Roboto[wdth,wght].ttf"
+   "Roboto/Roboto-Italic.ttf",
+   "Roboto/Roboto-BoldItalic.ttf",
+   "Roboto/Roboto-Regular.ttf",
+   "Roboto/Roboto-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Roboto/OFL.txt"
@@ -131,8 +152,10 @@
   "family": "Open Sans",
   "category": "sans",
   "files": [
-   "OpenSans/OpenSans-Italic[wdth,wght].ttf",
-   "OpenSans/OpenSans[wdth,wght].ttf"
+   "OpenSans/OpenSans-Italic.ttf",
+   "OpenSans/OpenSans-BoldItalic.ttf",
+   "OpenSans/OpenSans-Regular.ttf",
+   "OpenSans/OpenSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "OpenSans/OFL.txt"
@@ -141,8 +164,10 @@
   "family": "Mulish",
   "category": "sans",
   "files": [
-   "Mulish/Mulish-Italic[wght].ttf",
-   "Mulish/Mulish[wght].ttf"
+   "Mulish/Mulish-Italic.ttf",
+   "Mulish/Mulish-BoldItalic.ttf",
+   "Mulish/Mulish-Regular.ttf",
+   "Mulish/Mulish-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Mulish/OFL.txt"
@@ -195,7 +220,8 @@
   "family": "Encode Sans",
   "category": "sans",
   "files": [
-   "EncodeSans/EncodeSans[wdth,wght].ttf"
+   "EncodeSans/EncodeSans-Regular.ttf",
+   "EncodeSans/EncodeSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "EncodeSans/OFL.txt"
@@ -204,7 +230,8 @@
   "family": "Signika",
   "category": "sans",
   "files": [
-   "Signika/Signika[GRAD,wght].ttf"
+   "Signika/Signika-Regular.ttf",
+   "Signika/Signika-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Signika/OFL.txt"
@@ -213,7 +240,8 @@
   "family": "Maven Pro",
   "category": "sans",
   "files": [
-   "MavenPro/MavenPro[wght].ttf"
+   "MavenPro/MavenPro-Regular.ttf",
+   "MavenPro/MavenPro-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "MavenPro/OFL.txt"
@@ -222,8 +250,10 @@
   "family": "Exo 2",
   "category": "sans",
   "files": [
-   "Exo2/Exo2-Italic[wght].ttf",
-   "Exo2/Exo2[wght].ttf"
+   "Exo2/Exo2-Italic.ttf",
+   "Exo2/Exo2-BoldItalic.ttf",
+   "Exo2/Exo2-Regular.ttf",
+   "Exo2/Exo2-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Exo2/OFL.txt"
@@ -232,8 +262,10 @@
   "family": "Archivo",
   "category": "sans",
   "files": [
-   "Archivo/Archivo-Italic[wdth,wght].ttf",
-   "Archivo/Archivo[wdth,wght].ttf"
+   "Archivo/Archivo-Italic.ttf",
+   "Archivo/Archivo-BoldItalic.ttf",
+   "Archivo/Archivo-Regular.ttf",
+   "Archivo/Archivo-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Archivo/OFL.txt"
@@ -253,8 +285,10 @@
   "family": "Epilogue",
   "category": "sans",
   "files": [
-   "Epilogue/Epilogue-Italic[wght].ttf",
-   "Epilogue/Epilogue[wght].ttf"
+   "Epilogue/Epilogue-Italic.ttf",
+   "Epilogue/Epilogue-BoldItalic.ttf",
+   "Epilogue/Epilogue-Regular.ttf",
+   "Epilogue/Epilogue-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Epilogue/OFL.txt"
@@ -263,7 +297,8 @@
   "family": "Commissioner",
   "category": "sans",
   "files": [
-   "Commissioner/Commissioner[FLAR,VOLM,slnt,wght].ttf"
+   "Commissioner/Commissioner-Regular.ttf",
+   "Commissioner/Commissioner-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Commissioner/OFL.txt"
@@ -283,8 +318,10 @@
   "family": "Source Sans 3",
   "category": "sans",
   "files": [
-   "SourceSans3/SourceSans3-Italic[wght].ttf",
-   "SourceSans3/SourceSans3[wght].ttf"
+   "SourceSans3/SourceSans3-Italic.ttf",
+   "SourceSans3/SourceSans3-BoldItalic.ttf",
+   "SourceSans3/SourceSans3-Regular.ttf",
+   "SourceSans3/SourceSans3-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "SourceSans3/OFL.txt"
@@ -293,8 +330,10 @@
   "family": "Noto Sans",
   "category": "sans",
   "files": [
-   "NotoSans/NotoSans-Italic[wdth,wght].ttf",
-   "NotoSans/NotoSans[wdth,wght].ttf"
+   "NotoSans/NotoSans-Italic.ttf",
+   "NotoSans/NotoSans-BoldItalic.ttf",
+   "NotoSans/NotoSans-Regular.ttf",
+   "NotoSans/NotoSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "NotoSans/OFL.txt"
@@ -314,8 +353,10 @@
   "family": "Saira",
   "category": "sans",
   "files": [
-   "Saira/Saira-Italic[wdth,wght].ttf",
-   "Saira/Saira[wdth,wght].ttf"
+   "Saira/Saira-Italic.ttf",
+   "Saira/Saira-BoldItalic.ttf",
+   "Saira/Saira-Regular.ttf",
+   "Saira/Saira-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Saira/OFL.txt"
@@ -324,8 +365,10 @@
   "family": "Playfair Display",
   "category": "serif",
   "files": [
-   "PlayfairDisplay/PlayfairDisplay-Italic[wght].ttf",
-   "PlayfairDisplay/PlayfairDisplay[wght].ttf"
+   "PlayfairDisplay/PlayfairDisplay-Italic.ttf",
+   "PlayfairDisplay/PlayfairDisplay-BoldItalic.ttf",
+   "PlayfairDisplay/PlayfairDisplay-Regular.ttf",
+   "PlayfairDisplay/PlayfairDisplay-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "PlayfairDisplay/OFL.txt"
@@ -334,8 +377,10 @@
   "family": "Lora",
   "category": "serif",
   "files": [
-   "Lora/Lora-Italic[wght].ttf",
-   "Lora/Lora[wght].ttf"
+   "Lora/Lora-Italic.ttf",
+   "Lora/Lora-BoldItalic.ttf",
+   "Lora/Lora-Regular.ttf",
+   "Lora/Lora-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Lora/OFL.txt"
@@ -344,8 +389,10 @@
   "family": "Cormorant Garamond",
   "category": "serif",
   "files": [
-   "CormorantGaramond/CormorantGaramond-Italic[wght].ttf",
-   "CormorantGaramond/CormorantGaramond[wght].ttf"
+   "CormorantGaramond/CormorantGaramond-Italic.ttf",
+   "CormorantGaramond/CormorantGaramond-BoldItalic.ttf",
+   "CormorantGaramond/CormorantGaramond-Regular.ttf",
+   "CormorantGaramond/CormorantGaramond-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "CormorantGaramond/OFL.txt"
@@ -354,8 +401,10 @@
   "family": "Cormorant",
   "category": "serif",
   "files": [
-   "Cormorant/Cormorant-Italic[wght].ttf",
-   "Cormorant/Cormorant[wght].ttf"
+   "Cormorant/Cormorant-Italic.ttf",
+   "Cormorant/Cormorant-BoldItalic.ttf",
+   "Cormorant/Cormorant-Regular.ttf",
+   "Cormorant/Cormorant-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Cormorant/OFL.txt"
@@ -364,8 +413,10 @@
   "family": "Cormorant Infant",
   "category": "serif",
   "files": [
-   "CormorantInfant/CormorantInfant-Italic[wght].ttf",
-   "CormorantInfant/CormorantInfant[wght].ttf"
+   "CormorantInfant/CormorantInfant-Italic.ttf",
+   "CormorantInfant/CormorantInfant-BoldItalic.ttf",
+   "CormorantInfant/CormorantInfant-Regular.ttf",
+   "CormorantInfant/CormorantInfant-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "CormorantInfant/OFL.txt"
@@ -384,8 +435,10 @@
   "family": "EB Garamond",
   "category": "serif",
   "files": [
-   "EBGaramond/EBGaramond-Italic[wght].ttf",
-   "EBGaramond/EBGaramond[wght].ttf"
+   "EBGaramond/EBGaramond-Italic.ttf",
+   "EBGaramond/EBGaramond-BoldItalic.ttf",
+   "EBGaramond/EBGaramond-Regular.ttf",
+   "EBGaramond/EBGaramond-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "EBGaramond/OFL.txt"
@@ -394,8 +447,10 @@
   "family": "Noto Serif",
   "category": "serif",
   "files": [
-   "NotoSerif/NotoSerif-Italic[wdth,wght].ttf",
-   "NotoSerif/NotoSerif[wdth,wght].ttf"
+   "NotoSerif/NotoSerif-Italic.ttf",
+   "NotoSerif/NotoSerif-BoldItalic.ttf",
+   "NotoSerif/NotoSerif-Regular.ttf",
+   "NotoSerif/NotoSerif-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "NotoSerif/OFL.txt"
@@ -404,8 +459,10 @@
   "family": "Noto Serif Display",
   "category": "serif",
   "files": [
-   "NotoSerifDisplay/NotoSerifDisplay-Italic[wdth,wght].ttf",
-   "NotoSerifDisplay/NotoSerifDisplay[wdth,wght].ttf"
+   "NotoSerifDisplay/NotoSerifDisplay-Italic.ttf",
+   "NotoSerifDisplay/NotoSerifDisplay-BoldItalic.ttf",
+   "NotoSerifDisplay/NotoSerifDisplay-Regular.ttf",
+   "NotoSerifDisplay/NotoSerifDisplay-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "NotoSerifDisplay/OFL.txt"
@@ -423,8 +480,10 @@
   "family": "Merriweather",
   "category": "serif",
   "files": [
-   "Merriweather/Merriweather-Italic[opsz,wdth,wght].ttf",
-   "Merriweather/Merriweather[opsz,wdth,wght].ttf"
+   "Merriweather/Merriweather-Italic.ttf",
+   "Merriweather/Merriweather-BoldItalic.ttf",
+   "Merriweather/Merriweather-Regular.ttf",
+   "Merriweather/Merriweather-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Merriweather/OFL.txt"
@@ -433,8 +492,10 @@
   "family": "Crimson Pro",
   "category": "serif",
   "files": [
-   "CrimsonPro/CrimsonPro-Italic[wght].ttf",
-   "CrimsonPro/CrimsonPro[wght].ttf"
+   "CrimsonPro/CrimsonPro-Italic.ttf",
+   "CrimsonPro/CrimsonPro-BoldItalic.ttf",
+   "CrimsonPro/CrimsonPro-Regular.ttf",
+   "CrimsonPro/CrimsonPro-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "CrimsonPro/OFL.txt"
@@ -465,8 +526,10 @@
   "family": "Alegreya",
   "category": "serif",
   "files": [
-   "Alegreya/Alegreya-Italic[wght].ttf",
-   "Alegreya/Alegreya[wght].ttf"
+   "Alegreya/Alegreya-Italic.ttf",
+   "Alegreya/Alegreya-BoldItalic.ttf",
+   "Alegreya/Alegreya-Regular.ttf",
+   "Alegreya/Alegreya-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Alegreya/OFL.txt"
@@ -486,8 +549,10 @@
   "family": "Bitter",
   "category": "serif",
   "files": [
-   "Bitter/Bitter-Italic[wght].ttf",
-   "Bitter/Bitter[wght].ttf"
+   "Bitter/Bitter-Italic.ttf",
+   "Bitter/Bitter-BoldItalic.ttf",
+   "Bitter/Bitter-Regular.ttf",
+   "Bitter/Bitter-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Bitter/OFL.txt"
@@ -496,8 +561,10 @@
   "family": "Literata",
   "category": "serif",
   "files": [
-   "Literata/Literata-Italic[opsz,wght].ttf",
-   "Literata/Literata[opsz,wght].ttf"
+   "Literata/Literata-Italic.ttf",
+   "Literata/Literata-BoldItalic.ttf",
+   "Literata/Literata-Regular.ttf",
+   "Literata/Literata-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Literata/OFL.txt"
@@ -506,8 +573,10 @@
   "family": "Newsreader",
   "category": "serif",
   "files": [
-   "Newsreader/Newsreader-Italic[opsz,wght].ttf",
-   "Newsreader/Newsreader[opsz,wght].ttf"
+   "Newsreader/Newsreader-Italic.ttf",
+   "Newsreader/Newsreader-BoldItalic.ttf",
+   "Newsreader/Newsreader-Regular.ttf",
+   "Newsreader/Newsreader-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Newsreader/OFL.txt"
@@ -516,8 +585,10 @@
   "family": "Source Serif 4",
   "category": "serif",
   "files": [
-   "SourceSerif4/SourceSerif4-Italic[opsz,wght].ttf",
-   "SourceSerif4/SourceSerif4[opsz,wght].ttf"
+   "SourceSerif4/SourceSerif4-Italic.ttf",
+   "SourceSerif4/SourceSerif4-BoldItalic.ttf",
+   "SourceSerif4/SourceSerif4-Regular.ttf",
+   "SourceSerif4/SourceSerif4-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "SourceSerif4/OFL.txt"
@@ -526,7 +597,8 @@
   "family": "Roboto Slab",
   "category": "serif",
   "files": [
-   "RobotoSlab/RobotoSlab[wght].ttf"
+   "RobotoSlab/RobotoSlab-Regular.ttf",
+   "RobotoSlab/RobotoSlab-Bold.ttf"
   ],
   "license": "Apache-2.0",
   "licenseFile": "RobotoSlab/LICENSE.txt"
@@ -557,8 +629,10 @@
   "family": "Petrona",
   "category": "serif",
   "files": [
-   "Petrona/Petrona-Italic[wght].ttf",
-   "Petrona/Petrona[wght].ttf"
+   "Petrona/Petrona-Italic.ttf",
+   "Petrona/Petrona-BoldItalic.ttf",
+   "Petrona/Petrona-Regular.ttf",
+   "Petrona/Petrona-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Petrona/OFL.txt"
@@ -567,8 +641,10 @@
   "family": "Fraunces",
   "category": "serif",
   "files": [
-   "Fraunces/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf",
-   "Fraunces/Fraunces[SOFT,WONK,opsz,wght].ttf"
+   "Fraunces/Fraunces-Italic.ttf",
+   "Fraunces/Fraunces-BoldItalic.ttf",
+   "Fraunces/Fraunces-Regular.ttf",
+   "Fraunces/Fraunces-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Fraunces/OFL.txt"
@@ -588,8 +664,10 @@
   "family": "Brygada 1918",
   "category": "serif",
   "files": [
-   "Brygada1918/Brygada1918-Italic[wght].ttf",
-   "Brygada1918/Brygada1918[wght].ttf"
+   "Brygada1918/Brygada1918-Italic.ttf",
+   "Brygada1918/Brygada1918-BoldItalic.ttf",
+   "Brygada1918/Brygada1918-Regular.ttf",
+   "Brygada1918/Brygada1918-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Brygada1918/OFL.txt"
@@ -618,7 +696,8 @@
   "family": "Dancing Script",
   "category": "script",
   "files": [
-   "DancingScript/DancingScript[wght].ttf"
+   "DancingScript/DancingScript-Regular.ttf",
+   "DancingScript/DancingScript-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "DancingScript/OFL.txt"
@@ -764,7 +843,7 @@
   "family": "Ballet",
   "category": "script",
   "files": [
-   "Ballet/Ballet[opsz].ttf"
+   "Ballet/Ballet-Regular.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Ballet/OFL.txt"
@@ -1216,7 +1295,8 @@
   "family": "Comfortaa",
   "category": "display",
   "files": [
-   "Comfortaa/Comfortaa[wght].ttf"
+   "Comfortaa/Comfortaa-Regular.ttf",
+   "Comfortaa/Comfortaa-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Comfortaa/OFL.txt"
@@ -1225,7 +1305,8 @@
   "family": "Baloo 2",
   "category": "display",
   "files": [
-   "Baloo2/Baloo2[wght].ttf"
+   "Baloo2/Baloo2-Regular.ttf",
+   "Baloo2/Baloo2-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Baloo2/OFL.txt"
@@ -1243,7 +1324,8 @@
   "family": "Lemonada",
   "category": "display",
   "files": [
-   "Lemonada/Lemonada[wght].ttf"
+   "Lemonada/Lemonada-Regular.ttf",
+   "Lemonada/Lemonada-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Lemonada/OFL.txt"
@@ -1261,7 +1343,8 @@
   "family": "Dosis",
   "category": "display",
   "files": [
-   "Dosis/Dosis[wght].ttf"
+   "Dosis/Dosis-Regular.ttf",
+   "Dosis/Dosis-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Dosis/OFL.txt"
@@ -1307,7 +1390,8 @@
   "family": "Gluten",
   "category": "display",
   "files": [
-   "Gluten/Gluten[slnt,wght].ttf"
+   "Gluten/Gluten-Regular.ttf",
+   "Gluten/Gluten-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Gluten/OFL.txt"
@@ -1316,8 +1400,10 @@
   "family": "Shantell Sans",
   "category": "display",
   "files": [
-   "ShantellSans/ShantellSans-Italic[BNCE,INFM,SPAC,wght].ttf",
-   "ShantellSans/ShantellSans[BNCE,INFM,SPAC,wght].ttf"
+   "ShantellSans/ShantellSans-Italic.ttf",
+   "ShantellSans/ShantellSans-BoldItalic.ttf",
+   "ShantellSans/ShantellSans-Regular.ttf",
+   "ShantellSans/ShantellSans-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "ShantellSans/OFL.txt"
@@ -1326,7 +1412,8 @@
   "family": "Unbounded",
   "category": "display",
   "files": [
-   "Unbounded/Unbounded[wght].ttf"
+   "Unbounded/Unbounded-Regular.ttf",
+   "Unbounded/Unbounded-Bold.ttf"
   ],
   "license": "OFL",
   "licenseFile": "Unbounded/OFL.txt"
