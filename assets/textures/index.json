@@ -1,0 +1,30 @@
+[
+ {
+  "id": "paper-01",
+  "label": "Giấy trắng mịn"
+ },
+ {
+  "id": "paper-02",
+  "label": "Giấy ngà"
+ },
+ {
+  "id": "paper-03",
+  "label": "Giấy kraft"
+ },
+ {
+  "id": "linen-01",
+  "label": "Vải lanh"
+ },
+ {
+  "id": "watercolor-01",
+  "label": "Màu nước hồng phấn"
+ },
+ {
+  "id": "marble-01",
+  "label": "Đá cẩm thạch sáng"
+ },
+ {
+  "id": "paper-04",
+  "label": "Giấy xám nhạt"
+ }
+]
