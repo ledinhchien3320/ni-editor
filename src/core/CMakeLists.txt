@@ -1,0 +1,5 @@
+file(GLOB NI_CORE_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
+add_library(ni_core STATIC ${NI_CORE_SOURCES})
+target_include_directories(ni_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(ni_core PUBLIC Qt6::Core Qt6::Gui Qt6::Svg ${OpenCV_LIBS} TIFF::TIFF)
+target_compile_definitions(ni_core PUBLIC NI_ASSETS_DIR="${NI_ASSETS_DIR}")

@@ -1,0 +1,7 @@
+file(GLOB NI_UI_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/*.h)
+if(NOT NI_UI_SOURCES)
+  set(NI_UI_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/ui_placeholder.cpp)
+endif()
+add_library(ni_ui STATIC ${NI_UI_SOURCES})
+target_include_directories(ni_ui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(ni_ui PUBLIC ni_core Qt6::Widgets)

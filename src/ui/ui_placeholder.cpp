@@ -1,0 +1,1 @@
+namespace ni { void uiPlaceholder() {} }
