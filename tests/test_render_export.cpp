@@ -171,8 +171,16 @@ private slots:
         const QRectF fitted = textPath(t, box, 10, c).boundingRect();
         QVERIFY2(fitted.height() <= box.height() + 1 && fitted.width() <= box.width() + 1,
                  qPrintable(QString("%1x%2").arg(fitted.width()).arg(fitted.height())));
-        t.text = "Lan";  // short text keeps its size
-        QCOMPARE(textPath(t, box, 10, c).boundingRect().height(), [&] { t.style.fitToBox = false; return textPath(t, box, 10, c).boundingRect().height(); }());
+        // Short text that already fits keeps its size. Evaluate the two sides in a fixed order: inside one QCOMPARE
+        // the compiler may run the lambda first (GCC does), which made this check vacuous on Linux.
+        t.text = "Lan";
+        const QRectF roomy(0, 0, 600, 240);
+        t.style.fitToBox = false;
+        const double looseH = textPath(t, roomy, 10, c).boundingRect().height();
+        QVERIFY(looseH < roomy.height());
+        t.style.fitToBox = true;
+        const double fittedH = textPath(t, roomy, 10, c).boundingRect().height();
+        QCOMPARE(fittedH, looseH);
     }
     void test_fitToBoxPrefersOneLine() {
         TextElement t;
