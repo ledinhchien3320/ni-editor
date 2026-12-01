@@ -960,16 +960,17 @@ def reportage_templates():
             hm, en, zh, ko = M[k]
             c, font = cjk(ci, zh, ko)
             spread(f"Mở chương · {en}", [[0.5, 0, 0.5, 1]], [
-                txt([safe_x + mm(10), 0.36, text_w, 0.04], f"CHAPTER {ci + 1:02d}", SANS[0], 0.014, GREY, align="left", letterSpacingPct=60),
-                txt([safe_x + mm(10), 0.41, text_w, 0.1], en, SERIF[ci % len(SERIF)], 0.05, INK, align="left"),
-                txt([safe_x + mm(10), 0.53, text_w, 0.04], c, font, 0.02, GREY, align="left", letterSpacingPct=15),
-                txt([safe_x + mm(10), 0.6, text_w, 0.04], "{{date}}  ·  " + hm, STAMP[0], 0.016, STAMP_ORANGE, align="left")],
+                txt([safe_x + mm(10), 0.36, text_w - mm(10), 0.04], f"CHAPTER {ci + 1:02d}", SANS[0], 0.014, GREY, align="left", letterSpacingPct=60),
+                txt([safe_x + mm(10), 0.41, text_w - mm(10), 0.1], en, SERIF[ci % len(SERIF)], 0.05, INK, align="left"),
+                txt([safe_x + mm(10), 0.53, text_w - mm(10), 0.04], c, font, 0.02, GREY, align="left", letterSpacingPct=15),
+                txt([safe_x + mm(10), 0.6, text_w - mm(10), 0.04], "{{date}}  ·  " + hm, STAMP[0], 0.016, STAMP_ORANGE, align="left")],
                 [deco("line-01", [safe_x + mm(10), 0.575, 0.05, 0.004], LIGHT)], ["chương", "1 ảnh"])
-        # three-frame sequence across the spread
-        cells = grid(1, 3, sa, 0, 0.01, [mm(20), 0.2, 1 - 2 * mm(20), 0.56])
+        # four-frame sequence, two per page, nothing on the fold
+        cells = grid(1, 2, sa, 0, 0.01, [mm(20), 0.22, 0.5 - mm(45), 0.52]) + grid(1, 2, sa, 0, 0.01, [0.5 + mm(25), 0.22, 0.5 - mm(45), 0.52])
         texts = [txt([c[0], c[1] + c[3] + 0.02, c[2], 0.04], f"19:{15 + j:02d}", STAMP[0], 0.016, GREY, align="left") for j, c in enumerate(cells)]
-        texts.append(txt([mm(20), 0.08, 0.4, 0.06], "First Dance", SERIF[2], 0.04, INK, align="left"))
-        spread("Chuỗi 3 khoảnh khắc", cells, texts, [deco("reportage-03", [0.3, 0.88, 0.4, 0.4 * sa / 20], LIGHT)], ["3 ảnh", "chuỗi"])
+        texts.append(txt([mm(20), 0.08, text_w, 0.06], "First Dance", SERIF[2], 0.04, INK, align="left"))
+        tl_w = 0.5 - mm(45)
+        spread("Chuỗi 4 khoảnh khắc", cells, texts, [deco("reportage-03", [0.5 + mm(25), 0.86, tl_w, tl_w * sa / 20], LIGHT)], ["4 ảnh", "chuỗi"])
         # six moments through the day, three per page
         left = grid(3, 1, sa, 0, 0.012, [mm(20), mmy(20), 0.5 - mm(45), 1 - mmy(40)])
         right = grid(3, 1, sa, 0, 0.012, [0.5 + mm(25), mmy(20), 0.5 - mm(45), 1 - mmy(40)])

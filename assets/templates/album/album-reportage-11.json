@@ -1,42 +1,52 @@
 {
  "id": "album-reportage-11",
  "kind": "album",
- "name": "Chuỗi 3 khoảnh khắc (30x40 dọc)",
+ "name": "Chuỗi 4 khoảnh khắc (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
   "phóng sự",
-  "3 ảnh",
+  "4 ảnh",
   "chuỗi"
  ],
  "slots": [
   {
    "rect": [
     0.03333,
-    0.2,
-    0.30667,
-    0.56
+    0.22,
+    0.20917,
+    0.52
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.34667,
-    0.2,
-    0.30667,
-    0.56
+    0.24917,
+    0.22,
+    0.20917,
+    0.52
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.66,
-    0.2,
-    0.30667,
-    0.56
+    0.54167,
+    0.22,
+    0.20917,
+    0.52
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7575,
+    0.22,
+    0.20917,
+    0.52
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
@@ -46,8 +56,8 @@
   {
    "rect": [
     0.03333,
-    0.78,
-    0.30667,
+    0.76,
+    0.20917,
     0.04
    ],
    "text": "19:15",
@@ -61,9 +71,9 @@
   },
   {
    "rect": [
-    0.34667,
-    0.78,
-    0.30667,
+    0.24917,
+    0.76,
+    0.20917,
     0.04
    ],
    "text": "19:16",
@@ -77,9 +87,9 @@
   },
   {
    "rect": [
-    0.66,
-    0.78,
-    0.30667,
+    0.54167,
+    0.76,
+    0.20917,
     0.04
    ],
    "text": "19:17",
@@ -93,9 +103,25 @@
   },
   {
    "rect": [
+    0.7575,
+    0.76,
+    0.20917,
+    0.04
+   ],
+   "text": "19:18",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
     0.03333,
     0.08,
-    0.4,
+    0.43333,
     0.06
    ],
    "text": "First Dance",
@@ -112,10 +138,10 @@
   {
    "svg": "reportage-03",
    "rect": [
-    0.3,
-    0.88,
-    0.4,
-    0.03
+    0.54167,
+    0.86,
+    0.425,
+    0.03188
    ],
    "tint": "#FFC8C8C8",
    "rotation": 0
@@ -125,5 +151,5 @@
   "kind": "color",
   "color": "#FFFFFFFF"
  },
- "imageCount": 3
+ "imageCount": 4
 }
