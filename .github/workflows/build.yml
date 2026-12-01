@@ -70,13 +70,11 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: "6.5.3"
-          modules: qtimageformats
       - name: OpenCV 4 and libtiff
         run: |
-          brew install libtiff ninja
+          # Homebrew's OpenCV pulls in Homebrew Qt; build against that one Qt so headers never mix.
+          brew install qt libtiff ninja
+          echo "$(brew --prefix qt)/bin" >> "$GITHUB_PATH"
           # NI Editor targets OpenCV 4 (YuNet FaceDetectorYN); Homebrew's default formula is OpenCV 5.
           if brew info opencv@4 >/dev/null 2>&1; then
             brew install opencv@4
@@ -86,7 +84,7 @@ jobs:
           fi
       - name: Configure and build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNI_BUILD_TESTS=ON ${OpenCV_DIR:+-DOpenCV_DIR="$OpenCV_DIR"}
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNI_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH="$(brew --prefix qt)" ${OpenCV_DIR:+-DOpenCV_DIR="$OpenCV_DIR"}
           cmake --build build
       - name: Test
         run: QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure

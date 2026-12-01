@@ -52,6 +52,39 @@ private slots:
         }
         QVERIFY(checked >= 100);
     }
+    void test_fileFamilyMatchesManifest() {
+        // Templates ask for the manifest family; Windows and macOS match family names exactly (fontconfig ignores
+        // spaces, so a mismatch like "NanumMyeongjo" vs "Nanum Myeongjo" only shows up off Linux).
+        QFile mf(QString(NI_ASSETS_DIR) + "/fonts/manifest.json");
+        QVERIFY(mf.open(QIODevice::ReadOnly));
+        for (const auto& v : QJsonDocument::fromJson(mf.readAll()).array()) {
+            const auto o = v.toObject();
+            for (const auto& file : o["files"].toArray()) {
+                QFile f(QString(NI_ASSETS_DIR) + "/fonts/" + file.toString());
+                QVERIFY(f.open(QIODevice::ReadOnly));
+                const QByteArray d = f.readAll();
+                auto u16 = [&](qsizetype off) { return quint16((uchar(d[off]) << 8) | uchar(d[off + 1])); };
+                auto u32 = [&](qsizetype off) { return (quint32(u16(off)) << 16) | u16(off + 2); };
+                qsizetype nameOff = -1;
+                for (int t = 0, n = u16(4); t < n; ++t)
+                    if (d.mid(12 + 16 * t, 4) == "name") nameOff = u32(12 + 16 * t + 8);
+                QVERIFY(nameOff > 0);
+                const qsizetype strings = nameOff + u16(nameOff + 4);
+                QString legacy, typographic;
+                for (int r = 0, n = u16(nameOff + 2); r < n; ++r) {
+                    const qsizetype rec = nameOff + 6 + 12 * r;
+                    if (u16(rec) != 3 || u16(rec + 4) != 0x0409) continue;
+                    const quint16 id = u16(rec + 6), len = u16(rec + 8), at = u16(rec + 10);
+                    QString s;
+                    for (int k = 0; k < len; k += 2) s += QChar(u16(strings + at + k));
+                    if (id == 1) legacy = s;
+                    if (id == 16) typographic = s;
+                }
+                const QString family = typographic.isEmpty() ? legacy : typographic;
+                QVERIFY2(family == o["family"].toString(), qPrintable(file.toString() + ": '" + family + "' vs '" + o["family"].toString() + "'"));
+            }
+        }
+    }
     void test_everyBundledFontHasLicense() {
         QFile f(QString(NI_ASSETS_DIR) + "/fonts/manifest.json");
         QVERIFY(f.open(QIODevice::ReadOnly));
