@@ -88,6 +88,17 @@ jobs:
           cmake --build build
       - name: Test
         run: QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+      - name: Diagnose failing tests
+        if: failure()
+        run: |
+          export QT_QPA_PLATFORM=offscreen
+          for t in build/tests/test_*; do
+            [ -x "$t" ] || continue
+            if ! "$t" -silent >/dev/null 2>&1; then
+              echo "=== $t"
+              lldb --batch -o run -o "bt 25" -o quit -- "$t" 2>&1 | tail -60
+            fi
+          done
       - name: Bundle
         run: |
           cmake --install build --prefix deploy
