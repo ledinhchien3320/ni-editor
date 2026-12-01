@@ -714,6 +714,271 @@ def minimal_photo_templates():
                                 brand([0.1, 0.93, 0.8, 0.03], 0.011, i)]})
 
 
+# --------------------------------------------------------------------------- wedding-day reportage (phóng sự cưới)
+def reportage_templates():
+    """Documentary wedding-day layouts: hour stamps, chapters, three-frame sequences, timelines, viewfinder marks."""
+    M = PHRASES["reportage_moments"]
+    TT = PHRASES["reportage_titles"]
+    T = ["phóng sự"]
+    n = {}
+
+    def rid(kind):
+        n[kind] = n.get(kind, 0) + 1
+        return f"{kind}-reportage-{n[kind]:02d}"
+
+    def cjk(i, zh, ko):
+        return (zh, ZH[i % len(ZH)]) if i % 2 == 0 else (ko, KR[i % len(KR)])
+
+    def fit_rect(svg, x, y, w, page_aspect):
+        """Top-left anchored rect of width w keeping the ornament's own aspect on a page of page_aspect."""
+        a = DECOS[svg]["aspect"]
+        return [x, y, w, w * page_aspect / a]
+
+    def viewfinder_in(r, page_aspect, pad=0.06):
+        """Viewfinder brackets (3:2) centred inside photo rect r."""
+        rw, rh = r[2] * (1 - 2 * pad), r[3] * (1 - 2 * pad)
+        a = DECOS["reportage-01"]["aspect"]
+        if rw * page_aspect / rh > a:
+            rw = rh * a / page_aspect
+        else:
+            rh = rw * page_aspect / a
+        cx, cy = r[0] + r[2] / 2, r[1] + r[3] / 2
+        return [cx - rw / 2, cy - rh / 2, rw, rh]
+
+    def emit_t(name, aspect, texts, decos=(), tags=()):
+        emit({"id": rid("text"), "kind": "text", "name": name, "aspect": aspect, "tags": T + list(tags),
+              "texts": texts, "decorations": list(decos)})
+
+    # ===================== text decor
+    # RT1 hour chapter: big time, moment, CJK, timeline tick
+    for i, (hm, en, zh, ko) in enumerate(M):
+        c, font = cjk(i, zh, ko)
+        a = 2.6
+        emit_t(f"{hm} {en}", a, [
+            txt([0, 0.02, 1, 0.36], hm, SERIF[i % len(SERIF)], 0.3, INK, letterSpacingPct=4),
+            txt([0, 0.47, 1, 0.16], en, SANS[i % len(SANS)], 0.1, CHARCOAL, uppercase=True, letterSpacingPct=45),
+            txt([0, 0.66, 1, 0.14], c, font, 0.085, GREY, letterSpacingPct=20),
+            brand([0, 0.87, 1, 0.09], 0.055, i)],
+            [deco("reportage-03", deco_rect_centered("reportage-03", 0.5, 0.42, 0.34, a), LIGHT)], ["giờ"])
+    # RT2 chapter title, left aligned
+    chapters = [M[k] for k in (0, 1, 4, 6, 7, 10, 12, 13, 14, 15, 17, 18)]
+    for i, (hm, en, zh, ko) in enumerate(chapters):
+        a = 2.2
+        emit_t(f"Chapter {i + 1:02d} · {en}", a, [
+            txt([0.06, 0.08, 0.6, 0.1], f"CHAPTER {i + 1:02d}", SANS[i % len(SANS)], 0.065, GREY, align="left", letterSpacingPct=60),
+            txt([0.06, 0.22, 0.88, 0.32], en, SERIF[(i + 1) % len(SERIF)], 0.24, INK, align="left"),
+            txt([0.06, 0.66, 0.6, 0.1], "{{date}}  ·  " + hm, SANS[(i + 1) % len(SANS)], 0.06, GREY, align="left", letterSpacingPct=30),
+            brand([0.5, 0.84, 0.44, 0.09], 0.05, i, align="right", line=SHORT_BRAND[i % len(SHORT_BRAND)])],
+            [deco("line-01", [0.06, 0.6, 0.12, 0.012], LIGHT)], ["chương"])
+    # RT3 documentary title inside viewfinder brackets (box 3:2 = ornament aspect)
+    for i, (en, zh, ko) in enumerate(TT):
+        c, font = cjk(i, zh, ko)
+        emit_t(en + " (khung ngắm)", 1.5, [
+            txt([0.12, 0.16, 0.76, 0.08], en, CONDENSED[i % len(CONDENSED)], 0.05, CHARCOAL, uppercase=True, letterSpacingPct=40),
+            txt([0.12, 0.32, 0.76, 0.22], "{{bride}} & {{groom}}", SERIF[i % len(SERIF)], 0.12, INK),
+            txt([0.12, 0.57, 0.76, 0.08], c, font, 0.05, GREY, letterSpacingPct=20),
+            txt([0.12, 0.7, 0.76, 0.06], "{{date}}  ·  06:30 - 22:00", SANS[i % len(SANS)], 0.035, GREY, letterSpacingPct=30),
+            brand([0.12, 0.8, 0.76, 0.05], 0.03, i)],
+            [deco("reportage-08", [0, 0, 1, 1], GREY)], ["khung ngắm"])
+    # RT4 CJK reportage label (본식 스냅 / 婚礼纪实)
+    for i, (en, zh, ko) in enumerate(TT):
+        c, font = (ko, KR[i % len(KR)]) if i % 2 == 0 else (zh, ZH[i % len(ZH)])
+        emit_t(c + " (nhãn phóng sự)", 3.0, [
+            txt([0.04, 0.06, 0.92, 0.42], c, font, 0.3, INK, letterSpacingPct=15),
+            txt([0.04, 0.54, 0.92, 0.14], en, SERIF[i % len(SERIF)], 0.1, CHARCOAL),
+            txt([0.04, 0.72, 0.92, 0.1], "{{date}}  ·  07:00 - 22:00", SANS[i % len(SANS)], 0.065, GREY, letterSpacingPct=35),
+            brand([0.04, 0.86, 0.92, 0.09], 0.055, i + 2)], tags=["Hàn" if i % 2 == 0 else "Trung"])
+    # RT5 camera date stamp: orange digital stamp with record dot
+    for i, k in enumerate((1, 3, 5, 6, 7, 10, 13, 14, 15, 17)):
+        hm, en, zh, ko = M[k]
+        a = 4.0
+        emit_t(f"Tem máy ảnh {hm}", a, [
+            txt([0.1, 0.08, 0.86, 0.42], "{{date}}  " + hm, STAMP[0], 0.3, STAMP_ORANGE, align="left", letterSpacingPct=10),
+            txt([0.1, 0.58, 0.86, 0.2], en, SANS[i % len(SANS)], 0.14, GREY, align="left", uppercase=True, letterSpacingPct=45),
+            brand([0.1, 0.82, 0.86, 0.13], 0.09, i, align="left", line=SHORT_BRAND[i % len(SHORT_BRAND)])],
+            [deco("reportage-07", fit_rect("reportage-07", 0.02, 0.17, 0.06, a), STAMP_ORANGE)], ["tem ngày", "phim"])
+    # RT6 the whole day as a vertical timeline
+    for i in range(4):
+        picks = [M[k] for k in [(0, 4, 6, 7, 13, 14), (1, 5, 7, 10, 14, 18), (2, 6, 11, 12, 15, 17), (0, 3, 9, 13, 16, 18)][i]]
+        a = 0.62
+        body = "\n".join(f"{hm}     {en}" for hm, en, _, _ in picks)
+        emit_t("Dòng thời gian cả ngày", a, [
+            txt([0.12, 0.04, 0.8, 0.08], ["The Day", "Our Day", "Timeline", "Hour by Hour"][i], SERIF[i % len(SERIF)], 0.06, INK, align="left"),
+            txt([0.12, 0.13, 0.8, 0.04], "{{date}}", SANS[i % len(SANS)], 0.018, GREY, align="left", letterSpacingPct=40),
+            txt([0.2, 0.2, 0.74, 0.5], body, SANS[(i + 1) % len(SANS)], 0.03, CHARCOAL, align="left", lineHeight=2.4),
+            brand([0.12, 0.92, 0.8, 0.04], 0.014, i, align="left")],
+            [deco("reportage-04", fit_rect("reportage-04", 0.1, 0.2, 0.5 * 0.05 / a, a), LIGHT)], ["dòng thời gian"])
+
+    # ===================== photo layouts (collage + social)
+    def stamp(r, hm, color=WHITE, size=0.016, align="right"):
+        return txt([r[0] + r[2] * 0.05, r[1] + r[3] * 0.88, r[2] * 0.9, r[3] * 0.08], hm, STAMP[0], size, color, align=align,
+                   letterSpacingPct=10)
+
+    def label_under(r, text, size=0.011, align="left", color=GREY, font=None):
+        return txt([r[0], r[1] + r[3] + 0.008, r[2], 0.03], text, font or SANS[0], size, color, align=align, letterSpacingPct=30)
+
+    def emit_p(kind, name, a, frames, texts, decos=(), tags=()):
+        emit({"id": rid(kind), "kind": kind, "name": name, "aspect": a, "tags": T + list(tags),
+              "slots": slots(frames, a), "texts": texts, "decorations": list(decos)})
+
+    seqs = [(14, "First Dance"), (15, "Cake & Toast"), (11, "Exchange of Rings"), (6, "Tea Ceremony")]
+    for kind, aspects in (("collage", [1.414, 1.25, 1.0, 0.8, 0.707]), ("social", [0.8, 1.0, 0.5625])):
+        for ai, a in enumerate(aspects):
+            i = ai + (0 if kind == "collage" else 7)
+            # 1. three-frame sequence with seconds-apart stamps
+            for v in range(2 if kind == "collage" else 1):
+                k, title = seqs[(ai + v) % len(seqs)]
+                hm = M[k][0]
+                h, m_ = hm.split(":")
+                if a >= 1.0:
+                    body = [0.06, 0.26, 0.88, 0.44]
+                    cells = grid(1, 3, a, 0, 0.012, body)
+                else:
+                    body = [0.14, 0.14, 0.72, 0.66] if a > 0.6 else [0.18, 0.16, 0.64, 0.62]
+                    cells = grid(3, 1, a, 0, 0.012, body)
+                texts = [txt([0.06, 0.06 if a >= 1 else 0.05, 0.6, 0.06], title, SERIF[i % len(SERIF)], 0.034, INK, align="left"),
+                         txt([0.06, 0.12 if a >= 1 else 0.095, 0.6, 0.03], "SEQUENCE · 3 FRAMES", SANS[i % len(SANS)], 0.011, GREY, align="left", letterSpacingPct=50),
+                         brand([0.06, 0.93, 0.88, 0.03], 0.011, i + v)]
+                for j, c in enumerate(cells):
+                    texts.append(stamp(c, f"{h}:{int(m_) + j:02d}", WHITE, 0.012))
+                emit_p(kind, f"Chuỗi 3 khoảnh khắc · {title}", a, cells, texts,
+                       [deco("reportage-03", deco_rect_centered("reportage-03", 0.5, body[1] + body[3] + 0.04, 0.4, a), LIGHT)],
+                       ["3 ảnh", "chuỗi"])
+            # 2. day timeline grid with an hour label under each frame
+            rows, cols = (2, 4) if a >= 1.3 else (3, 3) if a >= 0.95 else (3, 2) if a > 0.6 else (4, 2)
+            top = 0.2 if a >= 1 else 0.17
+            body = [0.07, top, 0.86, 0.68 - (0.04 if a < 0.6 else 0)]
+            cells = grid(rows, cols, a, 0, 0.03, body)
+            frames, texts = [], []
+            order = [0, 1, 4, 6, 7, 10, 12, 14, 15, 18]
+            for j, c in enumerate(cells):
+                f_ = [c[0], c[1], c[2], c[3] * 0.82]
+                frames.append(f_)
+                hm, en = M[order[j % len(order)]][:2]
+                texts.append(txt([c[0], c[1] + c[3] * 0.84, c[2], c[3] * 0.14], f"{hm}  {en}", SANS[i % len(SANS)], 0.0105, GREY, align="left", letterSpacingPct=20))
+            texts += [txt([0.07, 0.04, 0.6, 0.07], "The Wedding Day", SERIF[(i + 2) % len(SERIF)], 0.036, INK, align="left"),
+                      txt([0.07, 0.11, 0.6, 0.03], "{{bride}} & {{groom}}  ·  {{date}}", SANS[i % len(SANS)], 0.012, GREY, align="left", letterSpacingPct=30),
+                      brand([0.5, 0.93, 0.43, 0.03], 0.0105, i, align="right", line=SHORT_BRAND[i % len(SHORT_BRAND)])]
+            emit_p(kind, "Lưới dòng thời gian", a, frames, texts,
+                   [deco("reportage-03", fit_rect("reportage-03", 0.07, 0.155 if a >= 1 else 0.14, 0.3, a), LIGHT)],
+                   [f"{len(frames)} ảnh", "dòng thời gian"])
+            # 3. viewfinder single: photo with brackets, REC dot and time on the image
+            r = [0.08, 0.08, 0.84, 0.72] if a < 1.2 else [0.06, 0.08, 0.88, 0.7]
+            k = [13, 10, 6, 14, 1, 7, 18, 4][(ai + (3 if kind == "social" else 0)) % 8]
+            hm, en, zh, ko = M[k]
+            c, font = cjk(i, zh, ko)
+            vf = viewfinder_in(r, a)
+            emit_p(kind, f"Khung ngắm · {en}", a, [r], [
+                txt([vf[0] + vf[2] * 0.08, vf[1] + vf[3] * 0.06, vf[2] * 0.4, 0.03], "REC", STAMP[0], 0.013, WHITE, align="left", letterSpacingPct=20),
+                txt([vf[0] + vf[2] * 0.5, vf[1] + vf[3] * 0.06, vf[2] * 0.44, 0.03], "{{date}}  " + hm, STAMP[0], 0.013, WHITE, align="right", letterSpacingPct=10),
+                txt([0.08, 0.83, 0.6, 0.05], en, SERIF[i % len(SERIF)], 0.03, INK, align="left"),
+                txt([0.08, 0.885, 0.6, 0.03], c, font, 0.014, GREY, align="left", letterSpacingPct=15),
+                brand([0.5, 0.93, 0.42, 0.03], 0.0105, i, align="right", line=SHORT_BRAND[(i + 1) % len(SHORT_BRAND)])],
+                [deco("reportage-01", vf, WHITE),
+                 deco("reportage-07", fit_rect("reportage-07", vf[0] + vf[2] * 0.035, vf[1] + vf[3] * 0.062, 0.03, a), STAMP_ORANGE)],
+                ["1 ảnh", "khung ngắm"])
+        # 4. hero + contact strip (collage) / carousel cover and chapter slides (social)
+        if kind == "collage":
+            for ai, a in enumerate([0.8, 0.707, 1.414]):
+                i = ai + 3
+                if a < 1:
+                    hero = [0.07, 0.07, 0.86, 0.58]
+                    strip = grid(1, 4, a, 0, 0.012, [0.07, 0.72, 0.86, 0.15])
+                else:
+                    hero = [0.05, 0.08, 0.56, 0.8]
+                    strip = grid(4, 1, a, 0, 0.012, [0.65, 0.08, 0.3, 0.8])
+                texts = [txt([s[0], s[1] + s[3] + 0.004, s[2], 0.02], f"{j + 1:02d}A", STAMP[0], 0.009, GREY, align="left") for j, s in enumerate(strip)]
+                texts += [txt([0.07, 0.905 if a < 1 else 0.9, 0.6, 0.04], "Behind the Frames", SERIF[i % len(SERIF)], 0.026, INK, align="left"),
+                          brand([0.55, 0.92, 0.38, 0.03], 0.0105, i, align="right", line=SHORT_BRAND[i % len(SHORT_BRAND)])]
+                decos = [deco("reportage-05", fit_rect("reportage-05", 0.07, 0.68, 0.86, a), LIGHT)] if a < 1 else []
+                emit_p("collage", "Ảnh lớn + dải phim", a, [hero] + strip, texts, decos + [deco("reportage-02", [hero[0] - 0.02, hero[1] - 0.02 * a, hero[2] + 0.04, hero[3] + 0.04 * a], LIGHT)],
+                       ["5 ảnh", "phim", "behind the scenes"])
+            # 5. wedding-day journal front page
+            for ai, a in enumerate([0.707, 0.8]):
+                i = ai + 5
+                hero = [0.06, 0.2, 0.88, 0.44]
+                smalls = grid(1, 2, a, 0, 0.02, [0.06, 0.72, 0.5, 0.18])
+                emit_p("collage", "Trang nhật báo ngày cưới", a, [hero] + smalls, [
+                    txt([0.06, 0.035, 0.88, 0.08], "Wedding Day Journal", SERIF[i % len(SERIF)], 0.06, INK),
+                    txt([0.06, 0.13, 0.88, 0.03], "VOL. 01  ·  {{date}}  ·  08:00 EDITION", SANS[i % len(SANS)], 0.011, GREY, letterSpacingPct=40),
+                    txt([0.06, 0.655, 0.88, 0.05], "{{bride}} & {{groom}} said yes", SERIF[(i + 1) % len(SERIF)], 0.03, INK, align="left"),
+                    txt([0.6, 0.72, 0.34, 0.14], "A day told in frames, from the first light of morning to the last song of the night.",
+                        SERIF[(i + 2) % len(SERIF)], 0.014, CHARCOAL, align="left", lineHeight=1.5),
+                    brand([0.06, 0.93, 0.88, 0.03], 0.0105, i)],
+                    [deco("line-08", [0.06, 0.165, 0.88, 0.012], INK), deco("line-01", [0.06, 0.92, 0.88, 0.006], LIGHT)],
+                    ["3 ảnh", "tạp chí"])
+        else:
+            for ai, a in enumerate([0.8, 1.0, 0.5625]):
+                i = ai + 11
+                # carousel cover
+                r = [0.1, 0.27, 0.8, 0.5] if a >= 0.8 else [0.1, 0.25, 0.8, 0.5]
+                emit_p("social", "Bìa carousel phóng sự", a, [r], [
+                    txt([0.1, 0.07, 0.8, 0.09], "Wedding Day", SERIF[i % len(SERIF)], 0.06, INK),
+                    txt([0.1, 0.17, 0.8, 0.04], "A DOCUMENTARY IN TEN FRAMES", SANS[i % len(SANS)], 0.013, GREY, letterSpacingPct=50),
+                    txt([0.1, 0.8, 0.5, 0.04], "{{date}}  ·  06:30", STAMP[0], 0.014, STAMP_ORANGE, align="left"),
+                    txt([0.6, 0.8, 0.3, 0.04], "01 / 10", SANS[i % len(SANS)], 0.013, GREY, align="right", letterSpacingPct=30),
+                    brand([0.1, 0.93, 0.8, 0.03], 0.0105, i)],
+                    [deco("mark-04", fit_rect("mark-04", 0.82, 0.86, 0.08, a), GREY)], ["1 ảnh", "carousel"])
+                # chapter slides
+                for v, k in enumerate((6, 14)):
+                    hm, en, zh, ko = M[k]
+                    c, font = cjk(i + v, zh, ko)
+                    pair = grid(1, 2, a, 0, 0.02, [0.07, 0.3, 0.86, 0.5]) if a >= 0.8 else grid(2, 1, a, 0, 0.012, [0.1, 0.24, 0.8, 0.62])
+                    emit_p("social", f"Slide chương · {en}", a, pair, [
+                        txt([0.07, 0.07, 0.5, 0.1], hm, SERIF[(i + v) % len(SERIF)], 0.06, INK, align="left"),
+                        txt([0.07, 0.17, 0.6, 0.04], en, SANS[i % len(SANS)], 0.014, CHARCOAL, align="left", uppercase=True, letterSpacingPct=45),
+                        txt([0.6, 0.09, 0.33, 0.05], c, font, 0.018, GREY, align="right", letterSpacingPct=15),
+                        txt([0.6, 0.88, 0.33, 0.04], f"{v + 2:02d} / 10", SANS[i % len(SANS)], 0.012, GREY, align="right", letterSpacingPct=30),
+                        brand([0.07, 0.93, 0.6, 0.03], 0.0105, i + v, align="left", line=SHORT_BRAND[v])],
+                        [deco("reportage-03", fit_rect("reportage-03", 0.07, 0.225, 0.3, a), LIGHT)], ["2 ảnh", "carousel"])
+            # vertical story timeline (9:16) and 4:5 two-moment timeline
+            for a, picks in ((0.5625, (1, 7, 14)), (0.8, (6, 14))):
+                k = len(picks)
+                cells = grid(k, 1, a, 0, 0.02, [0.3, 0.1, 0.62, 0.8])
+                texts = [txt([0.06, c[1], 0.2, 0.04], M[p][0], STAMP[0], 0.016, STAMP_ORANGE, align="left") for c, p in zip(cells, picks)]
+                texts += [txt([0.06, c[1] + 0.04, 0.22, 0.04], M[p][1], SANS[0], 0.011, GREY, align="left", letterSpacingPct=20) for c, p in zip(cells, picks)]
+                texts += [txt([0.06, 0.03, 0.88, 0.05], "{{bride}} & {{groom}}  ·  {{date}}", SERIF[1], 0.022, INK, align="left"),
+                          brand([0.06, 0.94, 0.88, 0.025], 0.01, k)]
+                emit_p("social", "Story dòng thời gian", a, cells, texts,
+                       [deco("reportage-04", fit_rect("reportage-04", 0.025, 0.1, 0.02, a), LIGHT)], [f"{k} ảnh", "dòng thời gian", "story"])
+
+    # ===================== album spreads
+    for key, (pw, ph) in ALBUM_PAGES.items():
+        sa = 2 * pw / ph
+        mm = lambda v, pw=pw: v / (2 * pw)
+        mmy = lambda v, ph=ph: v / ph
+        safe_x, fold = mm(15), mm(25)
+        text_w = 0.5 - safe_x - fold
+        sz = key.replace('-p', ' dọc').replace('-l', ' ngang')
+
+        def spread(name, frames, texts, decos=(), tags=()):
+            emit({"id": rid("album"), "kind": "album", "name": f"{name} ({sz})", "aspect": round(sa, 4), "spread": True,
+                  "tags": [key] + T + list(tags), "slots": slots(frames, sa), "texts": list(texts), "decorations": list(decos)})
+
+        # chapter opener: words on the left page, photo on the right page
+        for ci, k in enumerate((1, 13)):
+            hm, en, zh, ko = M[k]
+            c, font = cjk(ci, zh, ko)
+            spread(f"Mở chương · {en}", [[0.5, 0, 0.5, 1]], [
+                txt([safe_x + mm(10), 0.36, text_w, 0.04], f"CHAPTER {ci + 1:02d}", SANS[0], 0.014, GREY, align="left", letterSpacingPct=60),
+                txt([safe_x + mm(10), 0.41, text_w, 0.1], en, SERIF[ci % len(SERIF)], 0.05, INK, align="left"),
+                txt([safe_x + mm(10), 0.53, text_w, 0.04], c, font, 0.02, GREY, align="left", letterSpacingPct=15),
+                txt([safe_x + mm(10), 0.6, text_w, 0.04], "{{date}}  ·  " + hm, STAMP[0], 0.016, STAMP_ORANGE, align="left")],
+                [deco("line-01", [safe_x + mm(10), 0.575, 0.05, 0.004], LIGHT)], ["chương", "1 ảnh"])
+        # three-frame sequence across the spread
+        cells = grid(1, 3, sa, 0, 0.01, [mm(20), 0.2, 1 - 2 * mm(20), 0.56])
+        texts = [txt([c[0], c[1] + c[3] + 0.02, c[2], 0.04], f"19:{15 + j:02d}", STAMP[0], 0.016, GREY, align="left") for j, c in enumerate(cells)]
+        texts.append(txt([mm(20), 0.08, 0.4, 0.06], "First Dance", SERIF[2], 0.04, INK, align="left"))
+        spread("Chuỗi 3 khoảnh khắc", cells, texts, [deco("reportage-03", [0.3, 0.88, 0.4, 0.4 * sa / 20], LIGHT)], ["3 ảnh", "chuỗi"])
+        # six moments through the day, three per page
+        left = grid(3, 1, sa, 0, 0.012, [mm(20), mmy(20), 0.5 - mm(45), 1 - mmy(40)])
+        right = grid(3, 1, sa, 0, 0.012, [0.5 + mm(25), mmy(20), 0.5 - mm(45), 1 - mmy(40)])
+        texts = []
+        for c, k in zip(left + right, (1, 4, 6, 7, 14, 17)):
+            texts.append(txt([c[0] + c[2] * 0.62, c[1] + c[3] * 0.84, c[2] * 0.36, c[3] * 0.12], M[k][0], STAMP[0], 0.014, WHITE, align="right"))
+        spread("Một ngày qua 6 khoảnh khắc", left + right, texts, tags=["6 ảnh", "dòng thời gian"])
+
+
 # --------------------------------------------------------------------------- album (≥80)
 ALBUM_PAGES = {"25x30-p": (250, 300), "25x30-l": (300, 250), "30x40-p": (300, 400), "30x40-l": (400, 300)}
 
@@ -827,6 +1092,7 @@ def main():
     poster_templates()
     minimal_photo_templates()
     album_templates()
+    reportage_templates()
     print(counts, sum(counts.values()))
 
 

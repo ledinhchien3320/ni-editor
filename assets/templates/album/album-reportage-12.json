@@ -1,0 +1,179 @@
+{
+ "id": "album-reportage-12",
+ "kind": "album",
+ "name": "Một ngày qua 6 khoảnh khắc (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "phóng sự",
+  "6 ảnh",
+  "dòng thời gian"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03333,
+    0.05,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03333,
+    0.354,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03333,
+    0.658,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.54167,
+    0.05,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.54167,
+    0.354,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.54167,
+    0.658,
+    0.425,
+    0.292
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.29683,
+    0.29528,
+    0.153,
+    0.03504
+   ],
+   "text": "07:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.29683,
+    0.59928,
+    0.153,
+    0.03504
+   ],
+   "text": "09:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.29683,
+    0.90328,
+    0.153,
+    0.03504
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.80517,
+    0.29528,
+    0.153,
+    0.03504
+   ],
+   "text": "11:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.80517,
+    0.59928,
+    0.153,
+    0.03504
+   ],
+   "text": "19:15",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.80517,
+    0.90328,
+    0.153,
+    0.03504
+   ],
+   "text": "21:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

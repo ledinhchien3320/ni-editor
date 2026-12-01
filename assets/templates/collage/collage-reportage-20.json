@@ -1,0 +1,140 @@
+{
+ "id": "collage-reportage-20",
+ "kind": "collage",
+ "name": "Khung ngắm · Getting Ready",
+ "aspect": 0.707,
+ "tags": [
+  "phóng sự",
+  "1 ảnh",
+  "khung ngắm"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.08,
+    0.08,
+    0.84,
+    0.72
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.18954,
+    0.2867,
+    0.29568,
+    0.03
+   ],
+   "text": "REC",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.2867,
+    0.32525,
+    0.03
+   ],
+   "text": "{{date}}  07:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.83,
+    0.6,
+    0.05
+   ],
+   "text": "Getting Ready",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.885,
+    0.6,
+    0.03
+   ],
+   "text": "准备中",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.42,
+    0.03
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-01",
+   "rect": [
+    0.1304,
+    0.2658,
+    0.7392,
+    0.34841
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "reportage-07",
+   "rect": [
+    0.15627,
+    0.2874,
+    0.03,
+    0.0106
+   ],
+   "tint": "#FFE07A2F",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

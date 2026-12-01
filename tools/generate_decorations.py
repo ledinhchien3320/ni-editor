@@ -60,6 +60,25 @@ def main():
     save("mark-07", "mark", 40, 40, "".join(
         f'<line {S} stroke-width="1.1" x1="{f(20 + 16 * math.cos(a))}" y1="{f(20 + 16 * math.sin(a))}" x2="{f(20 - 16 * math.cos(a))}" y2="{f(20 - 16 * math.sin(a))}"/>'
         for a in (math.pi / 2, math.pi / 2 + math.pi / 3, math.pi / 2 + 2 * math.pi / 3)))
+    # ---- reportage marks: camera viewfinder, crop marks, timeline, film edge, focus point, record dot
+    VW, VH, L = 450, 300, 36
+    vf = (f'<path {S} stroke-width="1.4" d="M{m} {L} V{m} H{L} M{VW - L} {m} H{VW - m} V{L} M{VW - m} {VH - L} V{VH - m} H{VW - L} '
+          f'M{L} {VH - m} H{m} V{VH - L}"/>'
+          f'<path {S} stroke-width="1" d="M{VW / 2 - 9} {VH / 2} H{VW / 2 + 9} M{VW / 2} {VH / 2 - 9} V{VH / 2 + 9}"/>')
+    save("reportage-01", "reportage", VW, VH, vf)
+    save("reportage-08", "reportage", VW, VH, vf.split("<path", 2)[0] + "<path" + vf.split("<path", 2)[1])  # brackets only, no centre cross
+    g, c = 14, 26
+    save("reportage-02", "reportage", 400, 300,
+         f'<path {S} stroke-width="1" d="M0 {g} H{c} M{g} 0 V{c} M{400 - c} {g} H400 M{400 - g} 0 V{c} '
+         f'M0 {300 - g} H{c} M{g} {300 - c} V300 M{400 - c} {300 - g} H400 M{400 - g} {300 - c} V300"/>')
+    dots = "".join(f'<circle {F} cx="{f(6 + k * (W - 12) / 4)}" cy="{cy}" r="3"/>' for k in range(5))
+    save("reportage-03", "reportage", W, H, f'<line {S} stroke-width="1" x1="6" y1="{cy}" x2="{W - 6}" y2="{cy}"/>{dots}')
+    vdots = "".join(f'<circle {F} cx="{cy}" cy="{f(6 + k * (W - 12) / 5)}" r="3"/>' for k in range(6))
+    save("reportage-04", "reportage", H, W, f'<line {S} stroke-width="1" x1="{cy}" y1="6" x2="{cy}" y2="{W - 6}"/>{vdots}')
+    holes = "".join(f'<rect {F} x="{f(4 + k * 20)}" y="5" width="11" height="10" rx="2"/>' for k in range(20))
+    save("reportage-05", "reportage", W, H, holes)
+    save("reportage-06", "reportage", 40, 40, f'<path {S} stroke-width="1.4" d="M2 12 V2 H12 M28 2 H38 V12 M38 28 V38 H28 M12 38 H2 V28"/>')
+    save("reportage-07", "reportage", 40, 20, f'<circle {F} cx="10" cy="10" r="6"/>')
     json.dump(items, open(os.path.join(OUT, "index.json"), "w"), indent=1)
     from collections import Counter
     print(len(items), Counter(i["group"] for i in items))

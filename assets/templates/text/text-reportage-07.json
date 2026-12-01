@@ -1,0 +1,102 @@
+{
+ "id": "text-reportage-07",
+ "kind": "text",
+ "name": "10:30 Tea Ceremony",
+ "aspect": 2.6,
+ "tags": [
+  "phóng sự",
+  "giờ"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.36
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 4
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.47,
+    1,
+    0.16
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.1,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.66,
+    1,
+    0.14
+   ],
+   "text": "敬茶",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.085,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.87,
+    1,
+    0.09
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.055,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.33,
+    0.3979,
+    0.34,
+    0.0442
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

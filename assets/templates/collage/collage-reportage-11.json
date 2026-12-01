@@ -1,0 +1,328 @@
+{
+ "id": "collage-reportage-11",
+ "kind": "collage",
+ "name": "Lưới dòng thời gian",
+ "aspect": 1.0,
+ "tags": [
+  "phóng sự",
+  "9 ảnh",
+  "dòng thời gian"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.2,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36667,
+    0.2,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66333,
+    0.2,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.43667,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36667,
+    0.43667,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66333,
+    0.43667,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.67333,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.36667,
+    0.67333,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66333,
+    0.67333,
+    0.26667,
+    0.16947
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.07,
+    0.3736,
+    0.26667,
+    0.02893
+   ],
+   "text": "06:30  The Morning",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.36667,
+    0.3736,
+    0.26667,
+    0.02893
+   ],
+   "text": "07:30  Getting Ready",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.66333,
+    0.3736,
+    0.26667,
+    0.02893
+   ],
+   "text": "09:30  The Procession",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.61027,
+    0.26667,
+    0.02893
+   ],
+   "text": "10:30  Tea Ceremony",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.36667,
+    0.61027,
+    0.26667,
+    0.02893
+   ],
+   "text": "11:00  Exchange of Rings",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.66333,
+    0.61027,
+    0.26667,
+    0.02893
+   ],
+   "text": "16:30  Golden Hour",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.84693,
+    0.26667,
+    0.02893
+   ],
+   "text": "18:30  The Entrance",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.36667,
+    0.84693,
+    0.26667,
+    0.02893
+   ],
+   "text": "19:15  First Dance",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.66333,
+    0.84693,
+    0.26667,
+    0.02893
+   ],
+   "text": "19:30  Cake & Toast",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.04,
+    0.6,
+    0.07
+   ],
+   "text": "The Wedding Day",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.036,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.11,
+    0.6,
+    0.03
+   ],
+   "text": "{{bride}} & {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.43,
+    0.03
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.07,
+    0.155,
+    0.3,
+    0.015
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 9
+}

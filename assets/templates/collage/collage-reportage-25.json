@@ -1,0 +1,159 @@
+{
+ "id": "collage-reportage-25",
+ "kind": "collage",
+ "name": "Trang nhật báo ngày cưới",
+ "aspect": 0.8,
+ "tags": [
+  "phóng sự",
+  "3 ảnh",
+  "tạp chí"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.2,
+    0.88,
+    0.44
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.72,
+    0.24,
+    0.18
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32,
+    0.72,
+    0.24,
+    0.18
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.035,
+    0.88,
+    0.08
+   ],
+   "text": "Wedding Day Journal",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.13,
+    0.88,
+    0.03
+   ],
+   "text": "VOL. 01  ·  {{date}}  ·  08:00 EDITION",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.655,
+    0.88,
+    0.05
+   ],
+   "text": "{{bride}} & {{groom}} said yes",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.72,
+    0.34,
+    0.14
+   ],
+   "text": "A day told in frames, from the first light of morning to the last song of the night.",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.014,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true,
+    "lineHeight": 1.5
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.93,
+    0.88,
+    0.03
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-08",
+   "rect": [
+    0.06,
+    0.165,
+    0.88,
+    0.012
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  },
+  {
+   "svg": "line-01",
+   "rect": [
+    0.06,
+    0.92,
+    0.88,
+    0.006
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

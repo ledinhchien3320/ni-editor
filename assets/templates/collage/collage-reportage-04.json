@@ -1,0 +1,140 @@
+{
+ "id": "collage-reportage-04",
+ "kind": "collage",
+ "name": "Khung ngắm · The Vows",
+ "aspect": 1.414,
+ "tags": [
+  "phóng sự",
+  "1 ảnh",
+  "khung ngắm"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.88,
+    0.7
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.22554,
+    0.15896,
+    0.26139,
+    0.03
+   ],
+   "text": "REC",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.15896,
+    0.28752,
+    0.03
+   ],
+   "text": "{{date}}  19:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.83,
+    0.6,
+    0.05
+   ],
+   "text": "The Vows",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.885,
+    0.6,
+    0.03
+   ],
+   "text": "誓言",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.42,
+    0.03
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-01",
+   "rect": [
+    0.17327,
+    0.122,
+    0.65347,
+    0.616
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "reportage-07",
+   "rect": [
+    0.19614,
+    0.16019,
+    0.03,
+    0.02121
+   ],
+   "tint": "#FFE07A2F",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

@@ -128,5 +128,45 @@
   "id": "mark-07",
   "group": "mark",
   "aspect": 1.0
+ },
+ {
+  "id": "reportage-01",
+  "group": "reportage",
+  "aspect": 1.5
+ },
+ {
+  "id": "reportage-08",
+  "group": "reportage",
+  "aspect": 1.5
+ },
+ {
+  "id": "reportage-02",
+  "group": "reportage",
+  "aspect": 1.3333
+ },
+ {
+  "id": "reportage-03",
+  "group": "reportage",
+  "aspect": 20.0
+ },
+ {
+  "id": "reportage-04",
+  "group": "reportage",
+  "aspect": 0.05
+ },
+ {
+  "id": "reportage-05",
+  "group": "reportage",
+  "aspect": 20.0
+ },
+ {
+  "id": "reportage-06",
+  "group": "reportage",
+  "aspect": 1.0
+ },
+ {
+  "id": "reportage-07",
+  "group": "reportage",
+  "aspect": 2.0
  }
 ]

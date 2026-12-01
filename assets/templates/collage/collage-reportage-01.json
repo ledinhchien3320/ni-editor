@@ -1,0 +1,166 @@
+{
+ "id": "collage-reportage-01",
+ "kind": "collage",
+ "name": "Chuỗi 3 khoảnh khắc · First Dance",
+ "aspect": 1.414,
+ "tags": [
+  "phóng sự",
+  "3 ảnh",
+  "chuỗi"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.26,
+    0.28768,
+    0.44
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.35616,
+    0.26,
+    0.28768,
+    0.44
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.65232,
+    0.26,
+    0.28768,
+    0.44
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.06,
+    0.6,
+    0.06
+   ],
+   "text": "First Dance",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.034,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.12,
+    0.6,
+    0.03
+   ],
+   "text": "SEQUENCE · 3 FRAMES",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.93,
+    0.88,
+    0.03
+   ],
+   "text": "{{studio}}  ·  {{set}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.07438,
+    0.6472,
+    0.25891,
+    0.0352
+   ],
+   "text": "19:15",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.37055,
+    0.6472,
+    0.25891,
+    0.0352
+   ],
+   "text": "19:16",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.66671,
+    0.6472,
+    0.25891,
+    0.0352
+   ],
+   "text": "19:17",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.3,
+    0.72586,
+    0.4,
+    0.02828
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

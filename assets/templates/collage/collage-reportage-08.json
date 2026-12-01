@@ -1,0 +1,140 @@
+{
+ "id": "collage-reportage-08",
+ "kind": "collage",
+ "name": "Khung ngắm · Golden Hour",
+ "aspect": 1.25,
+ "tags": [
+  "phóng sự",
+  "1 ảnh",
+  "khung ngắm"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.88,
+    0.7
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.18954,
+    0.15896,
+    0.29568,
+    0.03
+   ],
+   "text": "REC",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.15896,
+    0.32525,
+    0.03
+   ],
+   "text": "{{date}}  16:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.83,
+    0.6,
+    0.05
+   ],
+   "text": "Golden Hour",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.885,
+    0.6,
+    0.03
+   ],
+   "text": "골든아워",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.42,
+    0.03
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-01",
+   "rect": [
+    0.1304,
+    0.122,
+    0.7392,
+    0.616
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "reportage-07",
+   "rect": [
+    0.15627,
+    0.16019,
+    0.03,
+    0.01875
+   ],
+   "tint": "#FFE07A2F",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

@@ -1,4 +1,5 @@
 #include <QtTest>
+#include <QRegularExpression>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -136,6 +137,42 @@ private slots:
                 for (const auto& f : t->frames) area += f.rect.width() * f.rect.height();
                 QVERIFY2(area <= 0.7, qPrintable(t->id + " " + QString::number(area)));
             }
+    }
+    void test_reportageSet() {
+        // Wedding-day reportage (phóng sự cưới): timeline stamps, chapters, sequences, viewfinder marks.
+        auto tagged = [&](const QString& kind) {
+            QVector<const Template*> out;
+            for (const Template* t : lib.query(kind)) if (t->tags.contains("phóng sự")) out << t;
+            return out;
+        };
+        QVERIFY2(tagged("text").size() >= 40, qPrintable(QString::number(tagged("text").size())));
+        QVERIFY2(tagged("collage").size() >= 15, qPrintable(QString::number(tagged("collage").size())));
+        QVERIFY2(tagged("social").size() >= 12, qPrintable(QString::number(tagged("social").size())));
+        QVERIFY2(tagged("album").size() >= 8, qPrintable(QString::number(tagged("album").size())));
+        static const QRegularExpression hhmm("\\b\\d{2}[:.]\\d{2}\\b");
+        auto stamped = [&](const QString& kind) {
+            int n = 0;
+            for (const Template* t : tagged(kind)) {
+                bool has = false;
+                for (const auto& x : t->texts) has = has || hhmm.match(x.text).hasMatch();
+                n += has;
+            }
+            return n;
+        };
+        QVERIFY2(stamped("text") >= 15, qPrintable(QString::number(stamped("text"))));
+        QVERIFY2(stamped("collage") + stamped("social") >= 15, qPrintable(QString::number(stamped("collage") + stamped("social"))));
+        QStringList reportageOrnaments;
+        for (const auto& v : decoIndex)
+            if (v.toObject()["group"].toString() == "reportage") reportageOrnaments << v.toObject()["id"].toString();
+        QVERIFY2(reportageOrnaments.size() >= 5, qPrintable(reportageOrnaments.join(',')));
+        int usingOrnament = 0;
+        for (const QString kind : {"text", "collage", "social", "album"})
+            for (const Template* t : tagged(kind)) {
+                bool uses = false;
+                for (const auto& d : t->decorations) uses = uses || reportageOrnaments.contains(d.svg);
+                usingOrnament += uses;
+            }
+        QVERIFY2(usingOrnament >= 20, qPrintable(QString::number(usingOrnament)));
     }
     void test_cjkFontsBundled() {
         QVERIFY(fonts.fonts(FontCategory::Cjk).size() >= 2);

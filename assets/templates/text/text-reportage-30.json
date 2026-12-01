@@ -1,0 +1,100 @@
+{
+ "id": "text-reportage-30",
+ "kind": "text",
+ "name": "Chapter 11 · After Party",
+ "aspect": 2.2,
+ "tags": [
+  "phóng sự",
+  "chương"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.6,
+    0.1
+   ],
+   "text": "CHAPTER 11",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.065,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.22,
+    0.88,
+    0.32
+   ],
+   "text": "After Party",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.24,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.66,
+    0.6,
+    0.1
+   ],
+   "text": "{{date}}  ·  21:30",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.84,
+    0.44,
+    0.09
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.06,
+    0.6,
+    0.12,
+    0.012
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

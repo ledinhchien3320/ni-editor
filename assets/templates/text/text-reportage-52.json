@@ -1,0 +1,86 @@
+{
+ "id": "text-reportage-52",
+ "kind": "text",
+ "name": "Tem máy ảnh 11:00",
+ "aspect": 4.0,
+ "tags": [
+  "phóng sự",
+  "tem ngày",
+  "phim"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.08,
+    0.86,
+    0.42
+   ],
+   "text": "{{date}}  11:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.3,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.58,
+    0.86,
+    0.2
+   ],
+   "text": "Exchange of Rings",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.14,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.82,
+    0.86,
+    0.13
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.09,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-07",
+   "rect": [
+    0.02,
+    0.17,
+    0.06,
+    0.12
+   ],
+   "tint": "#FFE07A2F",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

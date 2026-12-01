@@ -1,0 +1,118 @@
+{
+ "id": "text-reportage-35",
+ "kind": "text",
+ "name": "From Morning to Night (khung ngắm)",
+ "aspect": 1.5,
+ "tags": [
+  "phóng sự",
+  "khung ngắm"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.16,
+    0.76,
+    0.08
+   ],
+   "text": "From Morning to Night",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.05,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.32,
+    0.76,
+    0.22
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.57,
+    0.76,
+    0.08
+   ],
+   "text": "아침부터 밤까지",
+   "style": {
+    "family": "Gowun Dodum",
+    "sizeRel": 0.05,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.7,
+    0.76,
+    0.06
+   ],
+   "text": "{{date}}  ·  06:30 - 22:00",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.035,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.8,
+    0.76,
+    0.05
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.03,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-08",
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tint": "#FF8A8A8A",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

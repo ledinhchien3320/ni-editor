@@ -1,0 +1,301 @@
+{
+ "id": "collage-reportage-03",
+ "kind": "collage",
+ "name": "Lưới dòng thời gian",
+ "aspect": 1.414,
+ "tags": [
+  "phóng sự",
+  "8 ảnh",
+  "dòng thời gian"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.2,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2903,
+    0.2,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51061,
+    0.2,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.73091,
+    0.2,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.555,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2903,
+    0.555,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51061,
+    0.555,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.73091,
+    0.555,
+    0.19909,
+    0.2665
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.07,
+    0.473,
+    0.19909,
+    0.0455
+   ],
+   "text": "06:30  The Morning",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.2903,
+    0.473,
+    0.19909,
+    0.0455
+   ],
+   "text": "07:30  Getting Ready",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.51061,
+    0.473,
+    0.19909,
+    0.0455
+   ],
+   "text": "09:30  The Procession",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.73091,
+    0.473,
+    0.19909,
+    0.0455
+   ],
+   "text": "10:30  Tea Ceremony",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.828,
+    0.19909,
+    0.0455
+   ],
+   "text": "11:00  Exchange of Rings",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.2903,
+    0.828,
+    0.19909,
+    0.0455
+   ],
+   "text": "16:30  Golden Hour",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.51061,
+    0.828,
+    0.19909,
+    0.0455
+   ],
+   "text": "18:30  The Entrance",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.73091,
+    0.828,
+    0.19909,
+    0.0455
+   ],
+   "text": "19:15  First Dance",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.04,
+    0.6,
+    0.07
+   ],
+   "text": "The Wedding Day",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.036,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.11,
+    0.6,
+    0.03
+   ],
+   "text": "{{bride}} & {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.43,
+    0.03
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.07,
+    0.155,
+    0.3,
+    0.02121
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 8
+}

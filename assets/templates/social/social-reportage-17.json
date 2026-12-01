@@ -1,0 +1,140 @@
+{
+ "id": "social-reportage-17",
+ "kind": "social",
+ "name": "Slide chương · Tea Ceremony",
+ "aspect": 0.5625,
+ "tags": [
+  "phóng sự",
+  "2 ảnh",
+  "carousel"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.1,
+    0.24,
+    0.8,
+    0.30662
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.1,
+    0.55337,
+    0.8,
+    0.30662
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.07,
+    0.07,
+    0.5,
+    0.1
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.17,
+    0.6,
+    0.04
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.014,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.09,
+    0.33,
+    0.05
+   ],
+   "text": "차를 올리며",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.018,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.88,
+    0.33,
+    0.04
+   ],
+   "text": "02 / 10",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.93,
+    0.6,
+    0.03
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.07,
+    0.225,
+    0.3,
+    0.00844
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

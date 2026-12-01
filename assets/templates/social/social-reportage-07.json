@@ -1,0 +1,166 @@
+{
+ "id": "social-reportage-07",
+ "kind": "social",
+ "name": "Chuỗi 3 khoảnh khắc · Exchange of Rings",
+ "aspect": 0.5625,
+ "tags": [
+  "phóng sự",
+  "3 ảnh",
+  "chuỗi"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.18,
+    0.16,
+    0.64,
+    0.20217
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.18,
+    0.36892,
+    0.64,
+    0.20217
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.18,
+    0.57783,
+    0.64,
+    0.20217
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.05,
+    0.6,
+    0.06
+   ],
+   "text": "Exchange of Rings",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.034,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.095,
+    0.6,
+    0.03
+   ],
+   "text": "SEQUENCE · 3 FRAMES",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.93,
+    0.88,
+    0.03
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.212,
+    0.33791,
+    0.576,
+    0.01617
+   ],
+   "text": "18:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.212,
+    0.54682,
+    0.576,
+    0.01617
+   ],
+   "text": "18:01",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.212,
+    0.75574,
+    0.576,
+    0.01617
+   ],
+   "text": "18:02",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.3,
+    0.81438,
+    0.4,
+    0.01125
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

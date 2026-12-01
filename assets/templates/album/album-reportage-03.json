@@ -1,0 +1,129 @@
+{
+ "id": "album-reportage-03",
+ "kind": "album",
+ "name": "Chuỗi 3 khoảnh khắc (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "phóng sự",
+  "3 ảnh",
+  "chuỗi"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.2,
+    0.30267,
+    0.56
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.34867,
+    0.2,
+    0.30267,
+    0.56
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.65733,
+    0.2,
+    0.30267,
+    0.56
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.78,
+    0.30267,
+    0.04
+   ],
+   "text": "19:15",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.34867,
+    0.78,
+    0.30267,
+    0.04
+   ],
+   "text": "19:16",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.65733,
+    0.78,
+    0.30267,
+    0.04
+   ],
+   "text": "19:17",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.08,
+    0.4,
+    0.06
+   ],
+   "text": "First Dance",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.04,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.3,
+    0.88,
+    0.4,
+    0.03333
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

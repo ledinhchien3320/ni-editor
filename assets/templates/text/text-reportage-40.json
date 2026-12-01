@@ -1,0 +1,88 @@
+{
+ "id": "text-reportage-40",
+ "kind": "text",
+ "name": "본식 스냅 (nhãn phóng sự)",
+ "aspect": 3.0,
+ "tags": [
+  "phóng sự",
+  "Hàn"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.06,
+    0.92,
+    0.42
+   ],
+   "text": "본식 스냅",
+   "style": {
+    "family": "Gowun Batang",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.54,
+    0.92,
+    0.14
+   ],
+   "text": "A Wedding Day Documentary",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.1,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.72,
+    0.92,
+    0.1
+   ],
+   "text": "{{date}}  ·  07:00 - 22:00",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.065,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 35
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.86,
+    0.92,
+    0.09
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.055,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

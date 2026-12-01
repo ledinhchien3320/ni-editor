@@ -330,5 +330,163 @@
   "Analog Hearts",
   "Little Things",
   "A Love Letter"
+ ],
+ "reportage_moments": [
+  [
+   "06:30",
+   "The Morning",
+   "清晨",
+   "아침"
+  ],
+  [
+   "07:30",
+   "Getting Ready",
+   "准备中",
+   "준비하는 시간"
+  ],
+  [
+   "08:30",
+   "The Dress",
+   "婚纱",
+   "드레스"
+  ],
+  [
+   "09:00",
+   "Betrothal Gifts",
+   "聘礼",
+   "함"
+  ],
+  [
+   "09:30",
+   "The Procession",
+   "迎亲",
+   "신부를 맞으러"
+  ],
+  [
+   "10:00",
+   "Ancestral Rites",
+   "祭祖",
+   "조상께 인사"
+  ],
+  [
+   "10:30",
+   "Tea Ceremony",
+   "敬茶",
+   "차를 올리며"
+  ],
+  [
+   "11:00",
+   "Exchange of Rings",
+   "交换戒指",
+   "반지 교환"
+  ],
+  [
+   "11:30",
+   "Leaving Home",
+   "出门",
+   "집을 나서며"
+  ],
+  [
+   "12:00",
+   "Family Portraits",
+   "全家福",
+   "가족 사진"
+  ],
+  [
+   "16:30",
+   "Golden Hour",
+   "黄金时刻",
+   "골든아워"
+  ],
+  [
+   "18:00",
+   "Guests Arrive",
+   "宾客到来",
+   "하객 맞이"
+  ],
+  [
+   "18:30",
+   "The Entrance",
+   "入场",
+   "입장"
+  ],
+  [
+   "19:00",
+   "The Vows",
+   "誓言",
+   "서약"
+  ],
+  [
+   "19:15",
+   "First Dance",
+   "第一支舞",
+   "첫 번째 춤"
+  ],
+  [
+   "19:30",
+   "Cake & Toast",
+   "举杯",
+   "건배"
+  ],
+  [
+   "20:00",
+   "The Dinner",
+   "晚宴",
+   "피로연"
+  ],
+  [
+   "21:30",
+   "After Party",
+   "派对",
+   "애프터 파티"
+  ],
+  [
+   "22:00",
+   "Into the Night",
+   "夜深了",
+   "밤이 깊도록"
+  ]
+ ],
+ "reportage_titles": [
+  [
+   "A Wedding Day Documentary",
+   "婚礼纪实",
+   "본식 스냅"
+  ],
+  [
+   "The Day As It Was",
+   "那一天",
+   "그날의 기록"
+  ],
+  [
+   "Unscripted",
+   "真实瞬间",
+   "있는 그대로"
+  ],
+  [
+   "From Morning to Night",
+   "从清晨到深夜",
+   "아침부터 밤까지"
+  ],
+  [
+   "Real Moments",
+   "婚礼当天",
+   "웨딩 데이"
+  ],
+  [
+   "In Between Moments",
+   "瞬间之间",
+   "순간과 순간 사이"
+  ],
+  [
+   "Wedding Day Diary",
+   "婚礼日记",
+   "웨딩 일기"
+  ],
+  [
+   "Field Notes",
+   "现场记录",
+   "현장 노트"
+  ]
  ]
 }

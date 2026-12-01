@@ -1,0 +1,166 @@
+{
+ "id": "collage-reportage-13",
+ "kind": "collage",
+ "name": "Chuỗi 3 khoảnh khắc · Tea Ceremony",
+ "aspect": 0.8,
+ "tags": [
+  "phóng sự",
+  "3 ảnh",
+  "chuỗi"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.14,
+    0.14,
+    0.72,
+    0.2136
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.14,
+    0.3632,
+    0.72,
+    0.2136
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.14,
+    0.5864,
+    0.72,
+    0.2136
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.05,
+    0.6,
+    0.06
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.034,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.095,
+    0.6,
+    0.03
+   ],
+   "text": "SEQUENCE · 3 FRAMES",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.93,
+    0.88,
+    0.03
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.176,
+    0.32797,
+    0.648,
+    0.01709
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.176,
+    0.55117,
+    0.648,
+    0.01709
+   ],
+   "text": "10:31",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.176,
+    0.77437,
+    0.648,
+    0.01709
+   ],
+   "text": "10:32",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.3,
+    0.832,
+    0.4,
+    0.016
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

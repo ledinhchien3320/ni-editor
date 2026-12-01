@@ -210,3 +210,9 @@ Mẫu được phân nhóm (Album, Ghép ảnh, Mạng xã hội, Chữ decor) v
 - Dòng thương hiệu luôn nhỏ: chữ sans in hoa giãn rộng, màu xám nhạt, không quá một nửa cỡ chữ chính (test_style_minimal kiểm tra).
 - Có trên mẫu chữ tối giản, poster, ghép ảnh có lề trắng, mạng xã hội; album chỉ ở trang mở đầu, trang kết, trang chữ và trang triển lãm.
 - Nhóm "tối giản": nhãn triển lãm, câu thì thầm, dòng chỉ mục, nhãn kẻ mảnh Trung/Hàn, chữ ký góc, ngày làm tiêu đề, chữ dọc, chú thích Hàn, tên chữ nhỏ; ảnh kiểu triển lãm (ảnh chiếm ≤ 70% trang), hai ảnh so le, ba ảnh nhỏ, tờ thử ảnh, câu chữ + ảnh nhỏ.
+
+### 14.y Bộ phóng sự cưới (2026-12-01)
+- Tag "phóng sự": kể chuyện theo mốc giờ trong ngày (06:30 The Morning → 22:00 Into the Night, gồm Betrothal Gifts, The Procession, Ancestral Rites, Tea Ceremony của đám cưới Việt), chữ Trung/Hàn đi kèm (婚礼纪实, 본식 스냅…).
+- Chữ: giờ + khoảnh khắc, chương (Chapter 01), tiêu đề trong khung ngắm, nhãn 본식 스냅/婚礼纪实, tem ngày cam kiểu máy ảnh, dòng thời gian cả ngày.
+- Ảnh: chuỗi 3 khoảnh khắc có giờ từng giây/phút, lưới dòng thời gian, khung ngắm REC, ảnh lớn + dải phim, trang nhật báo ngày cưới, bìa và slide carousel 01/10, story dòng thời gian; album mở chương, chuỗi 3 ảnh, 6 khoảnh khắc trong ngày.
+- Decor nhóm "reportage": khung ngắm, dấu cắt, trục thời gian ngang/dọc, mép phim, điểm lấy nét, chấm REC.

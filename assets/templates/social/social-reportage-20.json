@@ -1,0 +1,155 @@
+{
+ "id": "social-reportage-20",
+ "kind": "social",
+ "name": "Story dòng thời gian",
+ "aspect": 0.8,
+ "tags": [
+  "phóng sự",
+  "2 ảnh",
+  "dòng thời gian",
+  "story"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.3,
+    0.1,
+    0.62,
+    0.392
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.3,
+    0.508,
+    0.62,
+    0.392
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.1,
+    0.2,
+    0.04
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.508,
+    0.2,
+    0.04
+   ],
+   "text": "19:15",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.016,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.14,
+    0.22,
+    0.04
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.548,
+    0.22,
+    0.04
+   ],
+   "text": "First Dance",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.03,
+    0.88,
+    0.05
+   ],
+   "text": "{{bride}} & {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.022,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.94,
+    0.88,
+    0.025
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-04",
+   "rect": [
+    0.025,
+    0.1,
+    0.02,
+    0.32
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

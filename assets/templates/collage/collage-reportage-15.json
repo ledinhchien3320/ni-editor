@@ -1,0 +1,247 @@
+{
+ "id": "collage-reportage-15",
+ "kind": "collage",
+ "name": "Lưới dòng thời gian",
+ "aspect": 0.8,
+ "tags": [
+  "phóng sự",
+  "6 ảnh",
+  "dòng thời gian"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.07,
+    0.17,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.515,
+    0.17,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.40467,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.515,
+    0.40467,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.07,
+    0.63933,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.515,
+    0.63933,
+    0.415,
+    0.17275
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.07,
+    0.34696,
+    0.415,
+    0.02949
+   ],
+   "text": "06:30  The Morning",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.515,
+    0.34696,
+    0.415,
+    0.02949
+   ],
+   "text": "07:30  Getting Ready",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.58163,
+    0.415,
+    0.02949
+   ],
+   "text": "09:30  The Procession",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.515,
+    0.58163,
+    0.415,
+    0.02949
+   ],
+   "text": "10:30  Tea Ceremony",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.81629,
+    0.415,
+    0.02949
+   ],
+   "text": "11:00  Exchange of Rings",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.515,
+    0.81629,
+    0.415,
+    0.02949
+   ],
+   "text": "16:30  Golden Hour",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.04,
+    0.6,
+    0.07
+   ],
+   "text": "The Wedding Day",
+   "style": {
+    "family": "Noto Serif Display",
+    "sizeRel": 0.036,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.11,
+    0.6,
+    0.03
+   ],
+   "text": "{{bride}} & {{groom}}  ·  {{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.93,
+    0.43,
+    0.03
+   ],
+   "text": "{{set}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0105,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.07,
+    0.14,
+    0.3,
+    0.012
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}
