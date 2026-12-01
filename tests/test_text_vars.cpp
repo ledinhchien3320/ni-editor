@@ -32,6 +32,10 @@ private slots:
         c.bride = QStringLiteral("ánh");
         QCOMPARE(resolveVars("{{brideInitial}}", c), QStringLiteral("Á"));
     }
+    void test_sourceEncodingIsUtf8() {
+        // UI strings are written in Vietnamese; the compiler must read sources as UTF-8 (MSVC needs /utf-8).
+        QCOMPARE(QStringLiteral("Thông tin cặp đôi"), QString::fromUtf8("Th\xc3\xb4ng tin c\xe1\xba\xb7p \xc4\x91\xc3\xb4i"));
+    }
     void test_brandDefaults() {
         CoupleInfo c;
         QCOMPARE(resolveVars("{{studio}} · {{set}}", c), QStringLiteral("NAMITALY STUDIO · GLOW HOUSE"));

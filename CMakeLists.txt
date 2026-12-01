@@ -2,6 +2,10 @@ cmake_minimum_required(VERSION 3.21)
 project(NIEditor VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(MSVC)
+  # Sources contain Vietnamese UI text: read them as UTF-8 regardless of the Windows code page.
+  add_compile_options(/utf-8 /Zc:__cplusplus)
+endif()
 set(CMAKE_AUTOMOC ON)
 option(NI_BUILD_TESTS "Build tests" ON)
 

@@ -35,6 +35,24 @@ jobs:
           $env:PATH = "C:/tools/opencv/build/x64/vc16/bin;$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows/bin;$env:PATH"
           $env:QT_QPA_PLATFORM = "offscreen"
           ctest --test-dir build --output-on-failure
+      - name: Diagnose failing tests
+        if: failure()
+        shell: pwsh
+        run: |
+          $env:PATH = "C:/tools/opencv/build/x64/vc16/bin;$env:VCPKG_INSTALLATION_ROOT/installed/x64-windows/bin;$env:PATH"
+          $env:QT_QPA_PLATFORM = "offscreen"
+          foreach ($t in Get-ChildItem build/tests/*.exe) {
+            & $t.FullName -silent *> $null
+            if ($LASTEXITCODE -ne 0) {
+              Write-Host "=== $($t.Name) exit $LASTEXITCODE"
+              foreach ($f in (& $t.FullName -functions)) {
+                $n = $f.Trim().TrimEnd('(', ')').Replace('()', '')
+                & $t.FullName $n -o "out.txt,txt"
+                Write-Host "--- $n exit $LASTEXITCODE"
+                if (Test-Path out.txt) { Get-Content out.txt | Select-String -Pattern 'FAIL|Loc|QWARN|QFATAL' | ForEach-Object { Write-Host $_ } }
+              }
+            }
+          }
       - name: Deploy and installer
         shell: pwsh
         run: |
@@ -49,7 +67,7 @@ jobs:
           path: NI-Editor-Setup-*.exe
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: jurplel/install-qt-action@v4
