@@ -71,6 +71,13 @@ MainWindow::MainWindow(FontLibrary* fonts, QWidget* parent) : QMainWindow(parent
 }
 
 MainWindow::~MainWindow() {
+    // m_model is destroyed before our QObject base disconnects us. Since Qt 6.8 ~QUndoStack emits cleanChanged when
+    // the stack was dirty, which would call updateTitle() on a half-destroyed window (crash on macOS/libc++, where the
+    // unique_ptr is already null). Cut the model's connections to this window first.
+    if (m_model) {
+        m_model->undoStack()->disconnect(this);
+        m_model->disconnect(this);
+    }
     // Clean exit: this session's autosave is no longer needed (other running sessions keep theirs).
     QFile::remove(autosavePath());
     QFile::remove(autosavePath() + ".path");
