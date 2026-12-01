@@ -1,0 +1,85 @@
+{
+ "id": "social-minimal-06",
+ "kind": "social",
+ "name": "Câu chữ + ảnh nhỏ",
+ "aspect": 0.8,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "1 ảnh",
+  "trích dẫn"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.29,
+    0.37,
+    0.42,
+    0.42
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.12,
+    0.8,
+    0.08
+   ],
+   "text": "好天气",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.04,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.22,
+    0.8,
+    0.04
+   ],
+   "text": "DEVELOPED WITH LOVE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

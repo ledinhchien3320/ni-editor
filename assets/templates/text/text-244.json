@@ -1,0 +1,54 @@
+{
+ "id": "text-244",
+ "kind": "text",
+ "name": "Sweet Day (thì thầm)",
+ "aspect": 4.0,
+ "tags": [
+  "tối giản",
+  "thương hiệu"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.12,
+    0.8,
+    0.4
+   ],
+   "text": "sweet day",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.26,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.78,
+    0.8,
+    0.12
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.08,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

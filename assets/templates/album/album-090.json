@@ -1,0 +1,60 @@
+{
+ "id": "album-090",
+ "kind": "album",
+ "name": "Bốn ảnh (30x40 ngang)",
+ "aspect": 1.3333,
+ "spread": false,
+ "tags": [
+  "30x40-l",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.045,
+    0.06,
+    0.4475,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5075,
+    0.06,
+    0.4475,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.045,
+    0.51,
+    0.4475,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5075,
+    0.51,
+    0.4475,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

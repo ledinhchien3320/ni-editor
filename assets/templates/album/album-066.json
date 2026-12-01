@@ -1,12 +1,12 @@
 {
  "id": "album-066",
  "kind": "album",
- "name": "Ảnh + chữ (30x40 dọc)",
+ "name": "Hai ảnh (30x40 dọc)",
  "aspect": 0.75,
  "spread": false,
  "tags": [
   "30x40-p",
-  "1 ảnh"
+  "2 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,33 +15,26 @@
  "slots": [
   {
    "rect": [
-    0.07,
-    0.0525,
-    0.86,
-    0.645
+    0.06,
+    0.045,
+    0.88,
+    0.4475
    ],
-   "orientation": "any",
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.5075,
+    0.88,
+    0.4475
+   ],
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.1,
-    0.78,
-    0.8,
-    0.12
-   ],
-   "text": "Forever",
-   "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
- "imageCount": 1
+ "imageCount": 2
 }

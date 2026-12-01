@@ -1,7 +1,7 @@
 {
  "id": "album-082",
  "kind": "album",
- "name": "Hai ảnh dọc (30x40 ngang)",
+ "name": "Nửa tràn + chữ (30x40 ngang)",
  "aspect": 2.6667,
  "spread": true,
  "tags": [
@@ -15,26 +15,43 @@
  "slots": [
   {
    "rect": [
-    0.0375,
-    0.1,
-    0.425,
-    0.8
+    0,
+    0,
+    0.5,
+    1
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.5375,
-    0.1,
-    0.425,
-    0.8
+    0.525,
+    0.06667,
+    0.45,
+    0.56667
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "rect": [
+    0.53125,
+    0.74,
+    0.45,
+    0.1
+   ],
+   "text": "The Wedding Of",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
  "decorations": [],
  "imageCount": 2
 }

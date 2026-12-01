@@ -157,7 +157,8 @@ QJsonObject toJsonCtx(const Document& d, const PathCtx& ctx) {
             {"version", 1},
             {"settings", settings},
             {"couple", QJsonObject{{"bride", d.couple.bride}, {"groom", d.couple.groom},
-                                   {"date", d.couple.date}, {"venue", d.couple.venue}}},
+                                   {"date", d.couple.date}, {"venue", d.couple.venue},
+                                   {"studio", d.couple.studio}, {"set", d.couple.brandSet}}},
             {"logo", QJsonObject{{"enabled", d.logo.enabled}, {"path", pathToJson(d.logo.path, ctx)},
                                  {"pos", pointToJson(d.logo.posNorm)}, {"width", d.logo.widthMm},
                                  {"opacity", d.logo.opacity}}},
@@ -183,7 +184,8 @@ std::optional<Document> fromJsonCtx(const QJsonObject& o, const PathCtx& ctx, QS
     d.settings.safeMarginMm = s["safeMargin"].toDouble(5);
     d.settings.dpi = s["dpi"].toInt(300);
     auto c = o["couple"].toObject();
-    d.couple = {c["bride"].toString(), c["groom"].toString(), c["date"].toString(), c["venue"].toString()};
+    d.couple = {c["bride"].toString(), c["groom"].toString(), c["date"].toString(), c["venue"].toString(),
+                c["studio"].toString(kDefaultStudio), c["set"].toString(kDefaultSet)};
     auto l = o["logo"].toObject();
     d.logo.enabled = l["enabled"].toBool();
     d.logo.path = pathFromJson(l["path"], ctx);

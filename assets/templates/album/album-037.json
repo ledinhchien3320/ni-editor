@@ -1,7 +1,7 @@
 {
  "id": "album-037",
  "kind": "album",
- "name": "Ba ảnh so le (25x30 ngang)",
+ "name": "2 ảnh + ảnh lớn (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
@@ -15,30 +15,30 @@
  "slots": [
   {
    "rect": [
-    0.03,
-    0.072,
-    0.44,
-    0.476
+    0.025,
+    0.06,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.52,
-    0.048,
-    0.21,
-    0.454
+    0.025,
+    0.506,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.53,
-    0.522,
-    0.44,
-    0.406
+    0.5,
+    0,
+    0.5,
+    1
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0

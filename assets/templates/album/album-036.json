@@ -1,12 +1,12 @@
 {
  "id": "album-036",
  "kind": "album",
- "name": "3 ảnh + ảnh lớn (25x30 ngang)",
+ "name": "Nửa tràn + chữ (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
   "25x30-l",
-  "4 ảnh"
+  "2 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,46 +15,43 @@
  "slots": [
   {
    "rect": [
-    0.025,
-    0.06,
-    0.45,
-    0.28533
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.025,
-    0.35733,
-    0.45,
-    0.28533
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.025,
-    0.65467,
-    0.45,
-    0.28533
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.5,
+    0,
     0,
     0.5,
     1
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53333,
+    0.08,
+    0.43333,
+    0.54
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "rect": [
+    0.54167,
+    0.74,
+    0.43333,
+    0.1
+   ],
+   "text": "The Wedding Of",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 2
 }

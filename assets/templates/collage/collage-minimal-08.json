@@ -1,0 +1,100 @@
+{
+ "id": "collage-minimal-08",
+ "kind": "collage",
+ "name": "Một ảnh kiểu triển lãm",
+ "aspect": 1.0,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.292,
+    0.14,
+    0.416,
+    0.52
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.292,
+    0.71,
+    0.25792,
+    0.045
+   ],
+   "text": "A Quiet Love",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.028,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.292,
+    0.76,
+    0.25792,
+    0.03
+   ],
+   "text": "温柔的光",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.54992,
+    0.715,
+    0.15808,
+    0.03
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

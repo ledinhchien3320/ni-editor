@@ -1,12 +1,12 @@
 {
  "id": "album-039",
  "kind": "album",
- "name": "Một ảnh tràn trang (25x30 ngang)",
- "aspect": 1.2,
- "spread": false,
+ "name": "Ba ảnh so le (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
  "tags": [
   "25x30-l",
-  "1 ảnh"
+  "3 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,10 +15,30 @@
  "slots": [
   {
    "rect": [
-    0,
-    0,
-    1,
-    1
+    0.03,
+    0.072,
+    0.44,
+    0.476
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52,
+    0.048,
+    0.21,
+    0.454
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.522,
+    0.44,
+    0.406
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -26,5 +46,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 1
+ "imageCount": 3
 }

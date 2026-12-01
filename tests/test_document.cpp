@@ -86,6 +86,27 @@ private slots:
         QVERIFY(ie.crop.flipH);
         QCOMPARE(std::get<TextElement>(loaded->pages[0].elements[1].data).style.align, Qt::Alignment(Qt::AlignRight));
     }
+    void test_brandRoundTripAndDefaults() {
+        Document d;
+        d.couple.studio = QStringLiteral("Namitaly Bridal");
+        d.couple.brandSet = QStringLiteral("Glow House 2");
+        d.pages << Page{newId(), {}, {}};
+        QString err;
+        auto back = fromJson(toJson(d), &err);
+        QVERIFY2(back, qPrintable(err));
+        QCOMPARE(back->couple.studio, QStringLiteral("Namitaly Bridal"));
+        QCOMPARE(back->couple.brandSet, QStringLiteral("Glow House 2"));
+        // files saved before the brand fields existed get the studio defaults
+        QJsonObject o = toJson(d);
+        QJsonObject c = o["couple"].toObject();
+        c.remove("studio");
+        c.remove("set");
+        o["couple"] = c;
+        auto old = fromJson(o, &err);
+        QVERIFY(old);
+        QCOMPARE(old->couple.studio, QStringLiteral("NAMITALY STUDIO"));
+        QCOMPARE(old->couple.brandSet, QStringLiteral("GLOW HOUSE"));
+    }
     void test_spreadCanvasSize() {
         Document d;
         d.settings.pageSizeMm = QSizeF(300, 400);

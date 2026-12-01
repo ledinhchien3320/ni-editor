@@ -1,12 +1,12 @@
 {
  "id": "album-053",
  "kind": "album",
- "name": "Ghép tự do 4 ảnh (30x40 dọc)",
+ "name": "Dải toàn cảnh giữa (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "4 ảnh"
+  "5 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,40 +15,50 @@
  "slots": [
   {
    "rect": [
-    0.025,
-    0.0375,
-    0.45,
-    0.60867
+    0,
+    0.06,
+    1,
+    0.56
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.025,
-    0.65817,
-    0.45,
-    0.30433
+    0.03333,
+    0.66,
+    0.21267,
+    0.27
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.525,
-    0.0375,
-    0.45,
-    0.5478
+    0.254,
+    0.66,
+    0.21267,
+    0.27
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.525,
-    0.5973,
-    0.45,
-    0.3652
+    0.53333,
+    0.66,
+    0.21267,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.754,
+    0.66,
+    0.21267,
+    0.27
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -56,5 +66,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 5
 }

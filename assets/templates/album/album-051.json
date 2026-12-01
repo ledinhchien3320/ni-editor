@@ -1,12 +1,12 @@
 {
  "id": "album-051",
  "kind": "album",
- "name": "Dải toàn cảnh giữa (30x40 dọc)",
+ "name": "Hai trang đối xứng 4 ảnh (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "5 ảnh"
+  "4 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,50 +15,40 @@
  "slots": [
   {
    "rect": [
-    0,
-    0.06,
-    1,
-    0.56
+    0.025,
+    0.0375,
+    0.45,
+    0.4565
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.03333,
-    0.66,
-    0.21267,
-    0.27
+    0.025,
+    0.506,
+    0.45,
+    0.4565
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.254,
-    0.66,
-    0.21267,
-    0.27
+    0.525,
+    0.0375,
+    0.45,
+    0.4565
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.53333,
-    0.66,
-    0.21267,
-    0.27
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.754,
-    0.66,
-    0.21267,
-    0.27
+    0.525,
+    0.506,
+    0.45,
+    0.4565
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -66,5 +56,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 5
+ "imageCount": 4
 }

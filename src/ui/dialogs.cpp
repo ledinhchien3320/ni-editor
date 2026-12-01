@@ -229,7 +229,7 @@ Document NewDocumentDialog::document() const {
 
 // ---------------------------------------------------------------- CoupleInfoDialog
 CoupleInfoDialog::CoupleInfoDialog(const CoupleInfo& c, QWidget* parent) : QDialog(parent) {
-    setWindowTitle(QStringLiteral("Thông tin cặp đôi"));
+    setWindowTitle(QStringLiteral("Thông tin cặp đôi & thương hiệu"));
     auto* f = new QFormLayout(this);
     m_bride = new QLineEdit(c.bride);
     m_groom = new QLineEdit(c.groom);
@@ -240,12 +240,20 @@ CoupleInfoDialog::CoupleInfoDialog(const CoupleInfo& c, QWidget* parent) : QDial
     f->addRow(QStringLiteral("Tên chú rể"), m_groom);
     f->addRow(QStringLiteral("Ngày cưới"), m_date);
     f->addRow(QStringLiteral("Địa điểm"), m_venue);
-    f->addRow(new QLabel(QStringLiteral("Mọi chữ có {{bride}}, {{groom}}, {{date}}, {{venue}} sẽ tự cập nhật.")));
+    m_studio = new QLineEdit(c.studio);
+    m_studio->setObjectName("studioEdit");
+    m_set = new QLineEdit(c.brandSet);
+    m_set->setObjectName("setEdit");
+    f->addRow(new QLabel(QStringLiteral("<b>Thương hiệu</b> (để trống để ẩn dòng thương hiệu)")));
+    f->addRow(QStringLiteral("Studio"), m_studio);
+    f->addRow(QStringLiteral("Phim trường"), m_set);
+    f->addRow(new QLabel(QStringLiteral("Mọi chữ có {{bride}}, {{groom}}, {{date}}, {{venue}}, {{studio}}, {{set}} sẽ tự cập nhật.")));
     f->addRow(okCancel(this, QStringLiteral("Lưu")));
 }
 
 CoupleInfo CoupleInfoDialog::info() const {
-    return {m_bride->text().trimmed(), m_groom->text().trimmed(), m_date->text().trimmed(), m_venue->text().trimmed()};
+    return {m_bride->text().trimmed(), m_groom->text().trimmed(), m_date->text().trimmed(), m_venue->text().trimmed(),
+            m_studio->text().trimmed(), m_set->text().trimmed()};
 }
 
 // ---------------------------------------------------------------- LogoDialog

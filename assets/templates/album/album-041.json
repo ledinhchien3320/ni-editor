@@ -1,12 +1,12 @@
 {
  "id": "album-041",
  "kind": "album",
- "name": "Hai ảnh (25x30 ngang)",
+ "name": "Một ảnh tràn trang (25x30 ngang)",
  "aspect": 1.2,
  "spread": false,
  "tags": [
   "25x30-l",
-  "2 ảnh"
+  "1 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,26 +15,16 @@
  "slots": [
   {
    "rect": [
-    0.05,
-    0.06,
-    0.44167,
-    0.88
+    0,
+    0,
+    1,
+    1
    ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.50833,
-    0.06,
-    0.44167,
-    0.88
-   ],
-   "orientation": "portrait",
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 1
 }

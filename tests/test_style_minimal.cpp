@@ -96,6 +96,47 @@ private slots:
                     }
                 }
     }
+    void test_brandSignatureSmallAndWidespread() {
+        // Studio branding is built into templates as {{studio}} / {{set}}, always small next to the main text.
+        auto isBrand = [](const TemplateText& x) { return x.text.contains("{{studio}}") || x.text.contains("{{set}}"); };
+        QMap<QString, int> branded;
+        for (const QString kind : {"text", "collage", "social", "album"})
+            for (const Template* t : lib.query(kind)) {
+                double biggest = 0;
+                for (const auto& x : t->texts) if (!isBrand(x)) biggest = std::max(biggest, x.sizeRel);
+                bool has = false;
+                for (const auto& x : t->texts) {
+                    if (!isBrand(x)) continue;
+                    has = true;
+                    const double limit = kind == "text" ? 0.12 : 0.02;  // text decor sizes are relative to a short box
+                    QVERIFY2(x.sizeRel <= limit, qPrintable(t->id + " brand too big " + QString::number(x.sizeRel)));
+                    if (biggest > 0) QVERIFY2(x.sizeRel <= biggest * 0.5, qPrintable(t->id + " brand not subordinate"));
+                }
+                branded[kind] += has;
+            }
+        QVERIFY2(branded["text"] >= 60, qPrintable(QString::number(branded["text"])));
+        QVERIFY2(branded["collage"] >= 40, qPrintable(QString::number(branded["collage"])));
+        QVERIFY2(branded["social"] >= 40, qPrintable(QString::number(branded["social"])));
+        QVERIFY2(branded["album"] >= 8, qPrintable(QString::number(branded["album"])));
+    }
+    void test_refinedMinimalLayouts() {
+        auto tagged = [&](const QString& kind, const QString& tag) {
+            int n = 0;
+            for (const Template* t : lib.query(kind)) n += t->tags.contains(tag);
+            return n;
+        };
+        QVERIFY2(tagged("text", "tối giản") >= 60, qPrintable(QString::number(tagged("text", "tối giản"))));
+        QVERIFY2(tagged("collage", "tối giản") >= 20, qPrintable(QString::number(tagged("collage", "tối giản"))));
+        QVERIFY2(tagged("social", "tối giản") >= 15, qPrintable(QString::number(tagged("social", "tối giản"))));
+        // minimal photo layouts keep generous white space: photos cover at most 70% of the page
+        for (const QString kind : {"collage", "social"})
+            for (const Template* t : lib.query(kind)) {
+                if (!t->tags.contains("tối giản")) continue;
+                double area = 0;
+                for (const auto& f : t->frames) area += f.rect.width() * f.rect.height();
+                QVERIFY2(area <= 0.7, qPrintable(t->id + " " + QString::number(area)));
+            }
+    }
     void test_cjkFontsBundled() {
         QVERIFY(fonts.fonts(FontCategory::Cjk).size() >= 2);
     }

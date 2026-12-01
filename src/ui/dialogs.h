@@ -44,7 +44,7 @@ public:
     CoupleInfo info() const;
 
 private:
-    QLineEdit *m_bride, *m_groom, *m_date, *m_venue;
+    QLineEdit *m_bride, *m_groom, *m_date, *m_venue, *m_studio, *m_set;
 };
 
 class LogoDialog : public QDialog {

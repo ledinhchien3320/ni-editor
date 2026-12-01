@@ -1,12 +1,12 @@
 {
  "id": "album-044",
  "kind": "album",
- "name": "Ảnh + chữ (25x30 ngang)",
+ "name": "Bốn ảnh (25x30 ngang)",
  "aspect": 1.2,
  "spread": false,
  "tags": [
   "25x30-l",
-  "1 ảnh"
+  "4 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,33 +15,46 @@
  "slots": [
   {
    "rect": [
-    0.05833,
-    0.07,
-    0.88333,
-    0.61
+    0.05,
+    0.06,
+    0.44167,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.50833,
+    0.06,
+    0.44167,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.05,
+    0.51,
+    0.44167,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.50833,
+    0.51,
+    0.44167,
+    0.43
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.1,
-    0.78,
-    0.8,
-    0.12
-   ],
-   "text": "Forever",
-   "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
- "imageCount": 1
+ "imageCount": 4
 }

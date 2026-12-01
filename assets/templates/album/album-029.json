@@ -1,12 +1,12 @@
 {
  "id": "album-029",
  "kind": "album",
- "name": "Dải toàn cảnh giữa (25x30 ngang)",
+ "name": "Lưới 6 ảnh (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
   "25x30-l",
-  "5 ảnh"
+  "6 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,10 +15,10 @@
  "slots": [
   {
    "rect": [
-    0,
-    0.06,
-    1,
-    0.56
+    0.03333,
+    0.08,
+    0.43333,
+    0.272
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -26,19 +26,19 @@
   {
    "rect": [
     0.03333,
-    0.66,
-    0.21417,
-    0.27
+    0.364,
+    0.43333,
+    0.272
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.2525,
-    0.66,
-    0.21417,
-    0.27
+    0.03333,
+    0.648,
+    0.43333,
+    0.272
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -46,19 +46,29 @@
   {
    "rect": [
     0.53333,
-    0.66,
-    0.21417,
-    0.27
+    0.08,
+    0.43333,
+    0.272
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.7525,
-    0.66,
-    0.21417,
-    0.27
+    0.53333,
+    0.364,
+    0.43333,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53333,
+    0.648,
+    0.43333,
+    0.272
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -66,5 +76,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 5
+ "imageCount": 6
 }

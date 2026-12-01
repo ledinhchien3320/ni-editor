@@ -60,6 +60,24 @@
     "fitToBox": true,
     "lineHeight": 1.5
    }
+  },
+  {
+   "rect": [
+    0.03,
+    0.94,
+    0.3,
+    0.035
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
   }
  ],
  "spread": false,

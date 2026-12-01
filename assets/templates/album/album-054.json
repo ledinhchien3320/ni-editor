@@ -1,12 +1,13 @@
 {
  "id": "album-054",
  "kind": "album",
- "name": "Ghép tự do 4 ảnh (30x40 dọc)",
+ "name": "Trang kết (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "4 ảnh"
+  "kết",
+  "1 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,46 +16,69 @@
  "slots": [
   {
    "rect": [
-    0.025,
-    0.0375,
-    0.45,
-    0.4565
+    0.04167,
+    0.0625,
+    0.41667,
+    0.875
    ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.025,
-    0.506,
-    0.45,
-    0.4565
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.525,
-    0.0375,
-    0.45,
-    0.30433
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.525,
-    0.35383,
-    0.45,
-    0.60867
-   ],
-   "orientation": "landscape",
+   "orientation": "portrait",
    "cornerRadius": 0.0
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "rect": [
+    0.54167,
+    0.38,
+    0.43333,
+    0.14
+   ],
+   "text": "Thank You",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.54167,
+    0.54,
+    0.43333,
+    0.06
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.026,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  },
+  {
+   "rect": [
+    0.54167,
+    0.9,
+    0.43333,
+    0.03
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 1
 }

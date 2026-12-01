@@ -1,0 +1,120 @@
+{
+ "id": "social-minimal-18",
+ "kind": "social",
+ "name": "Ba ảnh nhỏ",
+ "aspect": 0.5625,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.25,
+    0.12,
+    0.5,
+    0.20771
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25,
+    0.33615,
+    0.5,
+    0.20771
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25,
+    0.55229,
+    0.5,
+    0.20771
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.25,
+    0.8,
+    0.31,
+    0.045
+   ],
+   "text": "Between Us",
+   "style": {
+    "family": "Cormorant Upright",
+    "sizeRel": 0.028,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.25,
+    0.85,
+    0.31,
+    0.03
+   ],
+   "text": "기억할게",
+   "style": {
+    "family": "Gowun Dodum",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.56,
+    0.805,
+    0.19,
+    0.03
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "A {{studio}} story",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

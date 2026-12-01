@@ -1,12 +1,12 @@
 {
  "id": "album-062",
  "kind": "album",
- "name": "Một ảnh có lề (30x40 dọc)",
- "aspect": 0.75,
- "spread": false,
+ "name": "Ba ảnh so le (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
  "tags": [
   "30x40-p",
-  "1 ảnh"
+  "3 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,16 +15,36 @@
  "slots": [
   {
    "rect": [
-    0.08,
-    0.06,
-    0.84,
-    0.88
+    0.03,
+    0.045,
+    0.44,
+    0.53
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52,
+    0.03,
+    0.21,
+    0.49
    ],
    "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.495,
+    0.44,
+    0.46
+   ],
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 1
+ "imageCount": 3
 }

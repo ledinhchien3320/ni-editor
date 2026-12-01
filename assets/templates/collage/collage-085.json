@@ -64,8 +64,27 @@
    "cornerRadius": 0.0
   }
  ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.944,
+    0.8,
+    0.032
+   ],
+   "text": "{{set}}  /  {{studio}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
  "spread": false,
- "texts": [],
  "decorations": [],
  "imageCount": 5
 }

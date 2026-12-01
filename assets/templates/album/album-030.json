@@ -1,13 +1,12 @@
 {
  "id": "album-030",
  "kind": "album",
- "name": "Trang kết (25x30 ngang)",
+ "name": "Dải toàn cảnh giữa (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
   "25x30-l",
-  "kết",
-  "1 ảnh"
+  "5 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -16,51 +15,56 @@
  "slots": [
   {
    "rect": [
-    0.04167,
-    0.1,
-    0.41667,
-    0.8
+    0,
+    0.06,
+    1,
+    0.56
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03333,
+    0.66,
+    0.21417,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2525,
+    0.66,
+    0.21417,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53333,
+    0.66,
+    0.21417,
+    0.27
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7525,
+    0.66,
+    0.21417,
+    0.27
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.54167,
-    0.38,
-    0.43333,
-    0.14
-   ],
-   "text": "Thank You",
-   "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.12,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0.54167,
-    0.54,
-    0.43333,
-    0.06
-   ],
-   "text": "{{bride}} & {{groom}}",
-   "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.026,
-    "color": "#FF8A8A8A",
-    "align": "center",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 25
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
- "imageCount": 1
+ "imageCount": 5
 }

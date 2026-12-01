@@ -1,12 +1,12 @@
 {
  "id": "album-012",
  "kind": "album",
- "name": "Nửa tràn + chữ (25x30 dọc)",
+ "name": "Ghép tự do 5 ảnh (25x30 dọc)",
  "aspect": 1.6667,
  "spread": true,
  "tags": [
   "25x30-p",
-  "2 ảnh"
+  "5 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,43 +15,56 @@
  "slots": [
   {
    "rect": [
-    0,
-    0,
-    0.5,
-    1
+    0.03,
+    0.05,
+    0.28853,
+    0.592
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.54,
-    0.06667,
-    0.42,
-    0.56667
+    0.32573,
+    0.05,
+    0.14427,
+    0.592
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.654,
+    0.44,
+    0.296
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.05,
+    0.44,
+    0.296
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.358,
+    0.44,
+    0.592
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.55,
-    0.74,
-    0.42,
-    0.1
-   ],
-   "text": "The Wedding Of",
-   "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 5
 }

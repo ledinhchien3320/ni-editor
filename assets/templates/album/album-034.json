@@ -1,12 +1,12 @@
 {
  "id": "album-034",
  "kind": "album",
- "name": "Nửa tràn + chữ (25x30 ngang)",
+ "name": "Ghép tự do 4 ảnh (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
   "25x30-l",
-  "2 ảnh"
+  "4 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,43 +15,46 @@
  "slots": [
   {
    "rect": [
-    0,
-    0,
-    0.5,
-    1
+    0.025,
+    0.06,
+    0.178,
+    0.88
    ],
-   "orientation": "landscape",
+   "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.53333,
-    0.08,
-    0.43333,
-    0.54
+    0.208,
+    0.06,
+    0.267,
+    0.88
    ],
-   "orientation": "landscape",
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.06,
+    0.267,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.797,
+    0.06,
+    0.178,
+    0.88
+   ],
+   "orientation": "portrait",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.54167,
-    0.74,
-    0.43333,
-    0.1
-   ],
-   "text": "The Wedding Of",
-   "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 4
 }

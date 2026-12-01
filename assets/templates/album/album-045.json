@@ -1,31 +1,85 @@
 {
  "id": "album-045",
  "kind": "album",
- "name": "Toàn cảnh tràn trang (30x40 dọc)",
- "aspect": 1.5,
- "spread": true,
+ "name": "Trang chữ (25x30 ngang)",
+ "aspect": 1.2,
+ "spread": false,
  "tags": [
-  "30x40-p",
-  "panorama",
-  "1 ảnh"
+  "25x30-l",
+  "chữ",
+  "intro"
  ],
  "background": {
   "kind": "color",
   "color": "#FFFFFFFF"
  },
- "slots": [
+ "slots": [],
+ "texts": [
   {
    "rect": [
-    0,
-    0,
-    1,
-    1
+    0.1,
+    0.35,
+    0.8,
+    0.18
    ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.55,
+    0.8,
+    0.06
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.022,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.9,
+    0.8,
+    0.03
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
   }
  ],
- "texts": [],
- "decorations": [],
- "imageCount": 1
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.25,
+    0.27,
+    0.5,
+    0.06
+   ],
+   "tint": "#FF8A8A8A",
+   "rotation": 0
+  }
+ ],
+ "imageCount": 0
 }

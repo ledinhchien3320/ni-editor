@@ -1,0 +1,110 @@
+{
+ "id": "collage-minimal-24",
+ "kind": "collage",
+ "name": "Hai ảnh so le",
+ "aspect": 1.25,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.234,
+    0.12,
+    0.192,
+    0.3
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5184,
+    0.41,
+    0.2432,
+    0.38
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.234,
+    0.432,
+    0.192,
+    0.025
+   ],
+   "text": "No.01",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.5184,
+    0.802,
+    0.2432,
+    0.025
+   ],
+   "text": "No.02",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.84,
+    0.5,
+    0.04
+   ],
+   "text": "Soft Light",
+   "style": {
+    "family": "Spectral",
+    "sizeRel": 0.026,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 2
+}

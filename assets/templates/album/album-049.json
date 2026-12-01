@@ -1,12 +1,12 @@
 {
  "id": "album-049",
  "kind": "album",
- "name": "Hai trang đối xứng 4 ảnh (30x40 dọc)",
+ "name": "Ảnh lớn + 2 ảnh (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "4 ảnh"
+  "3 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,22 +15,12 @@
  "slots": [
   {
    "rect": [
-    0.025,
-    0.0375,
-    0.45,
-    0.4565
+    0,
+    0,
+    0.5,
+    1
    ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.025,
-    0.506,
-    0.45,
-    0.4565
-   ],
-   "orientation": "landscape",
+   "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
@@ -56,5 +46,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 3
 }

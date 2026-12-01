@@ -83,7 +83,7 @@
     0.06,
     0.9,
     0.88,
-    0.05
+    0.04
    ],
    "text": "{{date}} · {{venue}}",
    "style": {
@@ -93,6 +93,24 @@
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.95,
+    0.88,
+    0.025
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
    }
   }
  ],

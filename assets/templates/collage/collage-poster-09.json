@@ -78,10 +78,10 @@
    "rect": [
     0.06,
     0.92,
-    0.88,
+    0.55,
     0.04
    ],
-   "text": "{{bride}} & {{groom}}  ·  {{venue}}  ·  shot on film",
+   "text": "{{bride}} & {{groom}}  ·  {{venue}}",
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.012,
@@ -90,6 +90,24 @@
     "fitToBox": true,
     "uppercase": true,
     "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.62,
+    0.92,
+    0.32,
+    0.04
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
    }
   }
  ],

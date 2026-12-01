@@ -1,0 +1,120 @@
+{
+ "id": "collage-minimal-04",
+ "kind": "collage",
+ "name": "Ba ảnh nhỏ",
+ "aspect": 0.8,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.22,
+    0.12,
+    0.56,
+    0.212
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.22,
+    0.344,
+    0.56,
+    0.212
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.22,
+    0.568,
+    0.56,
+    0.212
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.22,
+    0.82,
+    0.3472,
+    0.045
+   ],
+   "text": "Slow Days",
+   "style": {
+    "family": "Noto Serif Display",
+    "sizeRel": 0.028,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.22,
+    0.87,
+    0.3472,
+    0.03
+   ],
+   "text": "우리의 계절",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5672,
+    0.825,
+    0.2128,
+    0.03
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "{{set}}  /  {{studio}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

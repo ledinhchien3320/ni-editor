@@ -1,12 +1,12 @@
 {
  "id": "album-020",
  "kind": "album",
- "name": "Bốn ảnh (25x30 dọc)",
+ "name": "Hai ảnh (25x30 dọc)",
  "aspect": 0.8333,
  "spread": false,
  "tags": [
   "25x30-p",
-  "4 ảnh"
+  "2 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -17,44 +17,24 @@
    "rect": [
     0.06,
     0.05,
-    0.43,
+    0.88,
     0.44167
    ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.51,
-    0.05,
-    0.43,
-    0.44167
-   ],
-   "orientation": "portrait",
+   "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
     0.06,
     0.50833,
-    0.43,
+    0.88,
     0.44167
    ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.51,
-    0.50833,
-    0.43,
-    0.44167
-   ],
-   "orientation": "portrait",
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 2
 }

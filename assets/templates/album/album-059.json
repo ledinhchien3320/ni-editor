@@ -1,12 +1,12 @@
 {
  "id": "album-059",
  "kind": "album",
- "name": "Ba ảnh so le (30x40 dọc)",
+ "name": "Nửa tràn + chữ (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "3 ảnh"
+  "2 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,36 +15,43 @@
  "slots": [
   {
    "rect": [
-    0.03,
-    0.045,
-    0.44,
-    0.53
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.52,
-    0.03,
-    0.21,
-    0.49
+    0,
+    0,
+    0.5,
+    1
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.53,
-    0.495,
-    0.44,
-    0.46
+    0.53333,
+    0.05,
+    0.43333,
+    0.6
    ],
-   "orientation": "landscape",
+   "orientation": "any",
    "cornerRadius": 0.0
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "rect": [
+    0.54167,
+    0.74,
+    0.43333,
+    0.1
+   ],
+   "text": "The Wedding Of",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
  "decorations": [],
- "imageCount": 3
+ "imageCount": 2
 }

@@ -1,12 +1,12 @@
 {
  "id": "album-064",
  "kind": "album",
- "name": "Bốn ảnh (30x40 dọc)",
+ "name": "Một ảnh tràn trang (30x40 dọc)",
  "aspect": 0.75,
  "spread": false,
  "tags": [
   "30x40-p",
-  "4 ảnh"
+  "1 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,40 +15,10 @@
  "slots": [
   {
    "rect": [
-    0.06,
-    0.045,
-    0.43,
-    0.4475
-   ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.51,
-    0.045,
-    0.43,
-    0.4475
-   ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.06,
-    0.5075,
-    0.43,
-    0.4475
-   ],
-   "orientation": "portrait",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.51,
-    0.5075,
-    0.43,
-    0.4475
+    0,
+    0,
+    1,
+    1
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
@@ -56,5 +26,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 1
 }

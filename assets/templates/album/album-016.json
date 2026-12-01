@@ -1,12 +1,12 @@
 {
  "id": "album-016",
  "kind": "album",
- "name": "Hai ảnh dọc (25x30 dọc)",
+ "name": "Ba ảnh so le (25x30 dọc)",
  "aspect": 1.6667,
  "spread": true,
  "tags": [
   "25x30-p",
-  "2 ảnh"
+  "3 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,26 +15,36 @@
  "slots": [
   {
    "rect": [
+    0.036,
     0.06,
-    0.1,
-    0.38,
-    0.8
+    0.428,
+    0.5
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.524,
+    0.04,
+    0.202,
+    0.47
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.56,
-    0.1,
-    0.38,
-    0.8
+    0.536,
+    0.51,
+    0.428,
+    0.43
    ],
-   "orientation": "portrait",
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 3
 }

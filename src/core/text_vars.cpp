@@ -32,6 +32,8 @@ QString resolveVars(const QString& text, const CoupleInfo& c) {
         if (name == "groom") return c.groom.isEmpty() ? QStringLiteral("Tên chú rể") : c.groom;
         if (name == "date") return c.date.isEmpty() ? QStringLiteral("Ngày cưới") : c.date;
         if (name == "venue") return c.venue.isEmpty() ? QStringLiteral("Địa điểm") : c.venue;
+        if (name == "studio") return c.studio;
+        if (name == "set") return c.brandSet;
         if (name == "brideInitial") return c.bride.trimmed().isEmpty() ? QStringLiteral("A") : initialOf(c.bride);
         if (name == "groomInitial") return c.groom.trimmed().isEmpty() ? QStringLiteral("B") : initialOf(c.groom);
         *known = false;

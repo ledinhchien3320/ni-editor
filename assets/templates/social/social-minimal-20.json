@@ -1,0 +1,85 @@
+{
+ "id": "social-minimal-20",
+ "kind": "social",
+ "name": "Câu chữ + ảnh nhỏ",
+ "aspect": 0.5625,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "1 ảnh",
+  "trích dẫn"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.22978,
+    0.39,
+    0.54044,
+    0.38
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.12,
+    0.8,
+    0.08
+   ],
+   "text": "光影日记",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.22,
+    0.8,
+    0.04
+   ],
+   "text": "A LOVE LETTER",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "{{set}}  /  {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

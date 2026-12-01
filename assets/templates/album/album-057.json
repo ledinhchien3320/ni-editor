@@ -1,12 +1,12 @@
 {
  "id": "album-057",
  "kind": "album",
- "name": "2 ảnh + ảnh lớn (30x40 dọc)",
+ "name": "Ghép tự do 4 ảnh (30x40 dọc)",
  "aspect": 1.5,
  "spread": true,
  "tags": [
   "30x40-p",
-  "3 ảnh"
+  "4 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -35,16 +35,26 @@
   },
   {
    "rect": [
-    0.5,
-    0,
-    0.5,
-    1
+    0.525,
+    0.0375,
+    0.45,
+    0.30433
    ],
-   "orientation": "portrait",
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.35383,
+    0.45,
+    0.60867
+   ],
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 3
+ "imageCount": 4
 }

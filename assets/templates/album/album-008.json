@@ -59,6 +59,24 @@
     "uppercase": true,
     "letterSpacingPct": 25
    }
+  },
+  {
+   "rect": [
+    0.55,
+    0.9,
+    0.42,
+    0.03
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
   }
  ],
  "decorations": [],

@@ -1,7 +1,7 @@
 {
  "id": "album-027",
  "kind": "album",
- "name": "Hai trang đối xứng 4 ảnh (25x30 ngang)",
+ "name": "Ảnh lớn + 3 ảnh (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
@@ -15,20 +15,10 @@
  "slots": [
   {
    "rect": [
-    0.025,
-    0.06,
-    0.45,
-    0.434
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.025,
-    0.506,
-    0.45,
-    0.434
+    0,
+    0,
+    0.5,
+    1
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -38,7 +28,7 @@
     0.525,
     0.06,
     0.45,
-    0.434
+    0.28533
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -46,9 +36,19 @@
   {
    "rect": [
     0.525,
-    0.506,
+    0.35733,
     0.45,
-    0.434
+    0.28533
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.65467,
+    0.45,
+    0.28533
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0

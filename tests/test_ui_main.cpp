@@ -1,6 +1,7 @@
 #include <QtTest>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QLineEdit>
 #include "canvas_items.h"
 #include "canvas_view.h"
 #include "dialogs.h"
@@ -60,6 +61,19 @@ private slots:
         auto* item = dynamic_cast<TextItem*>(w.canvas()->itemFor("t"));
         QVERIFY(item);
         QCOMPARE(item->displayText(), QStringLiteral("Ngọc Ánh & Đức Huy"));
+    }
+    void test_coupleDialogEditsBrand() {
+        CoupleInfo c;
+        CoupleInfoDialog dlg(c);
+        auto* studio = dlg.findChild<QLineEdit*>("studioEdit");
+        auto* set = dlg.findChild<QLineEdit*>("setEdit");
+        QVERIFY(studio && set);
+        QCOMPARE(studio->text(), QStringLiteral("NAMITALY STUDIO"));
+        QCOMPARE(set->text(), QStringLiteral("GLOW HOUSE"));
+        studio->setText(QStringLiteral("  Namitaly  "));
+        set->clear();
+        QCOMPARE(dlg.info().studio, QStringLiteral("Namitaly"));
+        QVERIFY(dlg.info().brandSet.isEmpty());
     }
     void test_exportDialogDefaultsSocial() {
         Document d;

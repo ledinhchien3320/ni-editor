@@ -1,12 +1,13 @@
 {
  "id": "album-078",
  "kind": "album",
- "name": "Nửa tràn + chữ (30x40 ngang)",
+ "name": "Trang triển lãm (30x40 ngang)",
  "aspect": 2.6667,
  "spread": true,
  "tags": [
   "30x40-l",
-  "2 ảnh"
+  "tối giản",
+  "1 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,20 +16,10 @@
  "slots": [
   {
    "rect": [
-    0,
-    0,
-    0.5,
-    1
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.525,
-    0.06667,
-    0.45,
-    0.56667
+    0.55625,
+    0.15,
+    0.3875,
+    0.7
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -37,21 +28,73 @@
  "texts": [
   {
    "rect": [
-    0.53125,
-    0.74,
-    0.45,
-    0.1
+    0.04375,
+    0.62,
+    0.425,
+    0.06
    ],
-   "text": "The Wedding Of",
+   "text": "A Photo Diary",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.05,
+    "family": "EB Garamond",
+    "sizeRel": 0.03,
     "color": "#FF1E1E1E",
-    "align": "center",
+    "align": "left",
     "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04375,
+    0.69,
+    0.425,
+    0.04
+   ],
+   "text": "빛이 머무는 곳",
+   "style": {
+    "family": "Gowun Batang",
+    "sizeRel": 0.018,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.04375,
+    0.75,
+    0.425,
+    0.03
+   ],
+   "text": "{{date}}  ·  {{venue}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.04375,
+    0.9,
+    0.425,
+    0.03
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
    }
   }
  ],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 1
 }

@@ -1,12 +1,12 @@
 {
  "id": "album-019",
  "kind": "album",
- "name": "Hai ảnh (25x30 dọc)",
+ "name": "Một ảnh có lề (25x30 dọc)",
  "aspect": 0.8333,
  "spread": false,
  "tags": [
   "25x30-p",
-  "2 ảnh"
+  "1 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,26 +15,16 @@
  "slots": [
   {
    "rect": [
-    0.06,
-    0.05,
-    0.88,
-    0.44167
+    0.08,
+    0.06667,
+    0.84,
+    0.86667
    ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.06,
-    0.50833,
-    0.88,
-    0.44167
-   ],
-   "orientation": "landscape",
+   "orientation": "portrait",
    "cornerRadius": 0.0
   }
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 2
+ "imageCount": 1
 }

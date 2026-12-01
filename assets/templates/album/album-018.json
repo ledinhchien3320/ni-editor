@@ -1,7 +1,7 @@
 {
  "id": "album-018",
  "kind": "album",
- "name": "Một ảnh có lề (25x30 dọc)",
+ "name": "Một ảnh tràn trang (25x30 dọc)",
  "aspect": 0.8333,
  "spread": false,
  "tags": [
@@ -15,10 +15,10 @@
  "slots": [
   {
    "rect": [
-    0.08,
-    0.06667,
-    0.84,
-    0.86667
+    0,
+    0,
+    1,
+    1
    ],
    "orientation": "portrait",
    "cornerRadius": 0.0

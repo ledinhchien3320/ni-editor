@@ -1,12 +1,12 @@
 {
  "id": "album-028",
  "kind": "album",
- "name": "Lưới 6 ảnh (25x30 ngang)",
+ "name": "Hai trang đối xứng 4 ảnh (25x30 ngang)",
  "aspect": 2.4,
  "spread": true,
  "tags": [
   "25x30-l",
-  "6 ảnh"
+  "4 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,60 +15,40 @@
  "slots": [
   {
    "rect": [
-    0.03333,
-    0.08,
-    0.43333,
-    0.272
+    0.025,
+    0.06,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.03333,
-    0.364,
-    0.43333,
-    0.272
+    0.025,
+    0.506,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.03333,
-    0.648,
-    0.43333,
-    0.272
+    0.525,
+    0.06,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.53333,
-    0.08,
-    0.43333,
-    0.272
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.53333,
-    0.364,
-    0.43333,
-    0.272
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.53333,
-    0.648,
-    0.43333,
-    0.272
+    0.525,
+    0.506,
+    0.45,
+    0.434
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -76,5 +56,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 6
+ "imageCount": 4
 }

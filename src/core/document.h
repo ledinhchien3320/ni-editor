@@ -91,8 +91,14 @@ struct DocSettings {
     int dpi = 300;
 };
 
+inline const QString kDefaultStudio = QStringLiteral("NAMITALY STUDIO");
+inline const QString kDefaultSet = QStringLiteral("GLOW HOUSE");
+
 struct CoupleInfo {
     QString bride, groom, date, venue;
+    // Studio branding shown by {{studio}} / {{set}}; an empty value hides the brand line.
+    QString studio = kDefaultStudio;
+    QString brandSet = kDefaultSet;
 };
 
 struct LogoSettings {

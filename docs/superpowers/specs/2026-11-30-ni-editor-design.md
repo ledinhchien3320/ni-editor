@@ -204,3 +204,9 @@ Mẫu được phân nhóm (Album, Ghép ảnh, Mạng xã hội, Chữ decor) v
 - Thêm font Hàn/Trung (Gowun Batang, Nanum Myeongjo, Noto Serif KR/SC, Gowun Dodum, ZCOOL XiaoWei, Ma Shan Zheng) trong nhóm "Hàn/Trung"; các font này không bắt buộc có dấu tiếng Việt.
 - Chữ Trung/Hàn không chỉ về cưới: thêm thơ tình cổ Trung Quốc (đã hết bản quyền, kèm tác giả và dịch tiếng Anh), câu tâm trạng/nhiếp ảnh tiếng Trung, tiếng Hàn tự viết, câu tiếng Anh kiểu nhiếp ảnh. Không dùng lời bài hát hay tên phim có bản quyền.
 - Bố cục mới: poster phim (dòng tên, tiêu đề, phụ đề Trung/Hàn, dòng công chiếu, cụm credit), poster teaser, poster triển lãm ảnh, nhật ký ảnh (thông số máy, số khung, tem ngày), thẻ trích dẫn, nhãn cuộn phim; poster đè lên ảnh cho mạng xã hội và poster ảnh nền trắng cho ghép ảnh.
+
+### 14.x Thương hiệu và bộ mẫu tối giản (2026-12-01)
+- Biến mới `{{studio}}` (mặc định NAMITALY STUDIO) và `{{set}}` (mặc định GLOW HOUSE), lưu trong file thiết kế, sửa trong hộp "Thông tin cặp đôi & thương hiệu". Để trống thì dòng thương hiệu ẩn.
+- Dòng thương hiệu luôn nhỏ: chữ sans in hoa giãn rộng, màu xám nhạt, không quá một nửa cỡ chữ chính (test_style_minimal kiểm tra).
+- Có trên mẫu chữ tối giản, poster, ghép ảnh có lề trắng, mạng xã hội; album chỉ ở trang mở đầu, trang kết, trang chữ và trang triển lãm.
+- Nhóm "tối giản": nhãn triển lãm, câu thì thầm, dòng chỉ mục, nhãn kẻ mảnh Trung/Hàn, chữ ký góc, ngày làm tiêu đề, chữ dọc, chú thích Hàn, tên chữ nhỏ; ảnh kiểu triển lãm (ảnh chiếm ≤ 70% trang), hai ảnh so le, ba ảnh nhỏ, tờ thử ảnh, câu chữ + ảnh nhỏ.

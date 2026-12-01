@@ -1,7 +1,7 @@
 {
  "id": "album-088",
  "kind": "album",
- "name": "Ảnh + chữ (30x40 ngang)",
+ "name": "Một ảnh có lề (30x40 ngang)",
  "aspect": 1.3333,
  "spread": false,
  "tags": [
@@ -15,33 +15,16 @@
  "slots": [
   {
    "rect": [
-    0.0525,
-    0.07,
-    0.895,
-    0.61
+    0.06,
+    0.08,
+    0.88,
+    0.84
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [
-  {
-   "rect": [
-    0.1,
-    0.78,
-    0.8,
-    0.12
-   ],
-   "text": "Forever",
-   "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  }
- ],
+ "texts": [],
  "decorations": [],
  "imageCount": 1
 }

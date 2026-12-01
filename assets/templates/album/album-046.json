@@ -1,12 +1,11 @@
 {
  "id": "album-046",
  "kind": "album",
- "name": "Trang mở đầu (30x40 dọc)",
- "aspect": 1.5,
- "spread": true,
+ "name": "Ảnh + chữ (25x30 ngang)",
+ "aspect": 1.2,
+ "spread": false,
  "tags": [
-  "30x40-p",
-  "intro",
+  "25x30-l",
   "1 ảnh"
  ],
  "background": {
@@ -16,80 +15,33 @@
  "slots": [
   {
    "rect": [
-    0.5,
-    0,
-    0.5,
-    1
+    0.05833,
+    0.07,
+    0.88333,
+    0.61
    ],
-   "orientation": "portrait",
+   "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
  "texts": [
   {
    "rect": [
-    0.025,
-    0.22,
-    0.43333,
-    0.32
+    0.1,
+    0.78,
+    0.8,
+    0.12
    ],
-   "text": "{{bride}}\n&\n{{groom}}",
+   "text": "Forever",
    "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.1,
+    "family": "Playfair Display",
+    "sizeRel": 0.05,
     "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true,
-    "lineHeight": 1.1
-   }
-  },
-  {
-   "rect": [
-    0.025,
-    0.6,
-    0.43333,
-    0.06
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.022,
-    "color": "#FF8A8A8A",
-    "align": "center",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 40
-   }
-  },
-  {
-   "rect": [
-    0.025,
-    0.67,
-    0.43333,
-    0.05
-   ],
-   "text": "{{venue}}",
-   "style": {
-    "family": "Cormorant",
-    "sizeRel": 0.022,
-    "color": "#FF8A8A8A",
     "align": "center",
     "fitToBox": true
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-05",
-   "rect": [
-    0.13,
-    0.55,
-    0.24,
-    0.04
-   ],
-   "tint": "#FF8A8A8A",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "imageCount": 1
 }

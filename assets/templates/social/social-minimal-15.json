@@ -1,0 +1,100 @@
+{
+ "id": "social-minimal-15",
+ "kind": "social",
+ "name": "Một ảnh kiểu triển lãm",
+ "aspect": 0.5625,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.20418,
+    0.192,
+    0.59164,
+    0.416
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.20418,
+    0.658,
+    0.36682,
+    0.045
+   ],
+   "text": "Golden Hour",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.028,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.20418,
+    0.708,
+    0.36682,
+    0.03
+   ],
+   "text": "今日份浪漫",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.571,
+    0.663,
+    0.22482,
+    0.03
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 1
+}

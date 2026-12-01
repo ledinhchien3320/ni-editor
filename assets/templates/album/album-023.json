@@ -1,12 +1,11 @@
 {
  "id": "album-023",
  "kind": "album",
- "name": "Toàn cảnh tràn trang (25x30 ngang)",
- "aspect": 2.4,
- "spread": true,
+ "name": "Ảnh + chữ (25x30 dọc)",
+ "aspect": 0.8333,
+ "spread": false,
  "tags": [
-  "25x30-l",
-  "panorama",
+  "25x30-p",
   "1 ảnh"
  ],
  "background": {
@@ -16,16 +15,33 @@
  "slots": [
   {
    "rect": [
-    0,
-    0,
-    1,
-    1
+    0.07,
+    0.05833,
+    0.86,
+    0.63333
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   }
  ],
- "texts": [],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.78,
+    0.8,
+    0.12
+   ],
+   "text": "Forever",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
  "decorations": [],
  "imageCount": 1
 }

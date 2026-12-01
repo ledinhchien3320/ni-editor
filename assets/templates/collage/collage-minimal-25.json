@@ -1,0 +1,120 @@
+{
+ "id": "collage-minimal-25",
+ "kind": "collage",
+ "name": "Ba ảnh nhỏ",
+ "aspect": 1.25,
+ "tags": [
+  "tối giản",
+  "thương hiệu",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.12,
+    0.3,
+    0.24267,
+    0.34
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.37867,
+    0.3,
+    0.24267,
+    0.34
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.63733,
+    0.3,
+    0.24267,
+    0.34
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.68,
+    0.4712,
+    0.045
+   ],
+   "text": "A Love Letter",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.028,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.12,
+    0.73,
+    0.4712,
+    0.03
+   ],
+   "text": "日落时分",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.5912,
+    0.685,
+    0.2888,
+    0.03
+   ],
+   "text": "{{date}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.93,
+    0.8,
+    0.03
+   ],
+   "text": "{{studio}}  ·  {{set}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "decorations": [],
+ "imageCount": 3
+}

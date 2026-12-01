@@ -1,12 +1,12 @@
 {
  "id": "album-086",
  "kind": "album",
- "name": "Bốn ảnh (30x40 ngang)",
- "aspect": 1.3333,
- "spread": false,
+ "name": "Hai ảnh dọc (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
  "tags": [
   "30x40-l",
-  "4 ảnh"
+  "2 ảnh"
  ],
  "background": {
   "kind": "color",
@@ -15,40 +15,20 @@
  "slots": [
   {
    "rect": [
-    0.045,
-    0.06,
-    0.4475,
-    0.43
+    0.0375,
+    0.1,
+    0.425,
+    0.8
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
   },
   {
    "rect": [
-    0.5075,
-    0.06,
-    0.4475,
-    0.43
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.045,
-    0.51,
-    0.4475,
-    0.43
-   ],
-   "orientation": "landscape",
-   "cornerRadius": 0.0
-  },
-  {
-   "rect": [
-    0.5075,
-    0.51,
-    0.4475,
-    0.43
+    0.5375,
+    0.1,
+    0.425,
+    0.8
    ],
    "orientation": "landscape",
    "cornerRadius": 0.0
@@ -56,5 +36,5 @@
  ],
  "texts": [],
  "decorations": [],
- "imageCount": 4
+ "imageCount": 2
 }

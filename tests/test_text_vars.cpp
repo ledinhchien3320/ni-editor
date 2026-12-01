@@ -32,6 +32,16 @@ private slots:
         c.bride = QStringLiteral("ánh");
         QCOMPARE(resolveVars("{{brideInitial}}", c), QStringLiteral("Á"));
     }
+    void test_brandDefaults() {
+        CoupleInfo c;
+        QCOMPARE(resolveVars("{{studio}} · {{set}}", c), QStringLiteral("NAMITALY STUDIO · GLOW HOUSE"));
+    }
+    void test_brandCustomAndHidden() {
+        CoupleInfo c;
+        c.studio = QStringLiteral("Namitaly");
+        c.brandSet.clear();  // cleared field hides the brand line instead of showing a placeholder
+        QCOMPARE(resolveVars("{{studio}}|{{set}}", c), QStringLiteral("Namitaly|"));
+    }
     void test_usedVars() {
         QCOMPARE(usedVars("{{bride}} {{date}} {{bride}}"), QStringList({"bride", "date"}));
     }
