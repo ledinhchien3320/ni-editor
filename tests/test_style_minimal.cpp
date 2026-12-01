@@ -93,7 +93,7 @@ private slots:
                     if (x.style.uppercase) s = s.toUpper();
                     for (QChar ch : s) {
                         if (ch.isSpace() || ch == '\n') continue;
-                        QVERIFY2(raw.supportsCharacter(ch), qPrintable(QString("%1 %2 '%3' U+%4").arg(t->id, x.style.family, QString(ch)).arg(ch.unicode(), 4, 16, QChar('0'))));
+                        QVERIFY2(raw.supportsCharacter(ch), qPrintable(QString("%1 %2 '%3' U+%4").arg(t->id, x.style.family, QString(ch)).arg(uint(ch.unicode()), 4, 16, QChar('0'))));
                     }
                 }
     }

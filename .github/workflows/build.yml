@@ -96,3 +96,24 @@ jobs:
         with:
           name: NI-Editor-macOS
           path: NI-Editor-*.dmg
+
+  release:
+    # Tag a version (git tag v0.1.0 && git push --tags) to publish both installers on the repository's Releases page.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: NI Editor ${{ github.ref_name }}
+          files: dist/*
+          body: |
+            Bản cài NI Editor:
+            - Windows 10/11 (64-bit): tải file NI-Editor-Setup-….exe rồi chạy.
+            - macOS (Apple Silicon M1 trở lên): tải file NI-Editor-….dmg, kéo NI Editor vào Applications. Lần đầu mở: chuột phải → Open.
