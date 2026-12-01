@@ -74,11 +74,19 @@ jobs:
         with:
           version: "6.5.3"
           modules: qtimageformats
-      - name: OpenCV and libtiff
-        run: brew install opencv libtiff ninja
+      - name: OpenCV 4 and libtiff
+        run: |
+          brew install libtiff ninja
+          # NI Editor targets OpenCV 4 (YuNet FaceDetectorYN); Homebrew's default formula is OpenCV 5.
+          if brew info opencv@4 >/dev/null 2>&1; then
+            brew install opencv@4
+            echo "OpenCV_DIR=$(brew --prefix opencv@4)/lib/cmake/opencv4" >> "$GITHUB_ENV"
+          else
+            brew install opencv
+          fi
       - name: Configure and build
         run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNI_BUILD_TESTS=ON
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNI_BUILD_TESTS=ON ${OpenCV_DIR:+-DOpenCV_DIR="$OpenCV_DIR"}
           cmake --build build
       - name: Test
         run: QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure

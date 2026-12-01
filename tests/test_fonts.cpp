@@ -4,6 +4,7 @@
 #include <QJsonObject>
 #include <QStandardPaths>
 #include <QTemporaryDir>
+#include <QDirIterator>
 #include "font_library.h"
 
 using namespace ni;
@@ -25,6 +26,31 @@ private slots:
         QVERIFY(fonts.size() >= 50);
         for (const auto& f : fonts)
             if (f.category != FontCategory::Cjk) QVERIFY2(FontLibrary::supportsVietnamese(f.family), qPrintable(f.family));
+    }
+    void test_familyNamesAreEnglishOnly() {
+        // Windows registers a font under its localized family name when one exists (e.g. 나눔명조), so templates that
+        // ask for "Nanum Myeongjo" would silently fall back. Every bundled font must name its family in English only.
+        QDirIterator it(QString(NI_ASSETS_DIR) + "/fonts", {"*.ttf", "*.otf"}, QDir::Files, QDirIterator::Subdirectories);
+        int checked = 0;
+        while (it.hasNext()) {
+            QFile f(it.next());
+            QVERIFY(f.open(QIODevice::ReadOnly));
+            const QByteArray d = f.readAll();
+            auto u16 = [&](qsizetype o) { return quint16((uchar(d[o]) << 8) | uchar(d[o + 1])); };
+            auto u32 = [&](qsizetype o) { return (quint32(u16(o)) << 16) | u16(o + 2); };
+            qsizetype nameOff = -1;
+            for (int t = 0, n = u16(4); t < n; ++t)
+                if (d.mid(12 + 16 * t, 4) == "name") nameOff = u32(12 + 16 * t + 8);
+            QVERIFY2(nameOff > 0, qPrintable(f.fileName()));
+            for (int r = 0, n = u16(nameOff + 2); r < n; ++r) {
+                const qsizetype rec = nameOff + 6 + 12 * r;
+                const quint16 platform = u16(rec), lang = u16(rec + 4), id = u16(rec + 6);
+                if (platform == 3 && (id == 1 || id == 16) && lang != 0x0409)
+                    QFAIL(qPrintable(QString("%1: localized family name, lang 0x%2").arg(f.fileName()).arg(lang, 0, 16)));
+            }
+            ++checked;
+        }
+        QVERIFY(checked >= 100);
     }
     void test_everyBundledFontHasLicense() {
         QFile f(QString(NI_ASSETS_DIR) + "/fonts/manifest.json");

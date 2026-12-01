@@ -141,6 +141,8 @@ def main():
                              "licenseFile": f"{fam_dir}/{lic_name}"})
             print(f"  + {fam} ({category})")
     json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    import normalize_font_names  # English-only family names, so Windows registers the same family names as Linux/macOS
+    normalize_font_names.main([])
     if rejected:
         shutil.copy(rejected[0], os.path.join(ROOT, "tests", "data", "non_vietnamese.ttf"))
     counts = {c: sum(1 for m in manifest if m["category"] == c) for c in cands}
