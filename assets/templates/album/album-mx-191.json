@@ -1,0 +1,121 @@
+{
+ "id": "album-mx-191",
+ "kind": "album",
+ "name": "Trang đôi 10 ảnh · 6a+4a (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "nhịp",
+  "10 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.0375,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.0375,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.3525,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.3525,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.6675,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.6675,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.0375,
+    0.22167,
+    0.4575
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.0375,
+    0.22167,
+    0.4575
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.505,
+    0.22167,
+    0.4575
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.505,
+    0.22167,
+    0.4575
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 10
+}

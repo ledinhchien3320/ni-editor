@@ -1,0 +1,101 @@
+{
+ "id": "album-mx-055",
+ "kind": "album",
+ "name": "Trang đôi 8 ảnh · 4a+4b (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "nhịp",
+  "8 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.05,
+    0.216,
+    0.44333
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.254,
+    0.05,
+    0.216,
+    0.44333
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.50667,
+    0.216,
+    0.44333
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.254,
+    0.50667,
+    0.216,
+    0.44333
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.05,
+    0.44,
+    0.558
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.62133,
+    0.14133,
+    0.32867
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.682,
+    0.62133,
+    0.14133,
+    0.32867
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.834,
+    0.62133,
+    0.14133,
+    0.32867
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 8
+}

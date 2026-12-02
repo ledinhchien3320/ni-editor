@@ -1,0 +1,61 @@
+{
+ "id": "album-mx-340",
+ "kind": "album",
+ "name": "Trang đôi 4 ảnh · 2c+2c (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "nhịp",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02143,
+    0.06,
+    0.32914,
+    0.528
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.21343,
+    0.604,
+    0.26514,
+    0.336
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52143,
+    0.06,
+    0.32914,
+    0.528
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.71343,
+    0.604,
+    0.26514,
+    0.336
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

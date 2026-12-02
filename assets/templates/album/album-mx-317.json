@@ -1,0 +1,121 @@
+{
+ "id": "album-mx-317",
+ "kind": "album",
+ "name": "Trang đôi 10 ảnh · 5a+5a (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "nhịp",
+  "10 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.04286,
+    0.44,
+    0.43886
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.49314,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.254,
+    0.49314,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.73086,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.254,
+    0.73086,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.04286,
+    0.44,
+    0.43886
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.49314,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.754,
+    0.49314,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.73086,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.754,
+    0.73086,
+    0.216,
+    0.22629
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 10
+}

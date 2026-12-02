@@ -1,0 +1,71 @@
+{
+ "id": "album-mx-160",
+ "kind": "album",
+ "name": "Trang đôi 5 ảnh · 3b+2b (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "nhịp",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.0375,
+    0.14556,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17722,
+    0.0375,
+    0.14556,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32944,
+    0.0375,
+    0.14556,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.0375,
+    0.22167,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.0375,
+    0.22167,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

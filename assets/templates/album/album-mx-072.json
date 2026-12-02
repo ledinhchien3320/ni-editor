@@ -1,0 +1,41 @@
+{
+ "id": "album-mx-072",
+ "kind": "album",
+ "name": "Trang đôi 2 ảnh · 1b+1d (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "nhịp",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.06,
+    0.45,
+    0.88
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.06,
+    0.45,
+    0.5984
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

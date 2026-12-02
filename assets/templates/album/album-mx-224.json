@@ -1,0 +1,71 @@
+{
+ "id": "album-mx-224",
+ "kind": "album",
+ "name": "Trang đôi 5 ảnh · 3b+2b (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.15083,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17458,
+    0.05,
+    0.15083,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.33042,
+    0.05,
+    0.15083,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.22875,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7525,
+    0.05,
+    0.22875,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

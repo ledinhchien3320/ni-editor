@@ -1,0 +1,41 @@
+{
+ "id": "album-mx-199",
+ "kind": "album",
+ "name": "Trang đôi 2 ảnh · 1a+1b (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.4625,
+    0.9
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

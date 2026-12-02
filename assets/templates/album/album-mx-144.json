@@ -1,0 +1,51 @@
+{
+ "id": "album-mx-144",
+ "kind": "album",
+ "name": "Trang đôi 3 ảnh · 2b+1d (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "nhịp",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.0375,
+    0.22167,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.0375,
+    0.22167,
+    0.925
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.0375,
+    0.45,
+    0.629
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

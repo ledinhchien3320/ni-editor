@@ -1,0 +1,61 @@
+{
+ "id": "album-mx-338",
+ "kind": "album",
+ "name": "Trang đôi 4 ảnh · 3a+1a (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "nhịp",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02143,
+    0.06,
+    0.45714,
+    0.5104
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02143,
+    0.5864,
+    0.22571,
+    0.3536
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25286,
+    0.5864,
+    0.22571,
+    0.3536
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

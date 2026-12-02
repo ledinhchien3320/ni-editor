@@ -1,0 +1,100 @@
+{
+ "id": "album-mx-104",
+ "kind": "album",
+ "name": "Trang đôi 6 ảnh · 0+6a (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "nhịp",
+  "6 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.525,
+    0.06,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.06,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.364,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.364,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.668,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.668,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.9,
+    0.26,
+    0.025
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

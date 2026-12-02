@@ -1,0 +1,111 @@
+{
+ "id": "album-mx-123",
+ "kind": "album",
+ "name": "Trang đôi 9 ảnh · 3c+6a (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "nhịp",
+  "9 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.06,
+    0.19917,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.508,
+    0.19917,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.23083,
+    0.06,
+    0.24417,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.06,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.06,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.364,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.364,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.668,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.668,
+    0.22167,
+    0.28267
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 9
+}

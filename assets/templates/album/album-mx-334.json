@@ -1,0 +1,70 @@
+{
+ "id": "album-mx-334",
+ "kind": "album",
+ "name": "Trang đôi 3 ảnh · 0+3a (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "nhịp",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.52143,
+    0.06,
+    0.45714,
+    0.5104
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52143,
+    0.5864,
+    0.22571,
+    0.3536
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75286,
+    0.5864,
+    0.22571,
+    0.3536
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.9,
+    0.26,
+    0.025
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

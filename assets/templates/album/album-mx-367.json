@@ -1,0 +1,91 @@
+{
+ "id": "album-mx-367",
+ "kind": "album",
+ "name": "Trang đôi 7 ảnh · 3c+4b (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "nhịp",
+  "7 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02143,
+    0.06,
+    0.20286,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02143,
+    0.508,
+    0.20286,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.23,
+    0.06,
+    0.24857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52143,
+    0.06,
+    0.45714,
+    0.5456
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52143,
+    0.6216,
+    0.14857,
+    0.3184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67762,
+    0.6216,
+    0.14857,
+    0.3184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.83381,
+    0.6216,
+    0.14857,
+    0.3184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 7
+}

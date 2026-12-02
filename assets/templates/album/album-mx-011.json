@@ -1,0 +1,51 @@
+{
+ "id": "album-mx-011",
+ "kind": "album",
+ "name": "Trang đôi 3 ảnh · 1b+2c (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "nhịp",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.05,
+    0.44,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.05,
+    0.3168,
+    0.54
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7148,
+    0.60333,
+    0.2552,
+    0.34667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

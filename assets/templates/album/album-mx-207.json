@@ -1,0 +1,51 @@
+{
+ "id": "album-mx-207",
+ "kind": "album",
+ "name": "Trang đôi 3 ảnh · 1b+2b (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.4625,
+    0.9
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.22875,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7525,
+    0.05,
+    0.22875,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

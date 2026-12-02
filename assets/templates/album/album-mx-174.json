@@ -1,0 +1,91 @@
+{
+ "id": "album-mx-174",
+ "kind": "album",
+ "name": "Trang đôi 7 ảnh · 6a+1a (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "nhịp",
+  "7 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.025,
+    0.0375,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.0375,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.3525,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.3525,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.025,
+    0.6675,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.6675,
+    0.22167,
+    0.30167
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 7
+}

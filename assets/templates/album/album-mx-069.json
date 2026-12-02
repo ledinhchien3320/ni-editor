@@ -1,0 +1,60 @@
+{
+ "id": "album-mx-069",
+ "kind": "album",
+ "name": "Trang đôi 2 ảnh · 0+2a (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "nhịp",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.525,
+    0.06,
+    0.45,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.525,
+    0.508,
+    0.45,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.9,
+    0.26,
+    0.025
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

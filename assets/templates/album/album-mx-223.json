@@ -1,0 +1,71 @@
+{
+ "id": "album-mx-223",
+ "kind": "album",
+ "name": "Trang đôi 5 ảnh · 2c+3c (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.333,
+    0.54
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.213,
+    0.60333,
+    0.26825,
+    0.34667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.20563,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.50667,
+    0.20563,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.72937,
+    0.05,
+    0.25188,
+    0.9
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

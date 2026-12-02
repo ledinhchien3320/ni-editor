@@ -1,0 +1,41 @@
+{
+ "id": "album-mx-066",
+ "kind": "album",
+ "name": "Trang đôi 2 ảnh · 1a+1c (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "nhịp",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.6,
+    0.22,
+    0.3,
+    0.54
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

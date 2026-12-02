@@ -1,0 +1,101 @@
+{
+ "id": "album-mx-242",
+ "kind": "album",
+ "name": "Trang đôi 8 ảnh · 4b+4b (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "8 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.4625,
+    0.558
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.01875,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17625,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.33375,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.4625,
+    0.558
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67625,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.83375,
+    0.62133,
+    0.15083,
+    0.32867
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 8
+}

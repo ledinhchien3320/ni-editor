@@ -1,0 +1,61 @@
+{
+ "id": "album-mx-019",
+ "kind": "album",
+ "name": "Trang đôi 4 ảnh · 2a+2a (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "nhịp",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.05,
+    0.44,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.50667,
+    0.44,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.05,
+    0.44,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.50667,
+    0.44,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

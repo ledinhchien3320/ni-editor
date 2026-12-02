@@ -1659,6 +1659,65 @@ def variety_text_templates():
             name, A, texts, decos = fn(v, st, C[st], k)
             emit_t(f"{name} · {C[st]['en'][k]}", st, A, texts, decos)
 
+# --------------------------------------------------------------------------- Dec 2026: spread mixer for auto albums
+def album_mix_templates():
+    """Spreads built from two page layouts (left × right), so a long album never runs out of fresh layouts for any
+    photo count. Page layouts work in millimetres: 15 mm safe margin, 4 mm gutters, nothing on the fold."""
+    n = [0]
+
+    def nid():
+        n[0] += 1
+        return f"album-mx-{n[0]:03d}"
+
+    def page_layouts(pw, ph):
+        """code -> list of frames in page units (0–1)."""
+        m, g = 15.0, 4.0
+        mx, my, gx, gy = m / pw, m / ph, g / pw, g / ph
+        W, H = 1 - 2 * mx, 1 - 2 * my
+        L = {}
+        L["0"] = []
+        L["1a"] = [[0, 0, 1, 1]]                                             # full bleed
+        L["1b"] = [[mx, my, W, H]]                                           # inset
+        L["1c"] = [[0.2, 0.22, 0.6, 0.6 * pw / ph * (1 if pw < ph else 0.75)]]  # small, centred high
+        L["1d"] = [[mx, my, W, H * 0.68]]                                    # top two thirds, quiet foot
+        L["2a"] = [[mx, my, W, (H - gy) / 2], [mx, my + (H + gy) / 2, W, (H - gy) / 2]]
+        L["2b"] = [[mx, my, (W - gx) / 2, H], [mx + (W + gx) / 2, my, (W - gx) / 2, H]]
+        L["2c"] = [[mx, my, W * 0.72, H * 0.6], [mx + W * 0.42, my + H * 0.6 + gy, W * 0.58, H * 0.4 - gy]]
+        L["3a"] = [[mx, my, W, H * 0.58]] + [[mx + c * (W + gx) / 2, my + H * 0.58 + gy, (W - gx) / 2, H * 0.42 - gy] for c in range(2)]
+        L["3b"] = [[mx + c * (W + gx) / 3, my, (W - 2 * gx) / 3, H] for c in range(3)]
+        L["3c"] = [[mx, my + r * (H + gy) / 2, W * 0.45 - gx / 2, (H - gy) / 2] for r in range(2)] + [[mx + W * 0.45 + gx / 2, my, W * 0.55 - gx / 2, H]]
+        L["4a"] = [[mx + c * (W + gx) / 2, my + r * (H + gy) / 2, (W - gx) / 2, (H - gy) / 2] for r in range(2) for c in range(2)]
+        L["4b"] = [[mx, my, W, H * 0.62]] + [[mx + c * (W + 2 * gx) / 3, my + H * 0.62 + gy, (W - 2 * gx) / 3, H * 0.38 - gy] for c in range(3)]
+        L["5a"] = [[mx, my, W, H * 0.48]] + [[mx + c * (W + gx) / 2, my + H * 0.48 + gy + r * (H * 0.52 - gy + gy) / 2, (W - gx) / 2, (H * 0.52 - 2 * gy) / 2]
+                                              for r in range(2) for c in range(2)]
+        L["6a"] = [[mx + c * (W + gx) / 2, my + r * (H + 2 * gy) / 3, (W - gx) / 2, (H - 2 * gy) / 3] for r in range(3) for c in range(2)]
+        return L
+
+    PAIRS = {2: [("1b", "1b"), ("1a", "1c"), ("1c", "1a"), ("1d", "1b"), ("0", "2a"), ("2b", "0"), ("1a", "1b"), ("1b", "1d")],
+             3: [("1a", "2a"), ("2a", "1a"), ("1b", "2c"), ("2c", "1b"), ("1c", "2b"), ("0", "3a"), ("1b", "2b"), ("2b", "1d")],
+             4: [("1a", "3a"), ("3a", "1a"), ("2a", "2a"), ("2c", "2c"), ("1b", "3c"), ("3c", "1b"), ("0", "4a"), ("2b", "2a")],
+             5: [("1a", "4a"), ("4a", "1a"), ("2a", "3a"), ("3a", "2a"), ("1b", "4b"), ("4b", "1b"), ("2c", "3c"), ("3b", "2b")],
+             6: [("3a", "3a"), ("2a", "4a"), ("4a", "2a"), ("1a", "5a"), ("5a", "1a"), ("3b", "3b"), ("3c", "3c"), ("0", "6a")],
+             7: [("3a", "4a"), ("4a", "3a"), ("2a", "5a"), ("5a", "2a"), ("1a", "6a"), ("6a", "1a"), ("3c", "4b"), ("4b", "3c")],
+             8: [("4a", "4a"), ("4b", "4b"), ("3a", "5a"), ("5a", "3a"), ("2a", "6a"), ("6a", "2a"), ("4a", "4b"), ("4b", "4a")],
+             9: [("4a", "5a"), ("5a", "4a"), ("3c", "6a"), ("6a", "3c")],
+             10: [("5a", "5a"), ("4a", "6a"), ("6a", "4a"), ("4b", "6a")]}
+    for key, (pw, ph) in ALBUM_PAGES.items():
+        sa = 2 * pw / ph
+        Lp = page_layouts(pw, ph)
+        sz = key.replace('-p', ' dọc').replace('-l', ' ngang')
+        for count, pairs in PAIRS.items():
+            for a, b in pairs:
+                frames = [[f[0] * 0.5, f[1], f[2] * 0.5, f[3]] for f in Lp[a]] + [[0.5 + f[0] * 0.5, f[1], f[2] * 0.5, f[3]] for f in Lp[b]]
+                assert len(frames) == count, (a, b)
+                texts = []
+                if not Lp[a]:  # a quiet page gets a small signature
+                    texts.append(brand([0.12, 0.9, 0.26, 0.025], 0.011, count, align="left"))
+                if not Lp[b]:
+                    texts.append(brand([0.62, 0.9, 0.26, 0.025], 0.011, count, align="right"))
+                emit({"id": nid(), "kind": "album", "name": f"Trang đôi {count} ảnh · {a}+{b} ({sz})", "aspect": round(sa, 4), "spread": True,
+                      "tags": [key, "nhịp", f"{count} ảnh"], "slots": slots(frames, sa), "texts": texts, "decorations": []})
+
 
 def main():
     if os.path.isdir(OUT):
@@ -1672,6 +1731,7 @@ def main():
     reportage_templates()
     fanpage_templates()
     variety_text_templates()
+    album_mix_templates()
     print(counts, sum(counts.values()))
 
 

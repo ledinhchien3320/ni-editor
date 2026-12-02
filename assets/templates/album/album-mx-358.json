@@ -1,0 +1,81 @@
+{
+ "id": "album-mx-358",
+ "kind": "album",
+ "name": "Trang đôi 6 ảnh · 3b+3b (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "nhịp",
+  "6 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02143,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17571,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.33,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52143,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67571,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.83,
+    0.06,
+    0.14857,
+    0.88
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

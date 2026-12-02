@@ -1,0 +1,81 @@
+{
+ "id": "album-mx-229",
+ "kind": "album",
+ "name": "Trang đôi 6 ảnh · 5a+1a (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "6 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.01875,
+    0.05,
+    0.4625,
+    0.432
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.01875,
+    0.49533,
+    0.22875,
+    0.22067
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2525,
+    0.49533,
+    0.22875,
+    0.22067
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.01875,
+    0.72933,
+    0.22875,
+    0.22067
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2525,
+    0.72933,
+    0.22875,
+    0.22067
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

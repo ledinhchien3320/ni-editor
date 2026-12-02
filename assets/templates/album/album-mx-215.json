@@ -1,0 +1,80 @@
+{
+ "id": "album-mx-215",
+ "kind": "album",
+ "name": "Trang đôi 4 ảnh · 0+4a (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "nhịp",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.51875,
+    0.05,
+    0.22875,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7525,
+    0.05,
+    0.22875,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51875,
+    0.50667,
+    0.22875,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7525,
+    0.50667,
+    0.22875,
+    0.44333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.12,
+    0.9,
+    0.26,
+    0.025
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}
