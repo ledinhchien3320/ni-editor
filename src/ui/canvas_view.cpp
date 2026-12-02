@@ -210,8 +210,31 @@ QPointF CanvasView::rotationHandleMm(const QString& id) const {
     return e ? handlePositions(*e).last() : QPointF();
 }
 
+QRectF CanvasView::selectionBounds() const {
+    QRectF u;
+    for (const QString& id : m_selection)
+        if (const Element* e = element(id)) {
+            // rotated parts contribute their rotated bounding box
+            QTransform t;
+            t.translate(e->rectMm.center().x(), e->rectMm.center().y());
+            t.rotate(e->rotationDeg);
+            const QRectF r = t.mapRect(QRectF(-e->rectMm.width() / 2, -e->rectMm.height() / 2, e->rectMm.width(), e->rectMm.height()));
+            u = u.isNull() ? r : u.united(r);
+        }
+    return u;
+}
+
 int CanvasView::handleAt(QPointF s) const {
-    if (m_selection.size() != 1 || cropMode()) return -1;
+    if (cropMode() || m_selection.isEmpty()) return -1;
+    if (m_selection.size() > 1) {
+        Element box;
+        box.rectMm = selectionBounds();
+        const auto hs = handlePositions(box);
+        const double r = px(8);
+        for (int i : {0, 2, 4, 6})  // the group box scales from its corners only
+            if (QLineF(hs[i], s).length() <= r) return i;
+        return -1;
+    }
     const Element* e = element(m_selection.first());
     if (!e || e->locked) return -1;
     const auto hs = handlePositions(*e);
@@ -268,6 +291,17 @@ void CanvasView::mousePressEvent(QMouseEvent* ev) {
         exitCropMode();
     }
     const int h = handleAt(s);
+    if (h >= 0 && m_selection.size() > 1) {
+        m_groupOrig.clear();
+        for (const QString& sid : m_selection)
+            if (const Element* e = element(sid)) m_groupOrig << *e;
+        m_groupBounds = selectionBounds();
+        m_handle = h;
+        const QRectF b = m_groupBounds;
+        m_groupAnchor = h == 0 ? b.bottomRight() : h == 2 ? b.bottomLeft() : h == 4 ? b.topLeft() : b.topRight();
+        m_mode = Mode::GroupScale;
+        return;
+    }
     if (h >= 0) {
         m_orig = *element(m_selection.first());
         m_handle = h;
@@ -289,17 +323,22 @@ void CanvasView::mousePressEvent(QMouseEvent* ev) {
             return;
         }
     }
+    // A plain click selects the whole group; double-click then picks a single part (see mouseDoubleClickEvent).
+    const QStringList unit = selectionUnit(m_model->doc().pages[m_page], id);
     if (ev->modifiers() & Qt::ShiftModifier) {
         QStringList sel = m_selection;
-        if (sel.contains(id)) sel.removeAll(id);
-        else sel << id;
+        if (sel.contains(id)) {
+            for (const QString& u : unit) sel.removeAll(u);
+        } else {
+            for (const QString& u : unit) if (!sel.contains(u)) sel << u;
+        }
         selectIds(sel);
     } else if (!m_selection.contains(id)) {
-        selectIds({id});
+        selectIds(unit);
     }
     m_mode = Mode::Move;
     m_origRects.clear();
-    for (const QString& sid : expandGroups(m_model->doc().pages[m_page], m_selection))
+    for (const QString& sid : m_selection)
         if (const Element* e = element(sid)) m_origRects.insert(sid, e->rectMm);
 }
 
@@ -411,6 +450,16 @@ void CanvasView::mouseMoveEvent(QMouseEvent* ev) {
             setCrop(*m_model, m_page, m_cropId, clampCrop(c, img, e->rectMm.size()), m_gesture);
             break;
         }
+        case Mode::GroupScale: {
+            const QRectF b = m_groupBounds;
+            const QPointF a = m_groupAnchor;
+            const double kx = std::abs(s.x() - a.x()) / std::max(1e-6, b.width());
+            const double ky = std::abs(s.y() - a.y()) / std::max(1e-6, b.height());
+            const double k = std::max(kMinSizeMm / std::max(1e-6, std::min(b.width(), b.height())), std::max(kx, ky));
+            scaleElements(*m_model, m_page, m_groupOrig, a, k, m_gesture);
+            m_guides.clear();
+            break;
+        }
         case Mode::Swap:
         case Mode::None:
             break;
@@ -453,6 +502,10 @@ void CanvasView::mouseReleaseEvent(QMouseEvent* ev) {
 void CanvasView::mouseDoubleClickEvent(QMouseEvent* ev) {
     const QString id = elementAt(mapToScene(ev->position().toPoint()));
     const Element* e = element(id);
+    if (e && m_selection.size() > 1 && m_selection.contains(id) && !e->groupId.isEmpty()) {
+        selectIds({id});  // step into the group: this part alone can now be moved, styled or edited
+        return;
+    }
     if (e && e->kind == ElementKind::Image) enterCropMode(id);
     if (e && e->kind == ElementKind::Text && !e->locked) editTextInline(id);
 }
@@ -726,6 +779,17 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
         p->setPen(QPen(id == m_cropId ? QColor(255, 170, 0) : sel, px(id == m_cropId ? 2 : 1.5), m_selection.contains(id) ? Qt::SolidLine : Qt::DashLine));
         p->drawRect(l);
         p->restore();
+    }
+    if (m_selection.size() > 1 && !cropMode()) {
+        Element box;
+        box.rectMm = selectionBounds();
+        const auto hs = handlePositions(box);
+        p->setPen(QPen(sel, px(1.5)));
+        p->setBrush(Qt::NoBrush);
+        p->drawRect(box.rectMm);
+        p->setBrush(Qt::white);
+        const double r = px(4.5);
+        for (int i : {0, 2, 4, 6}) p->drawRect(QRectF(hs[i] - QPointF(r, r), QSizeF(2 * r, 2 * r)));
     }
     if (m_selection.size() == 1 && !cropMode()) {
         if (const Element* e = element(m_selection.first()); e && !e->locked) {

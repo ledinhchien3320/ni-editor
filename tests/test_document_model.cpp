@@ -24,6 +24,43 @@ static Document docWith3() {
 class TestDocumentModel : public QObject {
     Q_OBJECT
 private slots:
+    void test_scaledElementScalesGeometryAndType() {
+        Element e;
+        e.id = "t";
+        e.kind = ElementKind::Text;
+        e.rectMm = QRectF(20, 30, 40, 10);
+        TextStyle st;
+        st.sizePt = 20;
+        st.outlineWidthMm = 0.4;
+        st.shadowBlurMm = 1.0;
+        st.shadowOffsetMm = QPointF(0.5, 1.0);
+        e.data = TextElement{"GLOW HOUSE", st};
+        const Element s = scaledElement(e, QPointF(10, 10), 1.5);
+        QCOMPARE(s.rectMm, QRectF(25, 40, 60, 15));  // anchor-relative: (20-10)*1.5+10, (30-10)*1.5+10
+        const auto& t = std::get<TextElement>(s.data).style;
+        QCOMPARE(t.sizePt, 30.0);
+        QCOMPARE(t.outlineWidthMm, 0.6);
+        QCOMPARE(t.shadowBlurMm, 1.5);
+        QCOMPARE(t.shadowOffsetMm, QPointF(0.75, 1.5));
+    }
+    void test_scaleElementsIsOneUndoPerGesture() {
+        DocumentModel m(docWith3());
+        const QVector<Element> orig{m.doc().pages[0].elements[0], m.doc().pages[0].elements[1]};
+        for (double k : {1.1, 1.3, 2.0}) scaleElements(m, 0, orig, QPointF(0, 10), k, 77);
+        QCOMPARE(m.doc().pages[0].elements[1].rectMm, QRectF(20, 10, 100, 40));
+        QCOMPARE(std::get<TextElement>(m.doc().pages[0].elements[1].data).style.sizePt, 48.0);
+        QCOMPARE(m.doc().pages[0].elements[2].rectMm, QRectF(20, 10, 50, 20));  // not part of the selection
+        m.undoStack()->undo();
+        QCOMPARE(m.doc().pages[0].elements[1].rectMm, QRectF(10, 10, 50, 20));
+    }
+    void test_selectionUnitIsTheGroup() {
+        DocumentModel m(docWith3());
+        const QString g = group(m, 0, {"e0", "e1"});
+        QVERIFY(!g.isEmpty());
+        const Page& p = m.doc().pages[0];
+        QCOMPARE(selectionUnit(p, "e1"), QStringList({"e0", "e1"}));
+        QCOMPARE(selectionUnit(p, "e2"), QStringList({"e2"}));
+    }
     void test_undoRedoMove() {
         DocumentModel m(docWith3());
         QSignalSpy spy(&m, &DocumentModel::pageChanged);

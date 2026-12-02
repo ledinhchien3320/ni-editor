@@ -53,5 +53,11 @@ void removeElements(DocumentModel&, int page, const QStringList& ids);
 QStringList duplicateElements(DocumentModel&, int page, const QStringList& ids, QPointF offsetMm);
 void setBackground(DocumentModel&, int page, const Background&);
 QStringList expandGroups(const Page&, const QStringList& ids);
+// What a plain click selects: the element's whole group (in z-order), or the element alone.
+QStringList selectionUnit(const Page&, const QString& id);
+// Uniform scale about an anchor: rect, text size, outline, shadow, image corner radius and border all follow.
+Element scaledElement(const Element&, QPointF anchorMm, double scale);
+// Replaces each element (matched by id) with its original scaled about the anchor; one undo step per mergeKey.
+void scaleElements(DocumentModel&, int page, const QVector<Element>& originals, QPointF anchorMm, double scale, int mergeKey);
 
 }  // namespace ni

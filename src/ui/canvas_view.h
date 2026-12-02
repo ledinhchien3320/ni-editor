@@ -60,13 +60,14 @@ protected:
     bool eventFilter(QObject*, QEvent*) override;
 
 private:
-    enum class Mode { None, Move, Resize, Rotate, Swap, CropPan };
+    enum class Mode { None, Move, Resize, Rotate, Swap, CropPan, GroupScale };
     void rebuild();
     void clearItems();
     void commitInlineEdit(bool apply);
     const Element* element(const QString& id) const;
     QString elementAt(QPointF sceneMm) const;
     int handleAt(QPointF sceneMm) const;  // 0..7 resize handles, 8 = rotate, -1 none
+    QRectF selectionBounds() const;       // union of the selected rects (multi-selection box)
     QVector<QPointF> handlePositions(const Element&) const;
     double px(double pixels) const { return pixels / std::max(1e-6, zoom()); }
     QRectF pageRect() const;
@@ -90,6 +91,9 @@ private:
     int m_gesture = 0;
     Element m_orig;
     QHash<QString, QRectF> m_origRects;
+    QVector<Element> m_groupOrig;
+    QRectF m_groupBounds;
+    QPointF m_groupAnchor;
     QString m_swapFrom;
     QPointF m_lastMove;
     Qt::KeyboardModifiers m_pressMods;

@@ -77,6 +77,31 @@ class TestUiCanvas : public QObject {
         QTest::mouseRelease(w, Qt::LeftButton, mods, to);
     }
 
+    // Two-part text decor grouped together: "GLOW HOUSE" above "namitaly".
+    Fixture makeGrouped() {
+        Fixture f = make();
+        Element a = el(*f.model, "text");
+        a.id = "big";
+        a.rectMm = QRectF(20, 120, 100, 30);
+        std::get<TextElement>(a.data).text = "GLOW HOUSE";
+        Element b = a;
+        b.id = "small";
+        b.rectMm = QRectF(40, 155, 60, 12);
+        std::get<TextElement>(b.data).text = "namitaly";
+        std::get<TextElement>(b.data).style.sizePt = 12;
+        addElements(*f.model, 0, {a, b}, "add");
+        // addElements assigns fresh ids; find them back by text.
+        QStringList ids;
+        for (const auto& e : f.model->doc().pages[0].elements)
+            if (auto* t = std::get_if<TextElement>(&e.data); t && (t->text == "GLOW HOUSE" || t->text == "namitaly")) ids << e.id;
+        group(*f.model, 0, ids);
+        bigId = ids[0];
+        smallId = ids[1];
+        return f;
+    }
+    QString bigId, smallId;
+
+
 private slots:
     void initTestCase() {
         QStandardPaths::setTestModeEnabled(true);
@@ -86,6 +111,34 @@ private slots:
         img.fill(Qt::darkCyan);
         photo = tmp.filePath("photo.png");
         img.save(photo);
+    }
+    void test_clickSelectsWholeGroup() {
+        auto f = makeGrouped();
+        QTest::mouseClick(f.view->viewport(), Qt::LeftButton, {}, vp(*f.view, {70, 135}));
+        QCOMPARE(f.view->selectedIds().size(), 2);
+        QVERIFY(f.view->selectedIds().contains(smallId));
+    }
+    void test_doubleClickEntersGroupAndMovesOnePart() {
+        auto f = makeGrouped();
+        const QPoint small = vp(*f.view, {70, 161});
+        QTest::mouseClick(f.view->viewport(), Qt::LeftButton, {}, small);
+        QTest::mouseDClick(f.view->viewport(), Qt::LeftButton, {}, small);
+        QCOMPARE(f.view->selectedIds(), QStringList({smallId}));
+        const QRectF bigBefore = el(*f.model, bigId).rectMm;
+        drag(f.view->viewport(), small, vp(*f.view, {70, 181}), Qt::AltModifier);
+        QVERIFY(el(*f.model, smallId).rectMm.top() > 170);
+        QCOMPARE(el(*f.model, bigId).rectMm, bigBefore);  // the other part stays put
+    }
+    void test_groupCornerScalesAllParts() {
+        auto f = makeGrouped();
+        QTest::mouseClick(f.view->viewport(), Qt::LeftButton, {}, vp(*f.view, {70, 135}));
+        // union bounds: (20,120)-(120,167); drag bottom-right corner outwards by ~50%
+        drag(f.view->viewport(), vp(*f.view, {120, 167}), vp(*f.view, {170, 190.5}), Qt::AltModifier);
+        const double big = std::get<TextElement>(el(*f.model, bigId).data).style.sizePt;
+        const double small = std::get<TextElement>(el(*f.model, smallId).data).style.sizePt;
+        QVERIFY2(big > 40 && big < 50, qPrintable(QString::number(big)));
+        QVERIFY2(std::abs(big / small - 30.0 / 12.0) < 0.01, "parts keep their proportion");
+        QVERIFY(std::abs(el(*f.model, bigId).rectMm.left() - 20) < 0.5);  // top-left anchor stays
     }
     void test_dragMovesText() {
         auto f = make();

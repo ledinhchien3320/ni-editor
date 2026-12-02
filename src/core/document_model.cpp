@@ -207,4 +207,37 @@ void setBackground(DocumentModel& m, int page, const Background& b) {
     m.editPage(page, [&](Page& p) { p.background = b; }, QStringLiteral("Nền trang"));
 }
 
+QStringList selectionUnit(const Page& p, const QString& id) {
+    QString g;
+    for (const auto& e : p.elements) if (e.id == id) g = e.groupId;
+    if (g.isEmpty()) return {id};
+    QStringList out;
+    for (const auto& e : p.elements) if (e.groupId == g) out << e.id;
+    return out;
+}
+
+Element scaledElement(const Element& e, QPointF a, double k) {
+    Element s = e;
+    const QRectF r = e.rectMm;
+    s.rectMm = QRectF(a + (r.topLeft() - a) * k, r.size() * k);
+    if (auto* t = std::get_if<TextElement>(&s.data)) {
+        t->style.sizePt *= k;
+        t->style.outlineWidthMm *= k;
+        t->style.shadowBlurMm *= k;
+        t->style.shadowOffsetMm *= k;
+    } else if (auto* im = std::get_if<ImageElement>(&s.data)) {
+        im->cornerRadiusMm *= k;
+        im->borderMm *= k;
+    }
+    return s;
+}
+
+void scaleElements(DocumentModel& m, int page, const QVector<Element>& originals, QPointF a, double k, int mergeKey) {
+    m.editPage(page, [&](Page& p) {
+        for (auto& e : p.elements)
+            for (const auto& o : originals)
+                if (o.id == e.id && !e.locked) e = scaledElement(o, a, k);
+    }, QStringLiteral("Thu phóng"), mergeKey);
+}
+
 }  // namespace ni

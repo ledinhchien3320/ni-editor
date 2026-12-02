@@ -216,3 +216,17 @@ Mẫu được phân nhóm (Album, Ghép ảnh, Mạng xã hội, Chữ decor) v
 - Chữ: giờ + khoảnh khắc, chương (Chapter 01), tiêu đề trong khung ngắm, nhãn 본식 스냅/婚礼纪实, tem ngày cam kiểu máy ảnh, dòng thời gian cả ngày.
 - Ảnh: chuỗi 3 khoảnh khắc có giờ từng giây/phút, lưới dòng thời gian, khung ngắm REC, ảnh lớn + dải phim, trang nhật báo ngày cưới, bìa và slide carousel 01/10, story dòng thời gian; album mở chương, chuỗi 3 ảnh, 6 khoảnh khắc trong ngày.
 - Decor nhóm "reportage": khung ngắm, dấu cắt, trục thời gian ngang/dọc, mép phim, điểm lấy nét, chấm REC.
+
+## 15. Đợt nâng cấp giao diện và quy trình decor (2026-12-02)
+Phản hồi sau khi dùng thử bản 0.1.0, đã chốt với chủ studio:
+- Giao diện tối kiểu Lightroom/Capture One, biểu tượng, canvas vẽ bằng GPU, màn hình chào, thông báo nhỏ góc màn hình.
+- Kéo thả ảnh/thư mục vào khay và vào canvas (thả vào khung = thay ảnh, thả chỗ trống = thêm ảnh).
+- Khay ảnh ở dưới: bấm ảnh để mở; "Lưu & ảnh tiếp" (Ctrl+Enter) xuất JPG chất lượng cao vào thư mục con "Namitaly Decor" cạnh ảnh gốc, tên <tên gốc>_decor.jpg, kèm file thiết kế để mở lại; xuất chạy nền; ảnh đã xong có dấu tích.
+- "Đồng bộ": chọn ảnh trong khay → nhận cùng phần decor (chữ, decor) của ảnh đang mở theo vị trí tương đối.
+- Bảng thuộc tính đầy đủ luôn mở: X/Y/W/H/xoay dạng số + kéo, khóa tỉ lệ; chữ đầy đủ; bảng chọn màu HSV + HEX/RGB + ống hút + màu thương hiệu + màu gần đây; thanh công cụ nổi cạnh chữ đang chọn.
+- Chữ decor làm lại toàn bộ: phong cách studio cưới Việt/Hàn/Trung (Xiaohongshu, Pinterest, Instagram), nội dung tự viết lại để không trùng; không dùng tên dâu rể/ngày cưới; tên studio = NAMITALY, chữ lớn phù hợp = GLOW HOUSE; mỗi dòng là thành phần riêng trong một nhóm: bấm chọn cả cụm, thu phóng cả cụm (cỡ chữ theo), bấm đúp chọn từng dòng.
+- Mẫu yêu thích, tìm kiếm + lọc mẫu, rê chuột xem thử mẫu trên ảnh.
+- Lưới căn chỉnh (1/3, giữa, lưới tùy chỉnh, vùng an toàn Instagram/TikTok), đường gióng có khoảng cách.
+- Xuất nhanh: In ấn, Facebook, Instagram 4:5, Story 9:16, Ảnh gốc.
+- Bảng lớp, Ctrl+K, bảng phím tắt, menu chuột phải (căn đều, phân bố, thứ tự, khóa), giữ "\" so trước/sau, F toàn màn hình.
+- Bỏ: gợi ý màu chữ theo ảnh.
