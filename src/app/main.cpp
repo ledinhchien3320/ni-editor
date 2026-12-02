@@ -8,6 +8,7 @@
 #include "image_source.h"
 #include "template.h"
 #include "main_window.h"
+#include "theme.h"
 #include "paths.h"
 #include "auto_layout.h"
 #include "canvas_view.h"
@@ -58,6 +59,7 @@ int main(int argc, char** argv) {
     const int sheetIdx = args.indexOf("--render-template-sheet");
     if (sheetIdx >= 0 && sheetIdx + 1 < args.size()) return renderTemplateSheets(args[sheetIdx + 1]);
 
+    ni::applyTheme(app);
     ni::FontLibrary fonts;
     QString err;
     fonts.loadBundled(ni::assetsDir() + "/fonts", &err);
@@ -90,6 +92,6 @@ int main(int argc, char** argv) {
     const bool recovered = w.checkAutosaveRecovery();
     const QStringList files = args.mid(1).filter(".nidesign");
     if (!recovered && !files.isEmpty()) w.openFile(files.first());
-    else if (!recovered) QTimer::singleShot(0, &w, [&w] { w.newDocument(); });
+    // otherwise the welcome screen shows: drop photos there or pick a kind of design
     return app.exec();
 }
