@@ -187,8 +187,11 @@ private slots:
             for (const auto& x : t->texts) {
                 QVERIFY2(!x.text.contains("{{"), qPrintable(t->id + ": " + x.text));
                 if (x.text.contains('\n')) {
-                    for (QChar c : QString(x.text).remove('\n'))  // only vertical CJK may stack characters
-                        QVERIFY2(c.script() == QChar::Script_Han || c.script() == QChar::Script_Hangul || c.isSpace(), qPrintable(t->id));
+                    for (QChar c : QString(x.text).remove('\n')) {  // only vertical CJK may stack characters
+                        const ushort u = c.unicode();
+                        const bool cjk = (u >= 0x3400 && u <= 0x9FFF) || (u >= 0xF900 && u <= 0xFAFF) || (u >= 0xAC00 && u <= 0xD7AF) || (u >= 0x1100 && u <= 0x11FF) || (u >= 0x3130 && u <= 0x318F);
+                        QVERIFY2(cjk || c.isSpace(), qPrintable(t->id));
+                    }
                 }
                 hasNamitaly |= x.text.contains("namitaly", Qt::CaseInsensitive);
                 if (!biggest || x.sizeRel > biggest->sizeRel) biggest = &x;

@@ -93,7 +93,7 @@ jobs:
         run: |
           export QT_QPA_PLATFORM=offscreen
           for t in build/tests/test_*; do
-            [ -x "$t" ] || continue
+            [ -f "$t" ] && [ -x "$t" ] || continue
             "$t" -v1 > out.txt 2>&1 &
             pid=$!
             for i in $(seq 1 40); do kill -0 $pid 2>/dev/null || break; sleep 1; done

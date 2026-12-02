@@ -2,6 +2,7 @@
 #include <QApplication>
 #include <QFile>
 #include <QFontDatabase>
+#include <QGuiApplication>
 #include <QHash>
 #include <QPainter>
 #include <QPalette>
@@ -53,7 +54,7 @@ QIcon nicon(const QString& name) {
 QString themeStyleSheet() {
     using namespace theme;
     QString s = R"(
-* { font-family: "Be Vietnam Pro", "Segoe UI", "Helvetica Neue", sans-serif; font-size: 13px; color: @text; }
+* { font-family: "Be Vietnam Pro", "Segoe UI", "Helvetica Neue"; font-size: 13px; color: @text; }
 QMainWindow, QDialog { background: @bg0; }
 QWidget#panel, QScrollArea#panel > QWidget > QWidget, QWidget#rail, QWidget#topbar, QWidget#bottombar { background: @bg1; }
 QWidget#rail { border-right: 1px solid @border; }
@@ -143,5 +144,18 @@ void applyTheme(QApplication& app) {
     app.setPalette(p);
     app.setStyleSheet(themeStyleSheet());
 }
+
+#ifdef Q_OS_MACOS
+// Qt's default family on some setups is the generic "Sans Serif", which Core Text does not know: asking it for
+// fallbacks (any Korean / Chinese glyph) then starts a downloadable-font request that blocks without a UI session.
+// Start every application on a family the system really has; applyTheme() refines it afterwards.
+static void useRealDefaultFamily() {
+    if (!qobject_cast<QGuiApplication*>(QCoreApplication::instance())) return;
+    QFont f = QGuiApplication::font();
+    f.setFamilies({QStringLiteral("Helvetica Neue")});
+    QGuiApplication::setFont(f);
+}
+Q_COREAPP_STARTUP_FUNCTION(useRealDefaultFamily)
+#endif
 
 }  // namespace ni
