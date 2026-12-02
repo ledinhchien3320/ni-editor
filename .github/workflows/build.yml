@@ -1,9 +1,9 @@
 name: build
 on:
+  # Build only when asked (Actions tab → Run workflow, or `gh workflow run build`) or for a version tag:
+  # Windows minutes count 2× and macOS 10× against the free quota, so not on every push.
   push:
-    branches: [main]
     tags: ["v*"]
-  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -65,6 +65,7 @@ jobs:
         with:
           name: NI-Editor-Windows
           path: NI-Editor-Setup-*.exe
+          retention-days: 2  # the release keeps the installers; artifacts only carry them there
 
   macos:
     runs-on: macos-15
@@ -114,9 +115,10 @@ jobs:
         with:
           name: NI-Editor-macOS
           path: NI-Editor-*.dmg
+          retention-days: 2
 
   release:
-    # Every green build of main refreshes the v0.1.0 release with both installers (tags are created by the action).
+    # Every green manual build of main refreshes the v0.1.0 release with both installers (tags are created by the action).
     if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     needs: [windows, macos]
     runs-on: ubuntu-latest
