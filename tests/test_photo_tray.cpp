@@ -37,10 +37,11 @@ private slots:
     void initTestCase() { QVERIFY(fonts.loadBundled(QString(NI_ASSETS_DIR) + "/fonts", nullptr)); }
 
     void test_pathsLiveInNamitalyDecorFolder() {
-        const TrayPaths p = trayPaths("/shoot/Lan Minh/IMG_0012.JPG");
-        QCOMPARE(p.folder, QStringLiteral("/shoot/Lan Minh/Namitaly Decor"));
-        QCOMPARE(p.exportFile, QStringLiteral("/shoot/Lan Minh/Namitaly Decor/IMG_0012_decor.jpg"));
-        QCOMPARE(p.designFile, QStringLiteral("/shoot/Lan Minh/Namitaly Decor/IMG_0012_decor.nidesign"));
+        const QString dir = QFileInfo(tmp.filePath("Lan Minh/IMG_0012.JPG")).absolutePath();  // drive letter on Windows
+        const TrayPaths p = trayPaths(dir + "/IMG_0012.JPG");
+        QCOMPARE(p.folder, dir + "/Namitaly Decor");
+        QCOMPARE(p.exportFile, dir + "/Namitaly Decor/IMG_0012_decor.jpg");
+        QCOMPARE(p.designFile, dir + "/Namitaly Decor/IMG_0012_decor.nidesign");
     }
     void test_collectPhotosFromFilesAndFolders() {
         const QString a = makePhoto("shoot/IMG_2.jpg"), b = makePhoto("shoot/IMG_10.png");

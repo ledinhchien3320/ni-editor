@@ -1,4 +1,5 @@
 #include <QtTest>
+#include <QSettings>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QSignalSpy>
@@ -22,6 +23,10 @@ class TestUiBrowser : public QObject {
 private slots:
     void initTestCase() {
         QStandardPaths::setTestModeEnabled(true);
+        QCoreApplication::setOrganizationName("Namitaly");  // QSettings needs a name on Windows (registry)
+        QCoreApplication::setApplicationName("NI Editor Test Browser");
+        QSettings().remove("favoriteTemplates");
+        QSettings().remove("recentColors");
         QSettings().clear();
         lib.loadDir(QString(NI_ASSETS_DIR) + "/templates", nullptr);
     }

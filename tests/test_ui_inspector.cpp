@@ -1,4 +1,5 @@
 #include <QtTest>
+#include <QSettings>
 #include <QCheckBox>
 #include <QDoubleSpinBox>
 #include <QLineEdit>
@@ -45,6 +46,10 @@ class TestUiInspector : public QObject {
 private slots:
     void initTestCase() {
         QStandardPaths::setTestModeEnabled(true);
+        QCoreApplication::setOrganizationName("Namitaly");  // QSettings needs a name on Windows (registry)
+        QCoreApplication::setApplicationName("NI Editor Test Inspector");
+        QSettings().remove("favoriteTemplates");
+        QSettings().remove("recentColors");
         QSettings().clear();
         QVERIFY(fonts.loadBundled(QString(NI_ASSETS_DIR) + "/fonts", nullptr));
     }
