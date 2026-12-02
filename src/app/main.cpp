@@ -12,6 +12,8 @@
 #include "paths.h"
 #include "auto_layout.h"
 #include "canvas_view.h"
+#include <QLineEdit>
+#include "command_palette.h"
 #include <QTimer>
 
 namespace {
@@ -82,7 +84,22 @@ int main(int argc, char** argv) {
             if (!texts.isEmpty()) w.insertTextDecor(texts[texts.size() / 3]->id);
             QTimer::singleShot(2500, &w, [&w, dir] {
                 w.canvas()->zoomToFit();
-                QTimer::singleShot(400, &w, [&w, dir] { w.grab().save(dir + "/editor.png"); QApplication::quit(); });
+                QTimer::singleShot(400, &w, [&w, dir] {
+                    w.grab().save(dir + "/editor.png");
+                    w.canvas()->setGridFlags(ni::CanvasView::GridThirds | ni::CanvasView::GridCenter);
+                    w.showLayers();
+                    QTimer::singleShot(400, &w, [&w, dir] {
+                        w.grab().save(dir + "/layers.png");
+                        w.canvas()->setGridFlags(0);
+                        auto* pal = w.buildCommandPalette();
+                        pal->show();
+                        pal->findChild<QLineEdit*>("paletteSearch")->setText(QStringLiteral("glow"));
+                        QTimer::singleShot(400, &w, [pal, dir] {
+                            pal->grab().save(dir + "/palette.png");
+                            QApplication::quit();
+                        });
+                    });
+                });
             });
         });
         return app.exec();

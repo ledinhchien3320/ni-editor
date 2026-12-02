@@ -74,6 +74,17 @@ private slots:
         QCOMPARE(m.doc().pages[0].elements.last().id, QStringLiteral("e0"));
         QCOMPARE(panel.idAt(0), QStringLiteral("e0"));
     }
+    void test_listModelMoveAppliesToDocument() {
+        DocumentModel m(doc3());
+        LayersPanel panel;
+        panel.setModel(&m);
+        panel.setPage(0);
+        auto* list = panel.findChild<QListWidget*>("layerList");
+        QVERIFY(list->model()->moveRow(QModelIndex(), 2, QModelIndex(), 0));  // what an internal drag-drop does
+        QTRY_COMPARE(m.doc().pages[0].elements.last().id, QStringLiteral("e0"));
+        QCOMPARE(panel.idAt(0), QStringLiteral("e0"));
+        QVERIFY(list->itemWidget(list->item(0)));
+    }
     void test_selectionBothWays() {
         DocumentModel m(doc3());
         LayersPanel panel;

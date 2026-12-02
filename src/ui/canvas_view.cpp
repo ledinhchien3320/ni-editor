@@ -966,6 +966,10 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
         p->restore();
         return;  // while previewing a template, the page shows only the preview
     }
+    if (m_compare) {  // before/after: just the photo, no selection chrome
+        p->restore();
+        return;
+    }
     // selection
     const QColor sel(30, 136, 229);
     for (const QString& id : expandGroups(d.pages[m_page], m_selection)) {
