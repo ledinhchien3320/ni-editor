@@ -1,60 +1,79 @@
 {
  "id": "text-066",
  "kind": "text",
- "name": "永结同心",
- "aspect": 2.8,
+ "name": "岁月静好 (dọc)",
+ "aspect": 1.3,
  "tags": [
-  "Trung"
+  "Trung Quốc",
+  "dọc"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.48
+    0.04,
+    0.05,
+    0.16,
+    0.9
    ],
-   "text": "永结同心",
+   "text": "岁\n月\n静\n好",
    "style": {
     "family": "ZCOOL XiaoWei",
-    "sizeRel": 0.34,
-    "color": "#FF1E1E1E",
+    "sizeRel": 0.085,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
+    "lineHeight": 1.15
+   }
+  },
+  {
+   "rect": [
+    0.26,
+    0.2,
+    0.7,
+    0.2
+   ],
+   "text": "SO LUCKY",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.15,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
     "letterSpacingPct": 12
    }
   },
   {
    "rect": [
-    0,
-    0.56,
-    1,
-    0.16
+    0.26,
+    0.4,
+    0.7,
+    0.22
    ],
-   "text": "Forever one heart",
+   "text": "to find you",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Meow Script",
+    "sizeRel": 0.16,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.16
+    0.26,
+    0.72,
+    0.7,
+    0.08
    ],
-   "text": "{{date}}",
+   "text": "NAMITALY STUDIO",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Raleway",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 60
    }
   }
  ],

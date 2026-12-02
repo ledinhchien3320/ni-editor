@@ -1,60 +1,47 @@
 {
  "id": "text-160",
  "kind": "text",
- "name": "A Love Letter (teaser)",
- "aspect": 0.75,
+ "name": "Chữ ký Namitaly",
+ "aspect": 4.0,
  "tags": [
-  "poster",
-  "teaser"
+  "Tối giản"
  ],
  "texts": [
   {
    "rect": [
-    0.08,
-    0.38,
-    0.84,
-    0.16
+    0,
+    0.02,
+    1,
+    0.62
    ],
-   "text": "A Love Letter",
+   "text": "Namitaly",
    "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.08,
-    "color": "#FF1E1E1E",
+    "family": "Ephesis",
+    "sizeRel": 0.46,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.08,
-    0.86,
-    0.84,
-    0.04
+    0.1,
+    0.7,
+    0.8,
+    0.2
    ],
-   "text": "{{date}}",
+   "text": "PHOTOGRAPHY",
    "style": {
-    "family": "Questrial",
-    "sizeRel": 0.02,
-    "color": "#FF8A8A8A",
+    "family": "Raleway",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 70
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.42,
-    0.56,
-    0.16,
-    0.01
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

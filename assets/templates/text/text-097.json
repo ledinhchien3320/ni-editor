@@ -1,62 +1,61 @@
 {
  "id": "text-097",
  "kind": "text",
- "name": "Dấu &",
- "aspect": 2.0,
+ "name": "GLOW HOUSE · true love",
+ "aspect": 2.8,
  "tags": [
-  "tên"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
-    0.3,
-    0.0,
-    0.4,
-    1.0
+    0,
+    0.06,
+    1,
+    0.5
    ],
-   "text": "&",
+   "text": "GLOW HOUSE",
    "style": {
-    "family": "Cormorant Garamond",
-    "sizeRel": 0.9,
-    "color": "#FFC8C8C8",
+    "family": "Fraunces",
+    "sizeRel": 0.42,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.36,
+    0.64,
+    0.38
+   ],
+   "text": "true love",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.38,
-    0.42,
-    0.24
+    0.1,
+    0.82,
+    0.8,
+    0.1
    ],
-   "text": "{{bride}}",
+   "text": "NAMITALY STUDIO",
    "style": {
-    "family": "Cormorant",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "right",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 10
-   }
-  },
-  {
-   "rect": [
-    0.58,
-    0.38,
-    0.42,
-    0.24
-   ],
-   "text": "{{groom}}",
-   "style": {
-    "family": "Cormorant",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 10
+    "letterSpacingPct": 55
    }
   }
  ],

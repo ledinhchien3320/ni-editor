@@ -1,59 +1,62 @@
 {
  "id": "text-060",
  "kind": "text",
- "name": "우리 둘",
- "aspect": 2.6,
+ "name": "YOURS (chồng chữ)",
+ "aspect": 2.2,
  "tags": [
-  "Hàn"
+  "Trung Quốc"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.0,
+    0.06,
     1,
-    0.5
+    0.56
    ],
-   "text": "우리 둘",
+   "text": "YOURS",
    "style": {
-    "family": "Gowun Dodum",
-    "sizeRel": 0.36,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.56,
-    1,
-    0.18
-   ],
-   "text": "THE TWO OF US",
-   "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
+    "family": "Libre Bodoni",
+    "sizeRel": 0.46,
+    "color": "#B3FFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 45
+    "uppercase": true,
+    "letterSpacingPct": 8,
+    "styleName": "Bold"
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.18
+    0.1,
+    0.3,
+    0.8,
+    0.42
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "only you",
    "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.11,
-    "color": "#FF3C3C3C",
+    "family": "Dancing Script",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.78,
+    0.7,
+    0.14
+   ],
+   "text": "我们结婚啦",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 40
    }
   }
  ],

@@ -5,6 +5,7 @@
  "aspect": 3.0,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "Hàn"
  ],
  "texts": [
@@ -48,7 +49,7 @@
     0.92,
     0.1
    ],
-   "text": "{{date}}  ·  07:00 - 22:00",
+   "text": "WEDDING DAY  ·  07:00 - 22:00",
    "style": {
     "family": "Be Vietnam Pro",
     "sizeRel": 0.065,
@@ -65,7 +66,7 @@
     0.92,
     0.09
    ],
-   "text": "{{studio}} — {{set}}",
+   "text": "NAMITALY — GLOW HOUSE",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.055,

@@ -1,63 +1,60 @@
 {
  "id": "text-008",
  "kind": "text",
- "name": "The wedding of",
+ "name": "hold my hand · 한",
  "aspect": 2.6,
  "tags": [
-  "tạp chí"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
+    0.04,
     0.0,
-    0.0,
-    1,
+    0.92,
+    0.6
+   ],
+   "text": "hold my hand",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.42,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.62,
+    0.8,
     0.16
    ],
-   "text": "THE WEDDING OF",
+   "text": "소중한 순간",
    "style": {
-    "family": "Questrial",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "left",
+    "family": "Gowun Dodum",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.82,
+    0.8,
+    0.12
+   ],
+   "text": "NAMITALY  ·  COLLECTION 07",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 60
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.2,
-    1,
-    0.5
-   ],
-   "text": "{{bride}} & {{groom}}",
-   "style": {
-    "family": "Cormorant Upright",
-    "sizeRel": 0.32,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 0,
-    "lineHeight": 1.05
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.78,
-    1,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
    }
   }
  ],

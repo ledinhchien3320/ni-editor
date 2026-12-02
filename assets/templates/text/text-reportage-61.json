@@ -5,6 +5,7 @@
  "aspect": 0.62,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "dòng thời gian"
  ],
  "texts": [
@@ -31,7 +32,7 @@
     0.8,
     0.04
    ],
-   "text": "{{date}}",
+   "text": "WEDDING DAY",
    "style": {
     "family": "Raleway",
     "sizeRel": 0.018,
@@ -46,16 +47,95 @@
     0.2,
     0.2,
     0.74,
-    0.5
+    0.08333
    ],
-   "text": "06:30     The Morning\n09:00     Betrothal Gifts\n12:00     Family Portraits\n19:00     The Vows\n20:00     The Dinner\n22:00     Into the Night",
+   "text": "06:30     The Morning",
    "style": {
     "family": "Be Vietnam Pro",
     "sizeRel": 0.03,
     "color": "#FF3C3C3C",
     "align": "left",
-    "fitToBox": true,
-    "lineHeight": 2.4
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.28333,
+    0.74,
+    0.08333
+   ],
+   "text": "09:00     Betrothal Gifts",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.36667,
+    0.74,
+    0.08333
+   ],
+   "text": "12:00     Family Portraits",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.45,
+    0.74,
+    0.08333
+   ],
+   "text": "19:00     The Vows",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.53333,
+    0.74,
+    0.08333
+   ],
+   "text": "20:00     The Dinner",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.61667,
+    0.74,
+    0.08333
+   ],
+   "text": "22:00     Into the Night",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
    }
   },
   {
@@ -65,7 +145,7 @@
     0.8,
     0.04
    ],
-   "text": "© {{studio}}",
+   "text": "© NAMITALY",
    "style": {
     "family": "Raleway",
     "sizeRel": 0.014,

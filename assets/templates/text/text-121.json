@@ -1,61 +1,84 @@
 {
  "id": "text-121",
  "kind": "text",
- "name": "Khung chữ mảnh",
- "aspect": 3.33,
+ "name": "THE ONE (poster phim)",
+ "aspect": 2.2,
  "tags": [
-  "khung"
+  "Tạp chí",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
-    0.18,
-    0.88,
-    0.4
+    0.05,
+    0.03,
+    0.9,
+    0.08
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "A NAMITALY FILM",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.22,
-    "color": "#FF1E1E1E",
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 12
+    "letterSpacingPct": 70
    }
   },
   {
    "rect": [
-    0.06,
-    0.6,
-    0.88,
-    0.2
+    0,
+    0.15,
+    1,
+    0.45
    ],
-   "text": "{{date}}",
+   "text": "THE ONE",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.11,
-    "color": "#FF8A8A8A",
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.32,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "uppercase": true,
+    "letterSpacingPct": 14
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.62,
+    0.8,
+    0.13
+   ],
+   "text": "우리의 이야기",
+   "style": {
+    "family": "Gowun Batang",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 25
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.8,
+    0.9,
+    0.12
+   ],
+   "text": "STARRING THE BRIDE AND THE GROOM  ·  SHOT AT GLOW HOUSE  ·  A STORY OF TWO",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.042,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 12
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "frame-09",
-   "rect": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "tint": "#FF3C3C3C",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

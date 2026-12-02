@@ -1,77 +1,65 @@
 {
  "id": "text-095",
  "kind": "text",
- "name": "Chú thích hai cột",
- "aspect": 5.0,
+ "name": "GLOW HOUSE · always",
+ "aspect": 2.8,
  "tags": [
-  "tạp chí"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.05,
-    0.3,
-    0.6
+    0.06,
+    1,
+    0.5
    ],
-   "text": "Since today",
+   "text": "GLOW HOUSE",
    "style": {
-    "family": "Lora",
-    "sizeRel": 0.4,
-    "color": "#FF1E1E1E",
-    "align": "left",
+    "family": "Cormorant",
+    "sizeRel": 0.42,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.36,
+    0.64,
+    0.38
+   ],
+   "text": "always",
+   "style": {
+    "family": "Meow Script",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.38,
-    0.05,
-    0.62,
-    0.6
+    0.1,
+    0.82,
+    0.8,
+    0.1
    ],
-   "text": "{{bride}} × {{groom}}",
-   "style": {
-    "family": "Raleway",
-    "sizeRel": 0.22,
-    "color": "#FF3C3C3C",
-    "align": "right",
-    "fitToBox": true,
-    "letterSpacingPct": 20,
-    "uppercase": true
-   }
-  },
-  {
-   "rect": [
-    0.38,
-    0.7,
-    0.62,
-    0.25
-   ],
-   "text": "{{date}}",
+   "text": "MADE WITH LOVE AT NAMITALY",
    "style": {
     "family": "Montserrat",
-    "sizeRel": 0.16,
-    "color": "#FF8A8A8A",
-    "align": "right",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 40
+    "letterSpacingPct": 55
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-01",
-   "rect": [
-    0,
-    0.66,
-    1,
-    0.05
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

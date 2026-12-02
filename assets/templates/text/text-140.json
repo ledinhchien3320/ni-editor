@@ -1,77 +1,43 @@
 {
  "id": "text-140",
  "kind": "text",
- "name": "영원히 · 爱你如初",
- "aspect": 2.2,
+ "name": "hand in hand",
+ "aspect": 2.4,
  "tags": [
-  "Hàn",
-  "Trung"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    0.8,
-    0.4
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "영원히",
+   "text": "hand in hand",
    "style": {
-    "family": "Gowun Dodum",
-    "sizeRel": 0.3,
-    "color": "#FF1E1E1E",
-    "align": "left",
+    "family": "The Nautigal",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.46,
+    0.1,
+    0.72,
     0.8,
-    0.2
+    0.14
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "— with love, Namitaly",
    "style": {
-    "family": "Cormorant Upright",
-    "sizeRel": 0.13,
-    "color": "#FF3C3C3C",
-    "align": "left",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.7,
-    0.8,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Questrial",
+    "family": "Libre Bodoni",
     "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
-   }
-  },
-  {
-   "rect": [
-    0.82,
-    0.0,
-    0.18,
-    0.9
-   ],
-   "text": "爱\n你\n如\n初",
-   "style": {
-    "family": "ZCOOL XiaoWei",
-    "sizeRel": 0.14,
-    "color": "#FF8E1E1E",
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.1
+    "letterSpacingPct": 8
    }
   }
  ],

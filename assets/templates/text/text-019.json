@@ -1,59 +1,64 @@
 {
  "id": "text-019",
  "kind": "text",
- "name": "Love Story",
- "aspect": 3.0,
+ "name": "반짝이는 날 (trái)",
+ "aspect": 2.0,
  "tags": [
-  "tối giản"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.55
+    0.04,
+    0.06,
+    0.9,
+    0.2
    ],
-   "text": "love story",
+   "text": "반짝이는 날",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.42,
-    "color": "#FF1E1E1E",
-    "align": "center",
+    "family": "Gowun Dodum",
+    "sizeRel": 0.13,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.24,
+    0.96,
+    0.52
+   ],
+   "text": "in your arms",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.72,
-    1,
-    0.2
+    0.04,
+    0.8,
+    0.9,
+    0.1
    ],
-   "text": "{{date}}",
+   "text": "WEDDING SNAP  —  NAMITALY",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Raleway",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 55
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.42,
-    0.6,
-    0.16,
-    0.05
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

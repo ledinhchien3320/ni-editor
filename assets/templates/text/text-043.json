@@ -1,27 +1,62 @@
 {
  "id": "text-043",
  "kind": "text",
- "name": "Tem ngày kiểu phim",
- "aspect": 3.2,
+ "name": "OUR WEDDING · 中",
+ "aspect": 2.4,
  "tags": [
-  "phim"
+  "Trung Quốc"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.1,
+    0.04,
     1,
-    0.8
+    0.42
    ],
-   "text": "{{date}}",
+   "text": "OUR WEDDING",
    "style": {
-    "family": "Chakra Petch",
-    "sizeRel": 0.55,
-    "color": "#FFE07A2F",
-    "align": "right",
+    "family": "Prata",
+    "sizeRel": 0.32,
+    "color": "#FF1E1E1E",
+    "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 10
+    "uppercase": true,
+    "letterSpacingPct": 16
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.5,
+    0.8,
+    0.18
+   ],
+   "text": "一生一世",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.74,
+    0.8,
+    0.12
+   ],
+   "text": "A LOVE STORY BY NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
    }
   }
  ],

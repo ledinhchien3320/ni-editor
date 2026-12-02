@@ -1,46 +1,78 @@
 {
  "id": "text-039",
  "kind": "text",
- "name": "I Do",
- "aspect": 2.4,
+ "name": "Poster Hàn · you & me",
+ "aspect": 1.6,
  "tags": [
-  "tạp chí",
-  "chữ lớn"
+  "Hàn Quốc",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.72
+    0.1,
+    0.03,
+    0.8,
+    0.08
    ],
-   "text": "I DO",
+   "text": "A WEDDING SNAP BY NAMITALY",
    "style": {
-    "family": "Big Shoulders Display",
-    "sizeRel": 0.68,
-    "color": "#FF1E1E1E",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 4
+    "letterSpacingPct": 60
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.18
+    0.02,
+    0.15,
+    0.96,
+    0.5
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "you & me",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Hurricane",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.68,
+    0.8,
+    0.1
+   ],
+   "text": "영원히 함께",
+   "style": {
+    "family": "Gowun Batang",
+    "sizeRel": 0.065,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 40
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.84,
+    0.8,
+    0.08
+   ],
+   "text": "SEOUL MOOD  ·  GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
    }
   }
  ],

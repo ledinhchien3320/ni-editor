@@ -1,77 +1,43 @@
 {
  "id": "text-139",
  "kind": "text",
- "name": "처음처럼 · 今天我们",
- "aspect": 2.2,
+ "name": "golden hour, golden us",
+ "aspect": 2.4,
  "tags": [
-  "Hàn",
-  "Trung"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    0.8,
-    0.4
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "처음처럼",
+   "text": "golden hour, golden us",
    "style": {
-    "family": "Noto Serif KR",
-    "sizeRel": 0.3,
+    "family": "Alex Brush",
+    "sizeRel": 0.34,
     "color": "#FF1E1E1E",
-    "align": "left",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.46,
+    0.1,
+    0.72,
     0.8,
-    0.2
+    0.14
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "captured by Namitaly",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.13,
-    "color": "#FF3C3C3C",
-    "align": "left",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.7,
-    0.8,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Josefin Sans",
+    "family": "Playfair Display",
     "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
-   }
-  },
-  {
-   "rect": [
-    0.82,
-    0.0,
-    0.18,
-    0.9
-   ],
-   "text": "今\n天\n我\n们",
-   "style": {
-    "family": "Noto Serif SC",
-    "sizeRel": 0.14,
-    "color": "#FF8E1E1E",
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.1
+    "letterSpacingPct": 8
    }
   }
  ],

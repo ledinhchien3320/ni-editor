@@ -1,63 +1,60 @@
 {
  "id": "text-009",
  "kind": "text",
- "name": "The wedding of",
+ "name": "softly yours · 한",
  "aspect": 2.6,
  "tags": [
-  "tạp chí"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
+    0.04,
     0.0,
-    0.0,
-    1,
-    0.16
+    0.92,
+    0.6
    ],
-   "text": "THE WEDDING OF",
+   "text": "softly yours",
    "style": {
-    "family": "Raleway",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
+    "family": "Ms Madi",
+    "sizeRel": 0.42,
+    "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true,
-    "letterSpacingPct": 60
+    "fitToBox": true
    }
   },
   {
    "rect": [
-    0.0,
-    0.2,
-    1,
-    0.5
+    0.1,
+    0.62,
+    0.8,
+    0.16
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "우리의 이야기",
    "style": {
-    "family": "Lora",
-    "sizeRel": 0.32,
+    "family": "Gowun Batang",
+    "sizeRel": 0.1,
     "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 0,
-    "lineHeight": 1.05
+    "letterSpacingPct": 10
    }
   },
   {
    "rect": [
-    0.0,
-    0.78,
-    1,
-    0.16
+    0.1,
+    0.82,
+    0.8,
+    0.12
    ],
-   "text": "{{date}}",
+   "text": "NAMITALY STUDIO",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
+    "family": "Raleway",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 60
    }
   }
  ],

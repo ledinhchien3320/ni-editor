@@ -1,46 +1,78 @@
 {
  "id": "text-040",
  "kind": "text",
- "name": "Still Us",
- "aspect": 2.4,
+ "name": "Poster Hàn · always us",
+ "aspect": 1.6,
  "tags": [
-  "tạp chí",
-  "chữ lớn"
+  "Hàn Quốc",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.72
+    0.1,
+    0.03,
+    0.8,
+    0.08
    ],
-   "text": "STILL US",
+   "text": "A WEDDING SNAP BY NAMITALY",
    "style": {
-    "family": "Barlow Condensed",
-    "sizeRel": 0.68,
-    "color": "#FF3C3C3C",
+    "family": "Raleway",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 4
+    "letterSpacingPct": 60
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.18
+    0.02,
+    0.15,
+    0.96,
+    0.5
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "always us",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Corinthia",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.68,
+    0.8,
+    0.1
+   ],
+   "text": "설레는 하루",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.065,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 40
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.84,
+    0.8,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
    }
   }
  ],

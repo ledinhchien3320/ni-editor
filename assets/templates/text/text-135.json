@@ -1,77 +1,43 @@
 {
  "id": "text-135",
  "kind": "text",
- "name": "사랑해 · 一生一世",
- "aspect": 2.2,
+ "name": "the start of us",
+ "aspect": 2.4,
  "tags": [
-  "Hàn",
-  "Trung"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    0.8,
-    0.4
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "사랑해",
+   "text": "the start of us",
    "style": {
-    "family": "Noto Serif KR",
-    "sizeRel": 0.3,
-    "color": "#FF1E1E1E",
-    "align": "left",
+    "family": "Imperial Script",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.46,
+    0.1,
+    0.72,
     0.8,
-    0.2
+    0.14
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "Namitaly  ·  Glow House",
    "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.13,
-    "color": "#FF3C3C3C",
-    "align": "left",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.7,
-    0.8,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Questrial",
+    "family": "Cormorant",
     "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
-   }
-  },
-  {
-   "rect": [
-    0.82,
-    0.0,
-    0.18,
-    0.9
-   ],
-   "text": "一\n生\n一\n世",
-   "style": {
-    "family": "Noto Serif SC",
-    "sizeRel": 0.14,
-    "color": "#FF8E1E1E",
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.1
+    "letterSpacingPct": 8
    }
   }
  ],

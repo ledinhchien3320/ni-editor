@@ -1,114 +1,59 @@
 {
  "id": "text-170",
  "kind": "text",
- "name": "Triển lãm ảnh",
- "aspect": 0.72,
+ "name": "N° · wedding snap",
+ "aspect": 3.0,
  "tags": [
-  "poster",
-  "triển lãm",
-  "Trung"
+  "Tối giản"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
-    0.02,
-    0.6,
-    0.3
+    0,
+    0.04,
+    0.3,
+    0.4
    ],
-   "text": "N°7",
+   "text": "N°04",
    "style": {
-    "family": "Big Shoulders Display",
-    "sizeRel": 0.26,
-    "color": "#FF1E1E1E",
+    "family": "EB Garamond",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
     "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.06,
-    0.62,
-    0.55,
-    0.05
-   ],
-   "text": "PHOTOGRAPHY EXHIBITION",
-   "style": {
-    "family": "Questrial",
-    "sizeRel": 0.018,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 35
-   }
-  },
-  {
-   "rect": [
-    0.06,
+    0.32,
+    0.1,
     0.68,
-    0.55,
-    0.05
+    0.3
    ],
-   "text": "GOOD WEATHER",
+   "text": "after the vows",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.016,
-    "color": "#FF8A8A8A",
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
     "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 25
+    "fitToBox": true
    }
   },
   {
    "rect": [
-    0.06,
-    0.8,
-    0.55,
+    0.32,
+    0.56,
+    0.68,
     0.14
    ],
-   "text": "{{bride}} & {{groom}}\n{{venue}}\n{{date}}",
+   "text": "NAMITALY  ·  GLOW HOUSE",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.017,
-    "color": "#FF3C3C3C",
+    "family": "Raleway",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
     "align": "left",
     "fitToBox": true,
-    "lineHeight": 1.6
-   }
-  },
-  {
-   "rect": [
-    0.78,
-    0.36,
-    0.16,
-    0.6
-   ],
-   "text": "好\n天\n气",
-   "style": {
-    "family": "ZCOOL XiaoWei",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true,
-    "lineHeight": 1.15
-   }
-  },
-  {
-   "rect": [
-    0.06,
-    0.95,
-    0.55,
-    0.03
-   ],
-   "text": "{{studio}}  ·  {{set}}",
-   "style": {
-    "family": "Questrial",
-    "sizeRel": 0.012,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 60
    }
   }
  ],
@@ -116,12 +61,12 @@
   {
    "svg": "line-01",
    "rect": [
-    0.06,
-    0.6,
-    0.55,
-    0.01
+    0.32,
+    0.48,
+    0.3,
+    0.012
    ],
-   "tint": "#FF1E1E1E",
+   "tint": "#FFFFFFFF",
    "rotation": 0
   }
  ],

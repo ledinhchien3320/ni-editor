@@ -1,43 +1,43 @@
 {
  "id": "text-131",
  "kind": "text",
- "name": "Chữ ký",
- "aspect": 3.0,
+ "name": "my favorite chapter",
+ "aspect": 2.4,
  "tags": [
-  "chữ ký"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.68
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "my favorite chapter",
    "style": {
-    "family": "Allura",
-    "sizeRel": 0.5,
-    "color": "#FF1E1E1E",
+    "family": "Great Vibes",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
+    0.1,
     0.72,
-    1,
-    0.2
+    0.8,
+    0.14
    ],
-   "text": "{{date}}",
+   "text": "— with love, Namitaly",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Playfair Display",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 55
+    "letterSpacingPct": 8
    }
   }
  ],

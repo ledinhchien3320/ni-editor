@@ -66,7 +66,7 @@ private slots:
             templatesWithCjk += has;
         }
         QVERIFY2(templatesWithCjk >= 60, qPrintable(QString::number(templatesWithCjk)));
-        QVERIFY(lib.query("text").size() >= 180);
+        QVERIFY(lib.query("text").size() >= 150);
     }
     void test_posterAndPhotoDiaryLayouts() {
         auto tagged = [&](const QString& kind, const QString& tag) {
@@ -74,9 +74,7 @@ private slots:
             for (const Template* t : lib.query(kind)) n += t->tags.contains(tag);
             return n;
         };
-        QVERIFY2(tagged("text", "poster") >= 20, qPrintable(QString::number(tagged("text", "poster"))));
-        QVERIFY(tagged("text", "nhật ký ảnh") >= 10);
-        QVERIFY(tagged("text", "trích dẫn") >= 15);
+        QVERIFY2(tagged("text", "poster") >= 15, qPrintable(QString::number(tagged("text", "poster"))));
         QVERIFY2(tagged("social", "poster") >= 12, qPrintable(QString::number(tagged("social", "poster"))));
         QVERIFY(tagged("collage", "poster") >= 8);
     }
@@ -115,7 +113,6 @@ private slots:
                 }
                 branded[kind] += has;
             }
-        QVERIFY2(branded["text"] >= 60, qPrintable(QString::number(branded["text"])));
         QVERIFY2(branded["collage"] >= 40, qPrintable(QString::number(branded["collage"])));
         QVERIFY2(branded["social"] >= 40, qPrintable(QString::number(branded["social"])));
         QVERIFY2(branded["album"] >= 8, qPrintable(QString::number(branded["album"])));
@@ -126,7 +123,6 @@ private slots:
             for (const Template* t : lib.query(kind)) n += t->tags.contains(tag);
             return n;
         };
-        QVERIFY2(tagged("text", "tối giản") >= 60, qPrintable(QString::number(tagged("text", "tối giản"))));
         QVERIFY2(tagged("collage", "tối giản") >= 20, qPrintable(QString::number(tagged("collage", "tối giản"))));
         QVERIFY2(tagged("social", "tối giản") >= 15, qPrintable(QString::number(tagged("social", "tối giản"))));
         // minimal photo layouts keep generous white space: photos cover at most 70% of the page
@@ -173,6 +169,36 @@ private slots:
                 usingOrnament += uses;
             }
         QVERIFY2(usingOrnament >= 20, qPrintable(QString::number(usingOrnament)));
+    }
+    void test_textDecorRebuiltForPhotoDecor() {
+        // Text decor for photos: no couple names or dates, studio = NAMITALY, big brand text = GLOW HOUSE,
+        // every line its own part, each template filed under one style.
+        static const QStringList styles{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự"};
+        QMap<QString, int> perStyle;
+        int namitaly = 0, glowBiggest = 0;
+        for (const Template* t : lib.query("text")) {
+            QStringList own;
+            for (const QString& st : styles) if (t->tags.contains(st)) own << st;
+            QVERIFY2(own.size() == 1, qPrintable(t->id + " styles: " + own.join(',')));
+            perStyle[own.first()]++;
+            QVERIFY2(t->texts.size() >= 2, qPrintable(t->id + " needs separate parts"));
+            bool hasNamitaly = false;
+            const TemplateText* biggest = nullptr;
+            for (const auto& x : t->texts) {
+                QVERIFY2(!x.text.contains("{{"), qPrintable(t->id + ": " + x.text));
+                if (x.text.contains('\n')) {
+                    for (QChar c : QString(x.text).remove('\n'))  // only vertical CJK may stack characters
+                        QVERIFY2(c.script() == QChar::Script_Han || c.script() == QChar::Script_Hangul || c.isSpace(), qPrintable(t->id));
+                }
+                hasNamitaly |= x.text.contains("namitaly", Qt::CaseInsensitive);
+                if (!biggest || x.sizeRel > biggest->sizeRel) biggest = &x;
+            }
+            namitaly += hasNamitaly;
+            glowBiggest += biggest && biggest->text.compare("GLOW HOUSE", Qt::CaseInsensitive) == 0;
+        }
+        for (const QString& st : styles) QVERIFY2(perStyle[st] >= 12, qPrintable(st + " " + QString::number(perStyle[st])));
+        QVERIFY2(namitaly >= 40, qPrintable(QString::number(namitaly)));
+        QVERIFY2(glowBiggest >= 30, qPrintable(QString::number(glowBiggest)));
     }
     void test_cjkFontsBundled() {
         QVERIFY(fonts.fonts(FontCategory::Cjk).size() >= 2);

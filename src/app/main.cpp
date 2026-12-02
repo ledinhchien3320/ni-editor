@@ -66,6 +66,27 @@ int main(int argc, char** argv) {
     fonts.loadUserFonts();
     ni::MainWindow w(&fonts);
 
+    const int uiIdx = args.indexOf("--screenshot-ui");
+    if (uiIdx >= 0 && uiIdx + 1 < args.size()) {
+        // Screenshots of the welcome screen and of the editor with the photo tray (args after the dir are photos).
+        const QString dir = args[uiIdx + 1];
+        QDir().mkpath(dir);
+        w.resize(1680, 1020);
+        w.show();
+        const QStringList photos = args.mid(uiIdx + 2);
+        QTimer::singleShot(800, &w, [&w, dir, photos] {
+            w.grab().save(dir + "/welcome.png");
+            if (photos.isEmpty()) { QApplication::quit(); return; }
+            w.openPhotos(photos);
+            const auto texts = w.templateLibrary().query("text");
+            if (!texts.isEmpty()) w.insertTextDecor(texts[texts.size() / 3]->id);
+            QTimer::singleShot(2500, &w, [&w, dir] {
+                w.canvas()->zoomToFit();
+                QTimer::singleShot(400, &w, [&w, dir] { w.grab().save(dir + "/editor.png"); QApplication::quit(); });
+            });
+        });
+        return app.exec();
+    }
     const int shotIdx = args.indexOf("--screenshot");
     if (shotIdx >= 0 && shotIdx + 1 < args.size()) {
         // Demo: a 30x40 album spread filled by the auto layout with the given photos (args after the png path).

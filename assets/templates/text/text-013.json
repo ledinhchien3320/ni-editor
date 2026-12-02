@@ -1,63 +1,60 @@
 {
  "id": "text-013",
  "kind": "text",
- "name": "The wedding of",
- "aspect": 2.6,
+ "name": "영원히 함께 (trái)",
+ "aspect": 2.0,
  "tags": [
-  "tạp chí"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
-    0.0,
-    0.0,
-    1,
-    0.16
+    0.04,
+    0.06,
+    0.9,
+    0.2
    ],
-   "text": "THE WEDDING OF",
+   "text": "영원히 함께",
    "style": {
-    "family": "Questrial",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.13,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 60
+    "letterSpacingPct": 8
    }
   },
   {
    "rect": [
-    0.0,
-    0.2,
-    1,
-    0.5
+    0.02,
+    0.24,
+    0.96,
+    0.52
    ],
-   "text": "{{bride}} &\n{{groom}}",
+   "text": "my favorite person",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.32,
-    "color": "#FF1E1E1E",
-    "align": "center",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 8,
-    "lineHeight": 1.05
+    "family": "Ms Madi",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
    }
   },
   {
    "rect": [
-    0.0,
-    0.78,
-    1,
-    0.16
+    0.04,
+    0.8,
+    0.9,
+    0.1
    ],
-   "text": "{{date}}",
+   "text": "WEDDING SNAP  —  NAMITALY",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 55
    }
   }
  ],

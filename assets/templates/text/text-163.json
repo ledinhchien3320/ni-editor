@@ -1,130 +1,47 @@
 {
  "id": "text-163",
  "kind": "text",
- "name": "Triển lãm ảnh",
- "aspect": 0.72,
+ "name": "Chữ ký Namitaly",
+ "aspect": 4.0,
  "tags": [
-  "poster",
-  "triển lãm",
-  "Trung"
+  "Tối giản"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
+    0,
     0.02,
-    0.6,
-    0.3
+    1,
+    0.62
    ],
-   "text": "26",
+   "text": "Namitaly",
    "style": {
-    "family": "Oswald",
-    "sizeRel": 0.26,
-    "color": "#FF1E1E1E",
-    "align": "left",
+    "family": "Hurricane",
+    "sizeRel": 0.46,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.06,
-    0.62,
-    0.55,
-    0.05
-   ],
-   "text": "PHOTOGRAPHY EXHIBITION",
-   "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.018,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 35
-   }
-  },
-  {
-   "rect": [
-    0.06,
-    0.68,
-    0.55,
-    0.05
-   ],
-   "text": "TAKE IT SLOW",
-   "style": {
-    "family": "Questrial",
-    "sizeRel": 0.016,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 25
-   }
-  },
-  {
-   "rect": [
-    0.06,
+    0.1,
+    0.7,
     0.8,
-    0.55,
-    0.14
+    0.2
    ],
-   "text": "{{bride}} & {{groom}}\n{{venue}}\n{{date}}",
+   "text": "WEDDING SNAP  ·  GLOW HOUSE",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.017,
-    "color": "#FF3C3C3C",
-    "align": "left",
-    "fitToBox": true,
-    "lineHeight": 1.6
-   }
-  },
-  {
-   "rect": [
-    0.78,
-    0.36,
-    0.16,
-    0.6
-   ],
-   "text": "慢\n慢\n来",
-   "style": {
-    "family": "Noto Serif SC",
-    "sizeRel": 0.05,
-    "color": "#FF1E1E1E",
+    "family": "Josefin Sans",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.15
-   }
-  },
-  {
-   "rect": [
-    0.06,
-    0.95,
-    0.55,
-    0.03
-   ],
-   "text": "{{studio}}  ·  {{set}}",
-   "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.012,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 70
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-01",
-   "rect": [
-    0.06,
-    0.6,
-    0.55,
-    0.01
-   ],
-   "tint": "#FF1E1E1E",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

@@ -1,77 +1,64 @@
 {
  "id": "text-105",
  "kind": "text",
- "name": "Mr & Mrs",
- "aspect": 2.4,
+ "name": "MY Forever",
+ "aspect": 2.2,
  "tags": [
-  "tạp chí"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
-    0.0,
-    0.94,
-    0.45
+    0.2,
+    0.03,
+    0.6,
+    0.12
    ],
-   "text": "Mr & Mrs",
+   "text": "MY",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.34,
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.08,
     "color": "#FF1E1E1E",
-    "align": "left",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 90
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.16,
+    1,
+    0.56
+   ],
+   "text": "Forever",
+   "style": {
+    "family": "Meow Script",
+    "sizeRel": 0.38,
+    "color": "#FF1E1E1E",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.06,
-    0.52,
-    0.94,
-    0.2
+    0.1,
+    0.76,
+    0.8,
+    0.12
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "NAMITALY BRIDAL",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.1,
-    "color": "#FF3C3C3C",
-    "align": "left",
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.065,
+    "color": "#FF1E1E1E",
+    "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 30
-   }
-  },
-  {
-   "rect": [
-    0.06,
-    0.74,
-    0.94,
-    0.2
-   ],
-   "text": "{{venue}} · {{date}}",
-   "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 20
+    "letterSpacingPct": 50
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-06",
-   "rect": [
-    0.0,
-    0.04,
-    0.012,
-    0.9
-   ],
-   "tint": "#FF1E1E1E",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

@@ -1,62 +1,60 @@
 {
  "id": "text-104",
  "kind": "text",
- "name": "Dấu &",
- "aspect": 2.0,
+ "name": "THE Wedding",
+ "aspect": 2.2,
  "tags": [
-  "tên"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
-    0.3,
-    0.0,
-    0.4,
-    1.0
+    0.2,
+    0.03,
+    0.6,
+    0.12
    ],
-   "text": "&",
+   "text": "THE",
    "style": {
-    "family": "Cormorant Upright",
-    "sizeRel": 0.9,
-    "color": "#FF8A8A8A",
+    "family": "Josefin Sans",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 90
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.16,
+    1,
+    0.56
+   ],
+   "text": "Wedding",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.38,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.38,
-    0.42,
-    0.24
+    0.1,
+    0.76,
+    0.8,
+    0.12
    ],
-   "text": "{{bride}}",
+   "text": "NAMITALY  ·  GLOW HOUSE",
    "style": {
-    "family": "Lora",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "right",
+    "family": "Prata",
+    "sizeRel": 0.065,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 10
-   }
-  },
-  {
-   "rect": [
-    0.58,
-    0.38,
-    0.42,
-    0.24
-   ],
-   "text": "{{groom}}",
-   "style": {
-    "family": "Lora",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 10
+    "letterSpacingPct": 50
    }
   }
  ],

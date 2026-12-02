@@ -5,6 +5,7 @@
  "aspect": 0.62,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "dòng thời gian"
  ],
  "texts": [
@@ -31,7 +32,7 @@
     0.8,
     0.04
    ],
-   "text": "{{date}}",
+   "text": "WEDDING DAY",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.018,
@@ -46,16 +47,95 @@
     0.2,
     0.2,
     0.74,
-    0.5
+    0.08333
    ],
-   "text": "07:30     Getting Ready\n10:00     Ancestral Rites\n11:00     Exchange of Rings\n16:30     Golden Hour\n19:15     First Dance\n22:00     Into the Night",
+   "text": "07:30     Getting Ready",
    "style": {
     "family": "Questrial",
     "sizeRel": 0.03,
     "color": "#FF3C3C3C",
     "align": "left",
-    "fitToBox": true,
-    "lineHeight": 2.4
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.28333,
+    0.74,
+    0.08333
+   ],
+   "text": "10:00     Ancestral Rites",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.36667,
+    0.74,
+    0.08333
+   ],
+   "text": "11:00     Exchange of Rings",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.45,
+    0.74,
+    0.08333
+   ],
+   "text": "16:30     Golden Hour",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.53333,
+    0.74,
+    0.08333
+   ],
+   "text": "19:15     First Dance",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.61667,
+    0.74,
+    0.08333
+   ],
+   "text": "22:00     Into the Night",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
    }
   },
   {
@@ -65,7 +145,7 @@
     0.8,
     0.04
    ],
-   "text": "Photographed by {{studio}}",
+   "text": "Photographed by NAMITALY",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.014,

@@ -1,43 +1,43 @@
 {
  "id": "text-132",
  "kind": "text",
- "name": "Chữ ký",
- "aspect": 3.0,
+ "name": "softly, slowly, us",
+ "aspect": 2.4,
  "tags": [
-  "chữ ký"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.68
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "softly, slowly, us",
    "style": {
     "family": "Ephesis",
-    "sizeRel": 0.5,
-    "color": "#FF3C3C3C",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
+    0.1,
     0.72,
-    1,
-    0.2
+    0.8,
+    0.14
    ],
-   "text": "{{date}}",
+   "text": "Namitaly  ·  Glow House",
    "style": {
-    "family": "Questrial",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Libre Bodoni",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 55
+    "letterSpacingPct": 8
    }
   }
  ],

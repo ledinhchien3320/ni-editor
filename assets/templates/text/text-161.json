@@ -1,24 +1,23 @@
 {
  "id": "text-161",
  "kind": "text",
- "name": "Forever (teaser)",
- "aspect": 0.75,
+ "name": "Chữ ký Namitaly",
+ "aspect": 4.0,
  "tags": [
-  "poster",
-  "teaser"
+  "Tối giản"
  ],
  "texts": [
   {
    "rect": [
-    0.08,
-    0.38,
-    0.84,
-    0.16
+    0,
+    0.02,
+    1,
+    0.62
    ],
-   "text": "Forever",
+   "text": "Namitaly",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.08,
+    "family": "Ms Madi",
+    "sizeRel": 0.46,
     "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
@@ -26,35 +25,23 @@
   },
   {
    "rect": [
-    0.08,
-    0.86,
-    0.84,
-    0.04
+    0.1,
+    0.7,
+    0.8,
+    0.2
    ],
-   "text": "{{date}}",
+   "text": "BRIDAL STUDIO",
    "style": {
-    "family": "Raleway",
-    "sizeRel": 0.02,
-    "color": "#FF8A8A8A",
+    "family": "Questrial",
+    "sizeRel": 0.1,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 70
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.42,
-    0.56,
-    0.16,
-    0.01
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

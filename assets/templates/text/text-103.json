@@ -1,62 +1,60 @@
 {
  "id": "text-103",
  "kind": "text",
- "name": "Dấu &",
- "aspect": 2.0,
+ "name": "OUR Love Story",
+ "aspect": 2.2,
  "tags": [
-  "tên"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
-    0.3,
-    0.0,
-    0.4,
-    1.0
+    0.2,
+    0.03,
+    0.6,
+    0.12
    ],
-   "text": "&",
+   "text": "OUR",
    "style": {
-    "family": "Spectral",
-    "sizeRel": 0.9,
-    "color": "#FFC8C8C8",
+    "family": "Montserrat",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 90
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.16,
+    1,
+    0.56
+   ],
+   "text": "Love Story",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.38,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.38,
-    0.42,
-    0.24
+    0.1,
+    0.76,
+    0.8,
+    0.12
    ],
-   "text": "{{bride}}",
+   "text": "NAMITALY BRIDAL",
    "style": {
-    "family": "Cormorant Upright",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "right",
+    "family": "Libre Bodoni",
+    "sizeRel": 0.065,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 10
-   }
-  },
-  {
-   "rect": [
-    0.58,
-    0.38,
-    0.42,
-    0.24
-   ],
-   "text": "{{groom}}",
-   "style": {
-    "family": "Cormorant Upright",
-    "sizeRel": 0.16,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 10
+    "letterSpacingPct": 50
    }
   }
  ],

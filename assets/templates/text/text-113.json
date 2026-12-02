@@ -1,77 +1,100 @@
 {
  "id": "text-113",
  "kind": "text",
- "name": "Soulmate",
- "aspect": 2.4,
+ "name": "Bìa tạp chí GLOW HOUSE",
+ "aspect": 0.75,
  "tags": [
-  "tạp chí"
+  "Tạp chí",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
-    0.0,
-    0.94,
-    0.45
+    0,
+    0.02,
+    1,
+    0.18
    ],
-   "text": "Soulmate",
+   "text": "GLOW HOUSE",
    "style": {
-    "family": "EB Garamond",
-    "sizeRel": 0.34,
-    "color": "#FF1E1E1E",
+    "family": "Playfair Display",
+    "sizeRel": 0.15,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 4
+   }
+  },
+  {
+   "rect": [
+    0,
+    0.205,
+    1,
+    0.04
+   ],
+   "text": "THE WEDDING ISSUE  ·  NO. 07",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.024,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.66,
+    0.62,
+    0.08
+   ],
+   "text": "Love, in every frame",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.058,
+    "color": "#FFFFFFFF",
     "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0.06,
-    0.52,
-    0.94,
-    0.2
+    0.04,
+    0.755,
+    0.62,
+    0.04
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "SPRING BRIDES  ·  NAMITALY EDIT",
    "style": {
-    "family": "Raleway",
-    "sizeRel": 0.1,
-    "color": "#FF3C3C3C",
+    "family": "Josefin Sans",
+    "sizeRel": 0.022,
+    "color": "#FFFFFFFF",
     "align": "left",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 30
+    "letterSpacingPct": 40
    }
   },
   {
    "rect": [
-    0.06,
-    0.74,
-    0.94,
-    0.2
+    0.44,
+    0.92,
+    0.52,
+    0.04
    ],
-   "text": "{{venue}} · {{date}}",
+   "text": "PHOTOGRAPHED AT GLOW HOUSE",
    "style": {
     "family": "Be Vietnam Pro",
-    "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
+    "sizeRel": 0.018,
+    "color": "#FFFFFFFF",
+    "align": "right",
     "fitToBox": true,
-    "letterSpacingPct": 20
+    "letterSpacingPct": 40
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-06",
-   "rect": [
-    0.0,
-    0.04,
-    0.012,
-    0.9
-   ],
-   "tint": "#FF1E1E1E",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

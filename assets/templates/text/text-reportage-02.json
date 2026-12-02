@@ -5,6 +5,7 @@
  "aspect": 2.6,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "giờ"
  ],
  "texts": [
@@ -67,7 +68,7 @@
     1,
     0.09
    ],
-   "text": "Photographed by {{studio}}",
+   "text": "Photographed by NAMITALY",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.055,

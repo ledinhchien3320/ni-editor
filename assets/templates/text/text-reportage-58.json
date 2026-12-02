@@ -5,6 +5,7 @@
  "aspect": 0.62,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "dòng thời gian"
  ],
  "texts": [
@@ -31,7 +32,7 @@
     0.8,
     0.04
    ],
-   "text": "{{date}}",
+   "text": "WEDDING DAY",
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.018,
@@ -46,16 +47,95 @@
     0.2,
     0.2,
     0.74,
-    0.5
+    0.08333
    ],
-   "text": "06:30     The Morning\n09:30     The Procession\n10:30     Tea Ceremony\n11:00     Exchange of Rings\n19:00     The Vows\n19:15     First Dance",
+   "text": "06:30     The Morning",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.03,
     "color": "#FF3C3C3C",
     "align": "left",
-    "fitToBox": true,
-    "lineHeight": 2.4
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.28333,
+    0.74,
+    0.08333
+   ],
+   "text": "09:30     The Procession",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.36667,
+    0.74,
+    0.08333
+   ],
+   "text": "10:30     Tea Ceremony",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.45,
+    0.74,
+    0.08333
+   ],
+   "text": "11:00     Exchange of Rings",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.53333,
+    0.74,
+    0.08333
+   ],
+   "text": "19:00     The Vows",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.61667,
+    0.74,
+    0.08333
+   ],
+   "text": "19:15     First Dance",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.03,
+    "color": "#FF3C3C3C",
+    "align": "left",
+    "fitToBox": true
    }
   },
   {
@@ -65,7 +145,7 @@
     0.8,
     0.04
    ],
-   "text": "{{studio}}  ·  {{set}}",
+   "text": "NAMITALY  ·  GLOW HOUSE",
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.014,

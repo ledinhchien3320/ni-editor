@@ -1,63 +1,60 @@
 {
  "id": "text-014",
  "kind": "text",
- "name": "The wedding of",
- "aspect": 2.6,
+ "name": "설레는 하루 (trái)",
+ "aspect": 2.0,
  "tags": [
-  "tạp chí"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
-    0.0,
-    0.0,
-    1,
-    0.16
+    0.04,
+    0.06,
+    0.9,
+    0.2
    ],
-   "text": "THE WEDDING OF",
+   "text": "설레는 하루",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.13,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.24,
+    0.96,
+    0.52
+   ],
+   "text": "a little forever",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.8,
+    0.9,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
    "style": {
     "family": "Raleway",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
     "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 60
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.2,
-    1,
-    0.5
-   ],
-   "text": "{{bride}} & {{groom}}",
-   "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.32,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 0,
-    "lineHeight": 1.05
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.78,
-    1,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 55
    }
   }
  ],

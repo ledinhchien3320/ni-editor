@@ -1,59 +1,60 @@
 {
  "id": "text-085",
  "kind": "text",
- "name": "囍",
- "aspect": 1.2,
+ "name": "Forever Love",
+ "aspect": 2.5,
  "tags": [
-  "Trung"
+  "Việt Nam"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.0,
+    0.02,
     1,
-    0.66
+    0.56
    ],
-   "text": "囍",
+   "text": "Forever Love",
    "style": {
-    "family": "Noto Serif SC",
-    "sizeRel": 0.6,
-    "color": "#FF1E1E1E",
+    "family": "Imperial Script",
+    "sizeRel": 0.4,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.68,
-    1,
-    0.12
+    0.1,
+    0.62,
+    0.8,
+    0.16
    ],
-   "text": "DOUBLE HAPPINESS",
+   "text": "GLOW HOUSE",
    "style": {
-    "family": "Be Vietnam Pro",
-    "sizeRel": 0.05,
-    "color": "#FF8A8A8A",
+    "family": "Cormorant",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 60
+    "letterSpacingPct": 45
    }
   },
   {
    "rect": [
-    0,
-    0.82,
-    1,
-    0.14
+    0.1,
+    0.8,
+    0.8,
+    0.1
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "WEDDING COLLECTION",
    "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.07,
-    "color": "#FF3C3C3C",
+    "family": "Questrial",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 55
    }
   }
  ],

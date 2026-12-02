@@ -1,61 +1,100 @@
 {
  "id": "text-120",
  "kind": "text",
- "name": "Khung chữ mảnh",
- "aspect": 3.33,
+ "name": "Bìa tạp chí GLOW HOUSE",
+ "aspect": 0.75,
  "tags": [
-  "khung"
+  "Tạp chí",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0.06,
-    0.18,
-    0.88,
-    0.4
+    0,
+    0.02,
+    1,
+    0.18
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "GLOW HOUSE",
    "style": {
-    "family": "Noto Serif Display",
-    "sizeRel": 0.22,
-    "color": "#FF1E1E1E",
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.15,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
     "uppercase": true,
-    "letterSpacingPct": 12
+    "letterSpacingPct": 4
    }
   },
   {
    "rect": [
-    0.06,
-    0.6,
-    0.88,
-    0.2
+    0,
+    0.205,
+    1,
+    0.04
    ],
-   "text": "{{date}}",
+   "text": "BRIDAL ISSUE  ·  VOL. 26",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.11,
-    "color": "#FF8A8A8A",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.024,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.66,
+    0.62,
+    0.08
+   ],
+   "text": "Two hearts, one story",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.058,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.755,
+    0.62,
+    0.04
+   ],
+   "text": "THE WEDDING EDIT  ·  NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.022,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  },
+  {
+   "rect": [
+    0.44,
+    0.92,
+    0.52,
+    0.04
+   ],
+   "text": "PHOTOGRAPHED AT GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.018,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 40
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "frame-11",
-   "rect": [
-    0,
-    0,
-    1,
-    1
-   ],
-   "tint": "#FF3C3C3C",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

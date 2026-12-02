@@ -1,60 +1,60 @@
 {
  "id": "text-072",
  "kind": "text",
- "name": "白首不相离",
- "aspect": 2.8,
+ "name": "爱你如初 (bìa)",
+ "aspect": 2.0,
  "tags": [
-  "Trung"
+  "Trung Quốc"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.0,
+    0.04,
     1,
-    0.48
+    0.46
    ],
-   "text": "白首不相离",
+   "text": "爱你如初",
    "style": {
     "family": "ZCOOL XiaoWei",
-    "sizeRel": 0.34,
-    "color": "#FF1E1E1E",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 12
+    "letterSpacingPct": 8
    }
   },
   {
    "rect": [
-    0,
-    0.56,
-    1,
+    0.1,
+    0.54,
+    0.8,
     0.16
    ],
-   "text": "Never apart, until our hair turns white",
+   "text": "a love letter in photos",
    "style": {
-    "family": "Libre Bodoni",
+    "family": "EB Garamond",
     "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.16
+    0.3,
+    0.76,
+    0.4,
+    0.12
    ],
-   "text": "{{date}}",
+   "text": "NAMITALY",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 80
    }
   }
  ],

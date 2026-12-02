@@ -1,43 +1,80 @@
 {
  "id": "text-127",
  "kind": "text",
- "name": "Chữ ký",
- "aspect": 3.0,
+ "name": "TOGETHER (poster phim)",
+ "aspect": 2.2,
  "tags": [
-  "chữ ký"
+  "Tạp chí",
+  "poster"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.68
+    0.05,
+    0.03,
+    0.9,
+    0.08
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "A NAMITALY FILM",
    "style": {
-    "family": "WindSong",
-    "sizeRel": 0.5,
-    "color": "#FF1E1E1E",
+    "family": "Josefin Sans",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 70
    }
   },
   {
    "rect": [
     0,
-    0.72,
+    0.15,
     1,
-    0.2
+    0.45
    ],
-   "text": "{{date}}",
+   "text": "TOGETHER",
    "style": {
-    "family": "Questrial",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Libre Bodoni",
+    "sizeRel": 0.32,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 55
+    "uppercase": true,
+    "letterSpacingPct": 14
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.62,
+    0.8,
+    0.13
+   ],
+   "text": "너와 나",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 25
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.8,
+    0.9,
+    0.12
+   ],
+   "text": "STARRING THE BRIDE AND THE GROOM  ·  SHOT AT GLOW HOUSE  ·  A STORY OF TWO",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.042,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 12
    }
   }
  ],

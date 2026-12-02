@@ -5,6 +5,7 @@
  "aspect": 4.0,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "tem ngày",
   "phim"
  ],
@@ -16,7 +17,7 @@
     0.86,
     0.42
    ],
-   "text": "{{date}}  10:00",
+   "text": "WEDDING DAY  10:00",
    "style": {
     "family": "Chakra Petch",
     "sizeRel": 0.3,
@@ -51,7 +52,7 @@
     0.86,
     0.13
    ],
-   "text": "Shot at {{set}}",
+   "text": "Shot at GLOW HOUSE",
    "style": {
     "family": "Questrial",
     "sizeRel": 0.09,

@@ -52,7 +52,10 @@ QImage renderTemplateThumb(const Template& t, QSize size, ImageProvider& prov, c
         const double pageW = 100.0, pageH = std::max(40.0, boxH + 20);
         d.settings.kind = DocKind::PhotoDecor;
         d.settings.pageSizeMm = QSizeF(pageW, pageH);
-        page.background.color = QColor(252, 252, 252);
+        // Most text decor is white for photos: preview light type on a warm photo-like tone, dark type on paper.
+        int light = 0;
+        for (const auto& x : t.texts) light += x.style.color.lightness() > 200 ? 1 : -1;
+        page.background.color = light > 0 ? QColor(0x8E, 0x84, 0x7B) : QColor(0xF3, 0xF0, 0xEB);
         page.elements = placeTextDecor(t, QRectF((pageW - boxW) / 2, (pageH - boxH) / 2, boxW, boxH), pageH);
         d.pages.append(page);
     } else {

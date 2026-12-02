@@ -1,77 +1,43 @@
 {
  "id": "text-137",
  "kind": "text",
- "name": "평생 함께 · 百年好合",
- "aspect": 2.2,
+ "name": "here's to us",
+ "aspect": 2.4,
  "tags": [
-  "Hàn",
-  "Trung"
+  "Viết tay"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    0.8,
-    0.4
+    0.02,
+    0.02,
+    0.96,
+    0.64
    ],
-   "text": "평생 함께",
+   "text": "here's to us",
    "style": {
-    "family": "Gowun Batang",
-    "sizeRel": 0.3,
-    "color": "#FF1E1E1E",
-    "align": "left",
+    "family": "Great Vibes",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.46,
+    0.1,
+    0.72,
     0.8,
-    0.2
+    0.14
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "— with love, Namitaly",
    "style": {
-    "family": "Playfair Display",
-    "sizeRel": 0.13,
-    "color": "#FF3C3C3C",
-    "align": "left",
-    "fitToBox": true
-   }
-  },
-  {
-   "rect": [
-    0,
-    0.7,
-    0.8,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Be Vietnam Pro",
+    "family": "Fraunces",
     "sizeRel": 0.08,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
-   }
-  },
-  {
-   "rect": [
-    0.82,
-    0.0,
-    0.18,
-    0.9
-   ],
-   "text": "百\n年\n好\n合",
-   "style": {
-    "family": "Noto Serif SC",
-    "sizeRel": 0.14,
-    "color": "#FF8E1E1E",
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.1
+    "letterSpacingPct": 8
    }
   }
  ],

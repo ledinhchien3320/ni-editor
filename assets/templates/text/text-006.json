@@ -1,63 +1,60 @@
 {
  "id": "text-006",
  "kind": "text",
- "name": "The wedding of",
+ "name": "my favorite person · 한",
  "aspect": 2.6,
  "tags": [
-  "tạp chí"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
+    0.04,
     0.0,
-    0.0,
-    1,
+    0.92,
+    0.6
+   ],
+   "text": "my favorite person",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.42,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.62,
+    0.8,
     0.16
    ],
-   "text": "THE WEDDING OF",
+   "text": "너의 곁에서",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.1,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 10
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.82,
+    0.8,
+    0.12
+   ],
+   "text": "NAMITALY  ·  PRE-WEDDING",
    "style": {
     "family": "Montserrat",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "left",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "center",
     "fitToBox": true,
     "letterSpacingPct": 60
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.2,
-    1,
-    0.5
-   ],
-   "text": "{{bride}} & {{groom}}",
-   "style": {
-    "family": "Noto Serif Display",
-    "sizeRel": 0.32,
-    "color": "#FF1E1E1E",
-    "align": "left",
-    "fitToBox": true,
-    "uppercase": false,
-    "letterSpacingPct": 0,
-    "lineHeight": 1.05
-   }
-  },
-  {
-   "rect": [
-    0.0,
-    0.78,
-    1,
-    0.16
-   ],
-   "text": "{{date}}",
-   "style": {
-    "family": "Raleway",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
-    "align": "left",
-    "fitToBox": true,
-    "letterSpacingPct": 45
    }
   }
  ],

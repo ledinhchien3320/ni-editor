@@ -5,6 +5,7 @@
  "aspect": 2.2,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "chương"
  ],
  "texts": [
@@ -48,7 +49,7 @@
     0.6,
     0.1
    ],
-   "text": "{{date}}  ·  21:30",
+   "text": "WEDDING DAY  ·  21:30",
    "style": {
     "family": "Josefin Sans",
     "sizeRel": 0.06,
@@ -65,7 +66,7 @@
     0.44,
     0.09
    ],
-   "text": "Shot at {{set}}",
+   "text": "Shot at GLOW HOUSE",
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.05,

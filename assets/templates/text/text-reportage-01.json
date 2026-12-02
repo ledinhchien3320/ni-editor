@@ -5,6 +5,7 @@
  "aspect": 2.6,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "giờ"
  ],
  "texts": [
@@ -67,7 +68,7 @@
     1,
     0.09
    ],
-   "text": "{{studio}}  ·  {{set}}",
+   "text": "NAMITALY  ·  GLOW HOUSE",
    "style": {
     "family": "Montserrat",
     "sizeRel": 0.055,

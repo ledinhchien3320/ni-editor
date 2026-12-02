@@ -5,6 +5,7 @@
  "aspect": 1.5,
  "tags": [
   "phóng sự",
+  "Phóng sự",
   "khung ngắm"
  ],
  "texts": [
@@ -33,7 +34,7 @@
     0.76,
     0.22
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "Our Wedding Day",
    "style": {
     "family": "Cormorant Upright",
     "sizeRel": 0.12,
@@ -66,7 +67,7 @@
     0.76,
     0.06
    ],
-   "text": "{{date}}  ·  06:30 - 22:00",
+   "text": "WEDDING DAY  ·  06:30 - 22:00",
    "style": {
     "family": "Questrial",
     "sizeRel": 0.035,
@@ -83,7 +84,7 @@
     0.76,
     0.05
    ],
-   "text": "A {{studio}} story",
+   "text": "A NAMITALY story",
    "style": {
     "family": "Questrial",
     "sizeRel": 0.03,

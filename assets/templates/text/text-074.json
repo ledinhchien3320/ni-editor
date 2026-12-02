@@ -1,62 +1,64 @@
 {
  "id": "text-074",
  "kind": "text",
- "name": "一生一世 (dọc)",
- "aspect": 0.5,
+ "name": "执子之手 与子偕老 (bìa)",
+ "aspect": 2.0,
  "tags": [
-  "Trung",
-  "dọc"
+  "Trung Quốc"
  ],
  "texts": [
   {
    "rect": [
-    0.2,
-    0.0,
-    0.6,
-    0.84
+    0,
+    0.04,
+    1,
+    0.46
    ],
-   "text": "一\n生\n一\n世",
+   "text": "执子之手 与子偕老",
    "style": {
-    "family": "ZCOOL XiaoWei",
-    "sizeRel": 0.1,
-    "color": "#FF1E1E1E",
+    "family": "Noto Serif SC",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "lineHeight": 1.25
+    "letterSpacingPct": 8
    }
   },
   {
    "rect": [
-    0.0,
-    0.9,
-    1.0,
-    0.08
+    0.1,
+    0.54,
+    0.8,
+    0.16
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "two hearts, one story",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.03,
-    "color": "#FF8A8A8A",
+    "family": "Lora",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.76,
+    0.4,
+    0.12
+   ],
+   "text": "NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
     "align": "center",
     "fitToBox": true,
-    "uppercase": true,
-    "letterSpacingPct": 30
+    "letterSpacingPct": 80
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.35,
-    0.86,
-    0.3,
-    0.02
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

@@ -1,59 +1,62 @@
 {
  "id": "text-052",
  "kind": "text",
- "name": "우리의 날",
- "aspect": 2.6,
+ "name": "LOVE DIARY · 中",
+ "aspect": 2.4,
  "tags": [
-  "Hàn"
+  "Trung Quốc"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.0,
+    0.04,
     1,
-    0.5
+    0.42
    ],
-   "text": "우리의 날",
+   "text": "LOVE DIARY",
    "style": {
-    "family": "Gowun Dodum",
-    "sizeRel": 0.36,
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.32,
     "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 16
    }
   },
   {
    "rect": [
-    0,
-    0.56,
-    1,
+    0.1,
+    0.5,
+    0.8,
     0.18
    ],
-   "text": "OUR DAY",
+   "text": "幸福的模样",
    "style": {
-    "family": "Raleway",
-    "sizeRel": 0.09,
-    "color": "#FF8A8A8A",
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 45
+    "letterSpacingPct": 30
    }
   },
   {
    "rect": [
-    0,
-    0.78,
-    1,
-    0.18
+    0.1,
+    0.74,
+    0.8,
+    0.12
    ],
-   "text": "{{bride}} & {{groom}}",
+   "text": "NAMITALY BRIDAL",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.11,
-    "color": "#FF3C3C3C",
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
     "align": "center",
-    "fitToBox": true
+    "fitToBox": true,
+    "letterSpacingPct": 50
    }
   }
  ],

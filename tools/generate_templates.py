@@ -104,7 +104,9 @@ def deco_rect_centered(svg, cx, cy, w, page_aspect=1.0):
 
 # --------------------------------------------------------------------------- text decor (≥120)
 def text_templates():
-    en, zh, ko = PHRASES["en"], PHRASES["zh"], PHRASES["ko"]
+    """Text decor for photos, rebuilt Dec 2026 after the studio tried v0.1: styles of Korean, Chinese and Vietnamese
+    wedding studios (Xiaohongshu / Pinterest / Instagram), own wording, no couple names or dates, studio = NAMITALY,
+    big brand text = GLOW HOUSE. Every line is its own part (the parts are grouped when inserted)."""
     n = 0
 
     def tid():
@@ -112,251 +114,185 @@ def text_templates():
         n += 1
         return f"text-{n:03d}"
 
-    def emit_text(name, aspect, texts, decorations=(), tags=()):
-        emit({"id": tid(), "kind": "text", "name": name, "aspect": aspect, "tags": list(tags), "texts": texts, "decorations": list(decorations)})
+    def emit_text(name, aspect, texts, decorations=(), style="", tags=()):
+        emit({"id": tid(), "kind": "text", "name": name, "aspect": aspect, "tags": [style] + list(tags), "texts": texts,
+              "decorations": list(decorations)})
 
-    names = "{{bride}} & {{groom}}"
-    # R1 magazine stack: tiny spaced label, names, tiny date
-    for i in range(14):
-        align = ["center", "left"][i % 2]
-        x = 0.0
-        emit_text("The wedding of", 2.6, [
-            txt([x, 0.0, 1, 0.16], "THE WEDDING OF", SANS[i % len(SANS)], 0.09, GREY, align=align, letterSpacingPct=60),
-            txt([x, 0.2, 1, 0.5], "{{bride}} &\n{{groom}}" if i % 3 == 0 else names, SERIF[i % len(SERIF)], 0.32, INK, align=align,
-                uppercase=i % 3 == 0, letterSpacingPct=8 if i % 3 == 0 else 0, lineHeight=1.05),
-            txt([x, 0.78, 1, 0.16], "{{date}}", SANS[(i + 3) % len(SANS)], 0.09, GREY, align=align, letterSpacingPct=45)], tags=["tạp chí"])
-    # R2 lowercase serif phrase + hairline + date
-    for i, p in enumerate(en[:14]):
-        emit_text(p, 3.0, [
-            txt([0, 0.0, 1, 0.55], p.lower(), SERIF[(i + 2) % len(SERIF)], 0.42, INK),
-            txt([0, 0.72, 1, 0.2], "{{date}}", SANS[i % len(SANS)], 0.1, GREY, letterSpacingPct=50)],
-            [deco("line-03", [0.42, 0.6, 0.16, 0.05], LIGHT)], ["tối giản"])
-    # R3 condensed magazine title + small caption
-    for i, p in enumerate(["FOREVER", "ALWAYS", "WEDDING", "TOGETHER", "LOVERS", "SOULMATE", "PROMISE", "ENDLESS", "DAY ONE", "OUR DAY", "I DO", "STILL US"]):
-        emit_text(p.title(), 2.4, [
-            txt([0, 0.0, 1, 0.72], p, CONDENSED[i % len(CONDENSED)], 0.68, INK if i % 2 == 0 else CHARCOAL, letterSpacingPct=4),
-            txt([0, 0.78, 1, 0.18], names, SANS[i % len(SANS)], 0.1, GREY, uppercase=True, letterSpacingPct=40)], tags=["tạp chí", "chữ lớn"])
-    # R4 film date stamp
-    for i in range(8):
-        texts = [txt([0, 0.1, 1, 0.8], "{{date}}", STAMP[0], 0.55, STAMP_ORANGE, letterSpacingPct=10, align=["right", "left"][i % 2])]
-        if i % 2 == 1:
-            texts = [txt([0, 0.0, 1, 0.6], "{{date}}", STAMP[0], 0.5, STAMP_ORANGE, letterSpacingPct=10),
-                     txt([0, 0.66, 1, 0.3], ["FILM 400", "KODAK 200", "PORTRA", "35MM"][i // 2], STAMP[0], 0.2, STAMP_ORANGE, letterSpacingPct=30)]
-        emit_text("Tem ngày kiểu phim", 3.2, texts, tags=["phim"])
-    # R5 Korean accent + English
-    for i, (k, e) in enumerate(ko):
-        emit_text(k, 2.6, [
-            txt([0, 0.0, 1, 0.5], k, KR[i % len(KR)], 0.36, INK),
-            txt([0, 0.56, 1, 0.18], e.upper(), SANS[i % len(SANS)], 0.09, GREY, letterSpacingPct=45),
-            txt([0, 0.78, 1, 0.18], names, SERIF[i % len(SERIF)], 0.11, CHARCOAL)], tags=["Hàn"])
-    # R6 Chinese accent + English
-    for i, (c, e) in enumerate(zh):
-        emit_text(c, 2.8, [
-            txt([0, 0.0, 1, 0.48], c, ZH[i % len(ZH)], 0.34, INK, letterSpacingPct=12),
-            txt([0, 0.56, 1, 0.16], e, SERIF[(i + 1) % len(SERIF)], 0.1, GREY),
-            txt([0, 0.78, 1, 0.16], "{{date}}", SANS[i % len(SANS)], 0.08, GREY, letterSpacingPct=50)], tags=["Trung"])
-    # R7 vertical Chinese with rotated English caption
-    for i, (c, e) in enumerate([z for z in zh if len(z[0].replace(" ", "")) <= 6][:8]):
-        chars = "\n".join(ch for ch in c if ch != " ")
-        emit_text(c + " (dọc)", 0.5, [
-            txt([0.2, 0.0, 0.6, 0.84], chars, ZH[i % len(ZH)], 0.1, INK, lineHeight=1.25),
-            txt([0.0, 0.9, 1.0, 0.08], names, SANS[i % len(SANS)], 0.03, GREY, uppercase=True, letterSpacingPct=30)],
-            [deco("line-03", [0.35, 0.86, 0.3, 0.02], LIGHT)], ["Trung", "dọc"])
-    # R8 囍 double happiness
-    for i in range(6):
-        emit_text("囍", 1.2, [
-            txt([0, 0.0, 1, 0.66], "囍", ZH[0], 0.6, INK if i % 2 == 0 else "#FF8E1E1E"),
-            txt([0, 0.68, 1, 0.12], "DOUBLE HAPPINESS", SANS[i % len(SANS)], 0.05, GREY, letterSpacingPct=60),
-            txt([0, 0.82, 1, 0.14], names, SERIF[i % len(SERIF)], 0.07, CHARCOAL)], tags=["Trung"])
-    # R9 two-column caption with hairline
-    for i in range(10):
-        left = ["Vol.01", "No.01", "Chapter 1", "Since today", "Issue 01"][i % 5]
-        emit_text("Chú thích hai cột", 5.0, [
-            txt([0, 0.05, 0.3, 0.6], left, SERIF[i % len(SERIF)], 0.4, INK, align="left"),
-            txt([0.38, 0.05, 0.62, 0.6], "{{bride}} × {{groom}}", SANS[i % len(SANS)], 0.22, CHARCOAL, align="right", letterSpacingPct=20, uppercase=True),
-            txt([0.38, 0.7, 0.62, 0.25], "{{date}}", SANS[(i + 2) % len(SANS)], 0.16, GREY, align="right", letterSpacingPct=40)],
-            [deco("line-01", [0, 0.66, 1, 0.05], LIGHT)], ["tạp chí"])
-    # R10 big thin ampersand
-    for i in range(8):
-        emit_text("Dấu &", 2.0, [
-            txt([0.3, 0.0, 0.4, 1.0], "&", SERIF[i % len(SERIF)], 0.9, LIGHT if i % 2 == 0 else GREY),
-            txt([0, 0.38, 0.42, 0.24], "{{bride}}", SERIF[(i + 1) % len(SERIF)], 0.16, INK, align="right", uppercase=i % 2 == 1, letterSpacingPct=10),
-            txt([0.58, 0.38, 0.42, 0.24], "{{groom}}", SERIF[(i + 1) % len(SERIF)], 0.16, INK, align="left", uppercase=i % 2 == 1, letterSpacingPct=10)], tags=["tên"])
-    # R11 left editorial block with vertical hairline
-    for i, p in enumerate(en[14:24]):
-        emit_text(p, 2.4, [
-            txt([0.06, 0.0, 0.94, 0.45], p, SERIF[(i + 3) % len(SERIF)], 0.34, INK, align="left"),
-            txt([0.06, 0.52, 0.94, 0.2], names, SANS[i % len(SANS)], 0.1, CHARCOAL, align="left", uppercase=True, letterSpacingPct=30),
-            txt([0.06, 0.74, 0.94, 0.2], "{{venue}} · {{date}}", SANS[(i + 1) % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=20)],
-            [deco("line-06", [0.0, 0.04, 0.012, 0.9], INK)], ["tạp chí"])
-    # R12 thin frame with spaced names
-    for i in range(10):
-        frame = ["frame-09", "frame-11"][i % 2]
-        emit_text("Khung chữ mảnh", 3.33, [
-            txt([0.06, 0.18, 0.88, 0.4], names, SERIF[i % len(SERIF)], 0.22, INK, uppercase=True, letterSpacingPct=12),
-            txt([0.06, 0.6, 0.88, 0.2], "{{date}}", SANS[i % len(SANS)], 0.11, GREY, letterSpacingPct=50)],
-            [deco(frame, [0, 0, 1, 1], CHARCOAL)], ["khung"])
-    # R13 light signature script
-    for i in range(8):
-        emit_text("Chữ ký", 3.0, [
-            txt([0, 0.0, 1, 0.68], names, SCRIPT[i % len(SCRIPT)], 0.5, INK if i % 2 == 0 else CHARCOAL),
-            txt([0, 0.72, 1, 0.2], "{{date}}", SANS[i % len(SANS)], 0.1, GREY, letterSpacingPct=55)], tags=["chữ ký"])
-    # R14 mixed: Korean title, English names, Chinese stamp
-    for i in range(8):
-        k = ko[i % len(ko)][0]
-        c = zh[i % len(zh)][0].split(" ")[0][:4]
-        emit_text(k + " · " + c, 2.2, [
-            txt([0, 0.0, 0.8, 0.4], k, KR[i % len(KR)], 0.3, INK, align="left"),
-            txt([0, 0.46, 0.8, 0.2], names, SERIF[i % len(SERIF)], 0.13, CHARCOAL, align="left"),
-            txt([0, 0.7, 0.8, 0.16], "{{date}}", SANS[i % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=45),
-            txt([0.82, 0.0, 0.18, 0.9], "\n".join(c), ZH[i % len(ZH)], 0.14, "#FF8E1E1E", lineHeight=1.1)], tags=["Hàn", "Trung"])
+    THIN = pick(["WindSong", "Ephesis", "Ms Madi", "The Nautigal", "Hurricane", "Corinthia"])
+    ROMAN = pick(["Great Vibes", "Allura", "Alex Brush", "Pinyon Script", "Imperial Script", "Birthstone", "Meow Script", "Dancing Script"])
+    DIDOT = pick(["Playfair Display", "Libre Bodoni", "Prata", "Cormorant Garamond", "Cormorant", "EB Garamond", "Fraunces", "Lora"])
+    CAPS = pick(["Montserrat", "Josefin Sans", "Be Vietnam Pro", "Raleway", "Urbanist", "Questrial"])
+    BIG = pick(["Oswald", "Big Shoulders Display"])
 
-    zq, zm, km, ep = PHRASES["zh_quotes"], PHRASES["zh_mood"], PHRASES["ko_mood"], PHRASES["en_photo"]
-    # P1 one-sheet movie poster: cast line, big title, tagline, release line, billing block
-    for i, title in enumerate(ep[:12]):
-        cjk = (zm[i % len(zm)][0], ZH[i % len(ZH)]) if i % 2 == 0 else (km[i % len(km)][0], KR[i % len(KR)])
-        emit_text(title, 0.72, [
-            txt([0.06, 0.03, 0.88, 0.05], "{{bride}}      {{groom}}", SANS[i % len(SANS)], 0.022, CHARCOAL, uppercase=True, letterSpacingPct=45),
-            txt([0.06, 0.3, 0.88, 0.22], title.upper() if i % 3 else title, (CONDENSED + SERIF)[i % (len(CONDENSED) + len(SERIF))], 0.1, INK, letterSpacingPct=6),
-            txt([0.06, 0.53, 0.88, 0.07], cjk[0], cjk[1], 0.035, GREY, letterSpacingPct=25),
-            txt([0.06, 0.76, 0.88, 0.04], ["COMING SOON", "IN THEATERS {{date}}", "NOW SHOWING", "PREMIERE {{date}}"][i % 4], SANS[(i + 1) % len(SANS)], 0.02, INK, uppercase=True, letterSpacingPct=55),
-            txt([0.1, 0.83, 0.8, 0.09], "STARRING {{bride}} AND {{groom}}  ·  PHOTOGRAPHY BY LOVE  ·  "
-                "MUSIC BY THE WIND  ·  DIRECTED BY FATE  ·  {{venue}}  ·  {{date}}", CONDENSED[i % len(CONDENSED)], 0.014, GREY, uppercase=True, lineHeight=1.3),
-            brand([0.1, 0.93, 0.8, 0.03], 0.012, line="A {{studio}} film  ·  {{set}}")],
-            tags=["poster", "phim"])
-    # P2 teaser poster: title + date only
-    for i, title in enumerate(ep[12:20] + ["Forever", "Us"]):
-        emit_text(title + " (teaser)", 0.75, [
-            txt([0.08, 0.38, 0.84, 0.16], title, SERIF[(i + 4) % len(SERIF)], 0.08, INK),
-            txt([0.08, 0.86, 0.84, 0.04], "{{date}}", SANS[i % len(SANS)], 0.02, GREY, letterSpacingPct=70)],
-            [deco("line-03", [0.42, 0.56, 0.16, 0.01], LIGHT)], ["poster", "teaser"])
-    # P3 photo exhibition poster (Swiss grid): big number, info grid, vertical CJK title
-    for i in range(10):
-        zt = zm[(i + 3) % len(zm)]
-        emit_text("Triển lãm ảnh", 0.72, [
-            txt([0.06, 0.02, 0.6, 0.3], ["26", "01", "N°7", "35", "400"][i % 5], CONDENSED[i % len(CONDENSED)], 0.26, INK, align="left"),
-            txt([0.06, 0.62, 0.55, 0.05], "PHOTOGRAPHY EXHIBITION", SANS[i % len(SANS)], 0.018, INK, align="left", letterSpacingPct=35),
-            txt([0.06, 0.68, 0.55, 0.05], zt[1].upper(), SANS[(i + 2) % len(SANS)], 0.016, GREY, align="left", letterSpacingPct=25),
-            txt([0.06, 0.8, 0.55, 0.14], "{{bride}} & {{groom}}\n{{venue}}\n{{date}}", SANS[(i + 4) % len(SANS)], 0.017, CHARCOAL, align="left", lineHeight=1.6),
-            txt([0.78, 0.36, 0.16, 0.6], "\n".join(zt[0]), ZH[i % len(ZH)], 0.05, INK, lineHeight=1.15),
-            brand([0.06, 0.95, 0.55, 0.03], 0.012, i, align="left", line="{{studio}}  ·  {{set}}")],
-            [deco("line-01", [0.06, 0.6, 0.55, 0.01], INK)], ["poster", "triển lãm", "Trung"])
-    # P4 photo diary: EN title, CJK subtitle, exif line, frame counter
+    def col(i):  # most decor sits on photos: white first, then ink for light backgrounds
+        return INK if i % 3 == 2 else WHITE
+
+    NAMI = ["NAMITALY STUDIO", "PHOTOGRAPHY BY NAMITALY", "NAMITALY  ·  WEDDING SNAP", "A LOVE STORY BY NAMITALY",
+            "NAMITALY BRIDAL", "NAMITALY  ·  PRE-WEDDING", "MADE WITH LOVE AT NAMITALY", "NAMITALY  ·  COLLECTION 07"]
+    KO_SCRIPT = ["our moment", "you & me", "always us", "sweet days", "with love", "my favorite person", "a little forever",
+                 "hold my hand", "softly yours", "just us two", "today & always", "in your arms"]
+    KO_LINE = ["우리의 봄날", "너와 나", "오늘부터 우리", "영원히 함께", "설레는 하루", "너의 곁에서", "함께라서 행복해", "소중한 순간",
+               "우리의 이야기", "반짝이는 날", "늘 지금처럼", "첫눈처럼 너에게"]
+    ZH_LINE = ["我们的婚纱照", "余生请多指教", "一生一世", "爱你如初", "遇见你很幸运", "执子之手 与子偕老", "白首不分离", "甜蜜时光",
+               "往后余生 都是你", "岁月静好", "我们结婚啦", "幸福的模样"]
+    ZH_SHORT = ["一生一世", "爱你如初", "甜蜜时光", "岁月静好", "白首不分离", "幸福的模样", "执子之手", "我们结婚啦"]
+
+    # ---------------------------------------------------------------- Hàn Quốc: thin handwriting, airy, Korean line
     for i in range(12):
-        ko_or_zh = km[i % len(km)] if i % 2 == 0 else zm[i % len(zm)]
-        font = KR[i % len(KR)] if i % 2 == 0 else ZH[i % len(ZH)]
-        emit_text("Nhật ký ảnh", 2.4, [
-            txt([0, 0.0, 0.7, 0.36], ["A Photo Diary", "Light & Shadow", "Shot on Film", "Frame by Frame", "Slow Days", "Soft Light"][i % 6], SERIF[i % len(SERIF)], 0.28, INK, align="left"),
-            txt([0, 0.4, 0.7, 0.22], ko_or_zh[0], font, 0.15, CHARCOAL, align="left", letterSpacingPct=10),
-            txt([0, 0.76, 0.7, 0.16], ["f/1.8  ·  1/250s  ·  ISO 200", "35MM  ·  F/2.0  ·  1/125", "ISO 400  ·  f/2.8  ·  1/500s"][i % 3], SANS[i % len(SANS)], 0.08, GREY, align="left", letterSpacingPct=20),
-            txt([0.72, 0.0, 0.28, 0.2], f"No.{i + 1:02d}", SANS[(i + 1) % len(SANS)], 0.1, GREY, align="right", letterSpacingPct=20),
-            txt([0.72, 0.76, 0.28, 0.16], "{{date}}", STAMP[0], 0.1, STAMP_ORANGE, align="right")],
-            [deco("line-01", [0, 0.68, 1, 0.02], LIGHT)], ["nhật ký ảnh", "Hàn" if i % 2 == 0 else "Trung"])
-    # P5 classical Chinese quote card: quote, translation, author
-    for i, (zh_q, en_q, author) in enumerate(zq):
-        vertical = i % 3 == 2 and len(zh_q.replace(" ", "")) <= 8
-        if vertical:
-            emit_text(zh_q, 0.6, [
-                txt([0.3, 0.02, 0.4, 0.78], "\n".join(c for c in zh_q if c != " "), ZH[i % len(ZH)], 0.08, INK, lineHeight=1.2),
-                txt([0.05, 0.84, 0.9, 0.06], en_q, SERIF[i % len(SERIF)], 0.025, GREY),
-                txt([0.05, 0.92, 0.9, 0.05], "— " + author, ZH[0], 0.02, GREY)], tags=["trích dẫn", "Trung"])
-        else:
-            emit_text(zh_q, 2.4, [
-                txt([0, 0.04, 1, 0.42], zh_q.replace(" ", "，"), ZH[i % len(ZH)], 0.17, INK, letterSpacingPct=8),
-                txt([0.08, 0.52, 0.84, 0.2], en_q, SERIF[(i + 2) % len(SERIF)], 0.075, GREY),
-                txt([0, 0.78, 1, 0.14], "— " + author, ZH[0], 0.065, GREY)], tags=["trích dẫn", "Trung"])
-    # P6 Korean mood card, asymmetric left with hairline
-    for i, (k, e) in enumerate(km):
-        emit_text(k, 2.6, [
-            txt([0.08, 0.06, 0.9, 0.4], k, KR[i % len(KR)], 0.28, INK, align="left"),
-            txt([0.08, 0.5, 0.9, 0.18], e, SERIF[i % len(SERIF)], 0.11, GREY, align="left"),
-            txt([0.08, 0.76, 0.9, 0.16], "{{bride}} & {{groom}} · {{date}}", SANS[i % len(SANS)], 0.075, GREY, align="left", letterSpacingPct=20)],
-            [deco("line-06", [0.0, 0.08, 0.012, 0.82], INK)], ["trích dẫn", "Hàn", "cảm xúc"])
-    # P7 Chinese mood stamp: big 2-4 char mood + small English
-    for i, (z, e) in enumerate(zm):
-        emit_text(z, 1.8, [
-            txt([0, 0.04, 1, 0.56], z, ZH[i % len(ZH)], 0.42, INK, letterSpacingPct=15),
-            txt([0, 0.66, 1, 0.14], e.upper(), SANS[i % len(SANS)], 0.06, GREY, letterSpacingPct=45),
-            txt([0, 0.82, 1, 0.12], "{{date}}", SANS[(i + 3) % len(SANS)], 0.05, LIGHT, letterSpacingPct=50)], tags=["Trung", "cảm xúc"])
-    # P8 roll / frame film label
-    for i in range(6):
-        emit_text("Nhãn cuộn phim", 3.6, [
-            txt([0, 0.05, 0.5, 0.4], f"ROLL {i + 1:02d}", STAMP[0], 0.3, STAMP_ORANGE if i % 2 == 0 else CHARCOAL, align="left", letterSpacingPct=15),
-            txt([0.5, 0.05, 0.5, 0.4], f"FRAME {(i * 7) % 36 + 1:02d}", STAMP[0], 0.3, STAMP_ORANGE if i % 2 == 0 else CHARCOAL, align="right", letterSpacingPct=15),
-            txt([0, 0.6, 1, 0.3], ["COLOR NEGATIVE 400  ·  35MM", "BLACK & WHITE  ·  ISO 100", "SHOT ON FILM  ·  DEVELOPED WITH LOVE"][i % 3], SANS[i % len(SANS)], 0.14, GREY, letterSpacingPct=35)],
-            tags=["nhật ký ảnh", "phim"])
-
-    # ===== refined minimal set: small type, generous space, hairlines, studio signature
-    T = ["tối giản", "thương hiệu"]
-    # M1 museum wall label: title, CJK line, date/venue, signature
-    labels = list(zip(ep[:10], [km[i % len(km)] if i % 2 else zm[i % len(zm)] for i in range(10)]))
-    for i, (title, (cjk, _)) in enumerate(labels):
-        font = KR[i % len(KR)] if i % 2 else ZH[i % len(ZH)]
-        emit_text(title + " (nhãn triển lãm)", 1.8, [
-            txt([0.08, 0.1, 0.84, 0.2], title, SERIF[i % len(SERIF)], 0.16, INK, align="left"),
-            txt([0.08, 0.33, 0.84, 0.12], cjk, font, 0.08, CHARCOAL, align="left", letterSpacingPct=12),
-            txt([0.08, 0.5, 0.84, 0.1], "{{date}}  ·  {{venue}}", SANS[i % len(SANS)], 0.055, GREY, align="left", letterSpacingPct=20),
-            brand([0.08, 0.8, 0.84, 0.08], 0.05, i, align="left")],
-            [deco("line-01", [0.08, 0.7, 0.2, 0.01], LIGHT)], T + ["nhãn"])
-    # M2 whisper: one lowercase line, tiny signature far below
-    for i, p in enumerate(en[24:34] if len(en) >= 34 else en[:10]):
-        emit_text(p + " (thì thầm)", 4.0, [
-            txt([0.1, 0.12, 0.8, 0.4], p.lower(), SERIF[(i + 1) % len(SERIF)], 0.26, INK),
-            brand([0.1, 0.78, 0.8, 0.12], 0.08, i + 1)], tags=T)
-    # M3 index line: No. / names / date with signature underneath
-    for i in range(8):
-        emit_text("Dòng chỉ mục", 5.0, [
-            txt([0.0, 0.1, 0.18, 0.4], f"No.{i + 1:02d}", SANS[i % len(SANS)], 0.2, GREY, align="left", letterSpacingPct=20),
-            txt([0.2, 0.04, 0.6, 0.5], "{{bride}} & {{groom}}", SERIF[i % len(SERIF)], 0.3, INK),
-            txt([0.82, 0.1, 0.18, 0.4], "{{date}}", SANS[(i + 1) % len(SANS)], 0.2, GREY, align="right", letterSpacingPct=20),
-            brand([0.2, 0.75, 0.6, 0.18], 0.12, i + 2)],
-            [deco("line-01", [0.0, 0.62, 1.0, 0.03], LIGHT)], T + ["tạp chí"])
-    # M4 stacked hairline: tiny label / CJK / tiny signature
+        emit_text(KO_SCRIPT[i] + " · 한", 2.6, [
+            txt([0.04, 0.0, 0.92, 0.6], KO_SCRIPT[i], THIN[i % len(THIN)], 0.42, col(i)),
+            txt([0.1, 0.62, 0.8, 0.16], KO_LINE[i], KR[i % len(KR)], 0.1, col(i), letterSpacingPct=10),
+            txt([0.1, 0.82, 0.8, 0.12], NAMI[i % len(NAMI)], CAPS[i % len(CAPS)], 0.06, col(i), letterSpacingPct=60)], style="Hàn Quốc")
     for i in range(10):
-        cjk, en_t = (zm[(i + 5) % len(zm)] if i % 2 == 0 else km[(i + 5) % len(km)])
-        font = ZH[i % len(ZH)] if i % 2 == 0 else KR[i % len(KR)]
-        emit_text(cjk + " (tối giản)", 2.0, [
-            txt([0.1, 0.06, 0.8, 0.1], en_t.upper(), SANS[i % len(SANS)], 0.06, GREY, letterSpacingPct=60),
-            txt([0.1, 0.26, 0.8, 0.34], cjk, font, 0.2, INK, letterSpacingPct=20),
-            brand([0.1, 0.82, 0.8, 0.1], 0.055, i + 3)],
-            [deco("line-01", [0.44, 0.2, 0.12, 0.01], LIGHT), deco("line-01", [0.44, 0.72, 0.12, 0.01], LIGHT)], T + ["Trung" if i % 2 == 0 else "Hàn"])
-    # M5 corner signature: names left, signature right, hairline between
+        emit_text(KO_LINE[(i + 3) % 12] + " (trái)", 2.0, [
+            txt([0.04, 0.06, 0.9, 0.2], KO_LINE[(i + 3) % 12], KR[(i + 1) % len(KR)], 0.13, col(i), align="left", letterSpacingPct=8),
+            txt([0.02, 0.24, 0.96, 0.52], KO_SCRIPT[(i + 5) % 12], THIN[(i + 2) % len(THIN)], 0.36, col(i), align="left"),
+            txt([0.04, 0.8, 0.9, 0.1], ["WEDDING SNAP  —  NAMITALY", "NAMITALY STUDIO", "GLOW HOUSE  ·  NAMITALY"][i % 3],
+                CAPS[(i + 2) % len(CAPS)], 0.055, col(i), align="left", letterSpacingPct=55)], style="Hàn Quốc")
+    for i in range(10):
+        emit_text(KO_LINE[(i + 6) % 12] + " (chữ Hàn lớn)", 3.2, [
+            txt([0, 0.02, 1, 0.46], KO_LINE[(i + 6) % 12], KR[i % len(KR)], 0.32, col(i), letterSpacingPct=6),
+            txt([0.1, 0.46, 0.8, 0.36], KO_SCRIPT[(i + 1) % 12], THIN[(i + 3) % len(THIN)], 0.27, col(i)),
+            txt([0.2, 0.84, 0.6, 0.12], "NAMITALY  ·  GLOW HOUSE", CAPS[i % len(CAPS)], 0.07, col(i), letterSpacingPct=60)], style="Hàn Quốc")
     for i in range(8):
-        emit_text("Chữ ký góc", 6.0, [
-            txt([0.0, 0.15, 0.48, 0.6], "{{bride}} & {{groom}}" if i % 2 else "{{brideInitial}} & {{groomInitial}}  —  {{date}}",
-                SERIF[(i + 2) % len(SERIF)], 0.36, INK, align="left"),
-            brand([0.55, 0.36, 0.45, 0.22], 0.11, i + 4, align="right", line=SHORT_BRAND[i % len(SHORT_BRAND)])],
-            [deco("line-01", [0.5, 0.45, 0.04, 0.03], LIGHT)], T)
-    # M6 date first: light large date, tiny names and signature
+        emit_text("Poster Hàn · " + KO_SCRIPT[(i + 7) % 12], 1.6, [
+            txt([0.1, 0.03, 0.8, 0.08], "A WEDDING SNAP BY NAMITALY", CAPS[(i + 1) % len(CAPS)], 0.04, col(i), letterSpacingPct=60),
+            txt([0.02, 0.15, 0.96, 0.5], KO_SCRIPT[(i + 7) % 12], THIN[(i + 4) % len(THIN)], 0.34, col(i)),
+            txt([0.1, 0.68, 0.8, 0.1], KO_LINE[(i + 9) % 12], KR[(i + 2) % len(KR)], 0.065, col(i), letterSpacingPct=12),
+            txt([0.1, 0.84, 0.8, 0.08], ["SPRING  ·  SUMMER  ·  AUTUMN  ·  WINTER", "GLOW HOUSE SEASON", "SEOUL MOOD  ·  GLOW HOUSE",
+                                         "SHOT AT GLOW HOUSE"][i % 4], CAPS[(i + 3) % len(CAPS)], 0.04, col(i), letterSpacingPct=50)],
+            style="Hàn Quốc", tags=["poster"])
+
+    # ---------------------------------------------------------------- Trung Quốc: serif caps titles, Chinese lines, layering
+    C_TITLES = ["LOVE STORY", "FOREVER", "OUR WEDDING", "TRUE LOVE", "GLOW HOUSE", "TOGETHER", "MY LOVE", "GLOW HOUSE",
+                "SWEET HEART", "THE ONE", "GLOW HOUSE", "LOVE DIARY"]
+    for i in range(12):
+        emit_text(C_TITLES[i] + " · 中", 2.4, [
+            txt([0, 0.04, 1, 0.42], C_TITLES[i], DIDOT[i % len(DIDOT)], 0.32, col(i), uppercase=True, letterSpacingPct=16),
+            txt([0.1, 0.5, 0.8, 0.18], ZH_LINE[i], ZH[i % len(ZH)], 0.12, col(i), letterSpacingPct=30),
+            txt([0.1, 0.74, 0.8, 0.12], NAMI[(i + 1) % len(NAMI)], CAPS[i % len(CAPS)], 0.06, col(i), letterSpacingPct=50)],
+            style="Trung Quốc")
+    C_BOLD = ["FOREVER", "AMOUR", "SWEET", "LOVE", "BLISS", "DESTINY", "ROMANCE", "YOURS", "HONEY", "ALWAYS"]
+    C_OVER = ["always", "with you", "my dear", "you & me", "so in love", "meant to be", "by your side", "only you", "sweet life", "for keeps"]
+    for i in range(10):
+        emit_text(C_BOLD[i] + " (chồng chữ)", 2.2, [
+            txt([0, 0.06, 1, 0.56], C_BOLD[i], DIDOT[(i + 2) % len(DIDOT)], 0.46, "#B3FFFFFF" if i % 3 != 2 else "#B31E1E1E",
+                uppercase=True, letterSpacingPct=8, styleName="Bold"),
+            txt([0.1, 0.3, 0.8, 0.42], C_OVER[i], ROMAN[i % len(ROMAN)], 0.3, col(i)),
+            txt([0.15, 0.78, 0.7, 0.14], ZH_SHORT[i % len(ZH_SHORT)], ZH[(i + 1) % len(ZH)], 0.08, col(i), letterSpacingPct=40)],
+            style="Trung Quốc")
+    V_EN = [("SAY YES", "to forever"), ("THE ONE", "it was you"), ("OUR DAY", "sweet & slow"), ("SO LUCKY", "to find you"),
+            ("HOME", "is you"), ("WITH YOU", "every day"), ("FOREVER", "and a day"), ("MY HEART", "says yes")]
     for i in range(8):
-        emit_text("Ngày là tiêu đề", 2.8, [
-            txt([0.0, 0.02, 1.0, 0.5], "{{date}}", SERIF[(i + 3) % len(SERIF)], 0.34, CHARCOAL if i % 2 else INK, letterSpacingPct=6),
-            txt([0.0, 0.58, 1.0, 0.14], "{{bride}}  &  {{groom}}", SANS[i % len(SANS)], 0.08, GREY, uppercase=True, letterSpacingPct=50),
-            brand([0.0, 0.84, 1.0, 0.1], 0.06, i + 5)], tags=T)
-    # M7 vertical CJK spine with tiny caption
+        zh = ZH_SHORT[i].replace(" ", "")[:6]
+        a, b = V_EN[i]
+        emit_text(zh + " (dọc)", 1.3, [
+            txt([0.04, 0.05, 0.16, 0.9], "\n".join(zh), ZH[i % len(ZH)], 0.085, col(i), lineHeight=1.15),
+            txt([0.26, 0.2, 0.7, 0.2], a, DIDOT[i % len(DIDOT)], 0.15, col(i), align="left", uppercase=True, letterSpacingPct=12),
+            txt([0.26, 0.4, 0.7, 0.22], b, ROMAN[(i + 3) % len(ROMAN)], 0.16, col(i), align="left"),
+            txt([0.26, 0.72, 0.7, 0.08], "NAMITALY STUDIO", CAPS[i % len(CAPS)], 0.045, col(i), align="left", letterSpacingPct=60)],
+            style="Trung Quốc", tags=["dọc"])
+    for i in range(10):
+        emit_text(ZH_LINE[(i + 2) % 12] + " (bìa)", 2.0, [
+            txt([0, 0.04, 1, 0.46], ZH_LINE[(i + 2) % 12], (ZH + ZH_BRUSH)[i % (len(ZH) + 1)], 0.3, col(i), letterSpacingPct=8),
+            txt([0.1, 0.54, 0.8, 0.16], ["our wedding diary", "a love letter in photos", "the sweetest chapter", "two hearts, one story",
+                                         "love, written in light"][i % 5], DIDOT[(i + 4) % len(DIDOT)], 0.1, col(i)),
+            txt([0.3, 0.76, 0.4, 0.12], "NAMITALY", CAPS[(i + 1) % len(CAPS)], 0.06, col(i), letterSpacingPct=80)], style="Trung Quốc")
+
+    # ---------------------------------------------------------------- Việt Nam: classic script titles, GLOW HOUSE mastheads
+    V_SCRIPT = ["Happy Wedding", "Just Married", "Our Love Story", "Sweet Love", "Forever Love", "Love Story", "Wedding Day",
+                "Be My Love", "The Big Day", "Love Forever"]
+    for i in range(10):
+        emit_text(V_SCRIPT[i], 2.5, [
+            txt([0, 0.02, 1, 0.56], V_SCRIPT[i], ROMAN[i % len(ROMAN)], 0.4, col(i)),
+            txt([0.1, 0.62, 0.8, 0.16], ["GLOW HOUSE", "NAMITALY STUDIO"][i % 2], DIDOT[i % len(DIDOT)], 0.1, col(i), letterSpacingPct=45),
+            txt([0.1, 0.8, 0.8, 0.1], ["PRE-WEDDING COLLECTION", "WEDDING COLLECTION", "LOVE IN EVERY FRAME"][i % 3], CAPS[i % len(CAPS)], 0.055,
+                col(i), letterSpacingPct=55)], style="Việt Nam")
+    V_OVER = ["love story", "forever", "sweet day", "with love", "always", "our day", "true love", "in love", "my dear", "sweetheart",
+              "honey", "for you"]
+    for i in range(12):
+        emit_text("GLOW HOUSE · " + V_OVER[i], 2.8, [
+            txt([0, 0.06, 1, 0.5], "GLOW HOUSE", DIDOT[i % len(DIDOT)], 0.42, col(i), uppercase=True, letterSpacingPct=10),
+            txt([0.18, 0.36, 0.64, 0.38], V_OVER[i], ROMAN[(i + 2) % len(ROMAN)], 0.3, col(i)),
+            txt([0.1, 0.82, 0.8, 0.1], NAMI[(i + 2) % len(NAMI)], CAPS[(i + 1) % len(CAPS)], 0.055, col(i), letterSpacingPct=55)],
+            style="Việt Nam")
+    V_TOP = ["OUR", "THE", "MY", "A", "OUR", "THE", "SWEET", "OUR", "THE", "PURE"]
+    V_MID = ["Love Story", "Wedding", "Forever", "Promise", "Little World", "Best Day", "Moments", "Happy Ever", "Honeymoon", "Romance"]
+    for i in range(10):
+        emit_text(V_TOP[i] + " " + V_MID[i], 2.2, [
+            txt([0.2, 0.03, 0.6, 0.12], V_TOP[i], CAPS[i % len(CAPS)], 0.08, col(i), letterSpacingPct=90),
+            txt([0, 0.16, 1, 0.56], V_MID[i], ROMAN[(i + 4) % len(ROMAN)], 0.38, col(i)),
+            txt([0.1, 0.76, 0.8, 0.12], ["NAMITALY BRIDAL", "NAMITALY  ·  GLOW HOUSE"][i % 2], DIDOT[(i + 1) % len(DIDOT)], 0.065, col(i),
+                letterSpacingPct=50)], style="Việt Nam")
+
+    # ---------------------------------------------------------------- Tạp chí: magazine covers and film titles
+    COVER = [("Love, in every frame", "SPRING BRIDES  ·  NAMITALY EDIT"), ("The art of slow love", "THE NAMITALY ISSUE"),
+             ("Golden hour, golden us", "50 FRAMES OF FOREVER"), ("Yes, a thousand times", "INSIDE THE NAMITALY STUDIO"),
+             ("Soft light, softer hearts", "THE BRIDE EDIT  ·  NAMITALY"), ("Made for each other", "NAMITALY  ·  COLLECTION 07"),
+             ("A day to remember", "LOVE NOTES FROM NAMITALY"), ("Two hearts, one story", "THE WEDDING EDIT  ·  NAMITALY")]
     for i in range(8):
-        cjk = (zm if i % 2 == 0 else km)[(i * 3) % len(zm if i % 2 == 0 else km)][0].replace(" ", "")[:6]
-        font = ZH[i % len(ZH)] if i % 2 == 0 else KR[i % len(KR)]
-        emit_text(cjk + " (dọc tối giản)", 0.4, [
-            txt([0.2, 0.04, 0.6, 0.72], "\n".join(cjk), font, 0.07, INK, lineHeight=1.3),
-            txt([0.0, 0.84, 1.0, 0.04], "{{date}}", SANS[i % len(SANS)], 0.018, GREY, letterSpacingPct=40),
-            brand([0.0, 0.92, 1.0, 0.04], 0.014, 2)],
-            [deco("line-01", [0.45, 0.8, 0.1, 0.004], LIGHT)], T + ["dọc"])
-    # M8 Korean caption, left aligned, small serif English underneath
-    for i, (k, e) in enumerate(km[:10]):
-        emit_text(k + " (chú thích)", 3.6, [
-            txt([0.04, 0.08, 0.92, 0.36], k, KR[i % len(KR)], 0.22, INK, align="left"),
-            txt([0.04, 0.5, 0.92, 0.18], e, SERIF[i % len(SERIF)], 0.11, GREY, align="left"),
-            brand([0.04, 0.8, 0.92, 0.12], 0.07, i + 6, align="left")], tags=T + ["Hàn"])
-    # M9 centered names in small caps with dot separators and signature
+        big, small = COVER[i]
+        mast = DIDOT[i % len(DIDOT)] if i % 2 == 0 else BIG[i % len(BIG)]
+        emit_text("Bìa tạp chí GLOW HOUSE", 0.75, [
+            txt([0, 0.02, 1, 0.18], "GLOW HOUSE", mast, 0.15, col(i), uppercase=True, letterSpacingPct=4),
+            txt([0, 0.205, 1, 0.04], ["THE WEDDING ISSUE  ·  NO. 07", "BRIDAL ISSUE  ·  VOL. 26", "THE LOVE ISSUE"][i % 3],
+                CAPS[i % len(CAPS)], 0.024, col(i), letterSpacingPct=60),
+            txt([0.04, 0.66, 0.62, 0.08], big, ROMAN[i % len(ROMAN)], 0.058, col(i), align="left"),
+            txt([0.04, 0.755, 0.62, 0.04], small, CAPS[(i + 1) % len(CAPS)], 0.022, col(i), align="left", letterSpacingPct=40),
+            txt([0.44, 0.92, 0.52, 0.04], "PHOTOGRAPHED AT GLOW HOUSE", CAPS[(i + 2) % len(CAPS)], 0.018, col(i), align="right",
+                letterSpacingPct=40)], style="Tạp chí", tags=["poster"])
+    E_TITLES = ["THE ONE", "DESTINY", "AMOUR", "ETERNAL", "ROMANCE", "SAY YES", "TOGETHER", "TRUE LOVE", "SERENDIPITY", "EVER AFTER"]
+    E_SUB = [("우리의 이야기", KR), ("命中注定", ZH), ("사랑해", KR), ("一生一世", ZH), ("설레는 하루", KR), ("我们结婚啦", ZH),
+             ("너와 나", KR), ("爱你如初", ZH), ("반짝이는 날", KR), ("白首不分离", ZH)]
+    for i in range(10):
+        sub, fonts = E_SUB[i]
+        emit_text(E_TITLES[i] + " (poster phim)", 2.2, [
+            txt([0.05, 0.03, 0.9, 0.08], "A NAMITALY FILM", CAPS[i % len(CAPS)], 0.05, col(i), letterSpacingPct=70),
+            txt([0, 0.15, 1, 0.45], E_TITLES[i], DIDOT[(i + 3) % len(DIDOT)], 0.32, col(i), uppercase=True, letterSpacingPct=14),
+            txt([0.1, 0.62, 0.8, 0.13], sub, fonts[i % len(fonts)], 0.08, col(i), letterSpacingPct=25),
+            txt([0.05, 0.8, 0.9, 0.12], "STARRING THE BRIDE AND THE GROOM  ·  SHOT AT GLOW HOUSE  ·  A STORY OF TWO", BIG[i % len(BIG)],
+                0.042, col(i), letterSpacingPct=12)], style="Tạp chí", tags=["poster"])
+
+    # ---------------------------------------------------------------- Viết tay: Pinterest-style script quotes
+    S_PHRASES = ["my favorite chapter", "softly, slowly, us", "a quiet kind of forever", "you, always you", "the start of us",
+                 "love looks good on us", "here's to us", "our sweetest season", "golden hour, golden us", "hand in hand",
+                 "everyday love", "still falling for you"]
+    for i in range(12):
+        emit_text(S_PHRASES[i], 2.4, [
+            txt([0.02, 0.02, 0.96, 0.64], S_PHRASES[i], (ROMAN if i % 2 == 0 else THIN)[i % 6], 0.34, col(i)),
+            txt([0.1, 0.72, 0.8, 0.14], ["— with love, Namitaly", "Namitaly  ·  Glow House", "captured by Namitaly"][i % 3],
+                DIDOT[i % len(DIDOT)], 0.08, col(i), letterSpacingPct=8)], style="Viết tay")
+    S_TWO = [("the", "honeymoon"), ("our", "forever"), ("pure", "magic"), ("so", "in love"), ("the", "big yes"), ("our", "happy place"),
+             ("just", "married"), ("sweet", "promise")]
     for i in range(8):
-        emit_text("Tên chữ nhỏ", 4.2, [
-            txt([0.1, 0.1, 0.8, 0.3], "{{bride}}   ·   {{groom}}", SERIF[(i + 4) % len(SERIF)], 0.2, INK, uppercase=True, letterSpacingPct=30),
-            txt([0.1, 0.46, 0.8, 0.16], "{{venue}}  ·  {{date}}", SANS[i % len(SANS)], 0.09, GREY, letterSpacingPct=40),
-            brand([0.1, 0.78, 0.8, 0.14], 0.08, i + 7)], tags=T + ["tên"])
+        a, b = S_TWO[i]
+        emit_text(a + " " + b, 2.0, [
+            txt([0.04, 0.02, 0.5, 0.3], a, THIN[i % len(THIN)], 0.22, col(i), align="left"),
+            txt([0.08, 0.24, 0.9, 0.52], b, ROMAN[(i + 1) % len(ROMAN)], 0.38, col(i)),
+            txt([0.3, 0.8, 0.66, 0.1], "GLOW HOUSE  ·  NAMITALY", CAPS[i % len(CAPS)], 0.05, col(i), align="right", letterSpacingPct=55)],
+            style="Viết tay")
+
+    # ---------------------------------------------------------------- Tối giản: spaced caps, hairlines, signatures
+    for i in range(8):
+        emit_text("GLOW HOUSE giãn chữ", 5.0, [
+            txt([0, 0.04, 1, 0.46], "GLOW HOUSE", (CAPS if i % 2 == 0 else DIDOT)[i % 6], 0.34, col(i), letterSpacingPct=60),
+            txt([0.2, 0.66, 0.6, 0.26], ["namitaly studio", "by namitaly", "wedding snap", "namitaly  ·  since day one"][i % 4],
+                DIDOT[(i + 1) % len(DIDOT)], 0.16, col(i), letterSpacingPct=20)],
+            [deco("line-01", [0.44, 0.57, 0.12, 0.02], col(i))], style="Tối giản")
+    for i in range(8):
+        emit_text("Chữ ký Namitaly", 4.0, [
+            txt([0, 0.02, 1, 0.62], "Namitaly", THIN[i % len(THIN)], 0.46, col(i)),
+            txt([0.1, 0.7, 0.8, 0.2], ["WEDDING SNAP  ·  GLOW HOUSE", "PHOTOGRAPHY", "BRIDAL STUDIO", "GLOW HOUSE"][i % 4],
+                CAPS[(i + 2) % len(CAPS)], 0.1, col(i), letterSpacingPct=70)], style="Tối giản")
+    for i in range(6):
+        emit_text("N° · wedding snap", 3.0, [
+            txt([0, 0.04, 0.3, 0.4], f"N°{i + 1:02d}", DIDOT[(i + 2) % len(DIDOT)], 0.3, col(i), align="left"),
+            txt([0.32, 0.1, 0.68, 0.3], ["wedding snap", "the first look", "golden hour", "after the vows", "a quiet moment", "last dance"][i],
+                DIDOT[i % len(DIDOT)], 0.2, col(i), align="left"),
+            txt([0.32, 0.56, 0.68, 0.14], "NAMITALY  ·  GLOW HOUSE", CAPS[i % len(CAPS)], 0.08, col(i), align="left", letterSpacingPct=60)],
+            [deco("line-01", [0.32, 0.48, 0.3, 0.012], col(i))], style="Tối giản")
 
 
-# --------------------------------------------------------------------------- geometry helpers
 def grid(rows, cols, aspect, margin, gutter, box=(0, 0, 1, 1)):
     """Equal grid inside box (normalized); margin/gutter are fractions of the page's short side."""
     bx, by, bw, bh = box
@@ -745,9 +681,17 @@ def reportage_templates():
         cx, cy = r[0] + r[2] / 2, r[1] + r[3] / 2
         return [cx - rw / 2, cy - rh / 2, rw, rh]
 
+    def lit(x):
+        # Text decor carries no couple names or dates any more: fixed, editable words instead.
+        t = x["text"]
+        for k, v in (("{{bride}} & {{groom}}", "Our Wedding Day"), ("{{date}}  ·  ", "WEDDING DAY  ·  "), ("{{date}}  ", "WEDDING DAY  "),
+                     ("{{date}}", "WEDDING DAY"), ("{{studio}}", "NAMITALY"), ("{{set}}", "GLOW HOUSE")):
+            t = t.replace(k, v)
+        return dict(x, text=t)
+
     def emit_t(name, aspect, texts, decos=(), tags=()):
-        emit({"id": rid("text"), "kind": "text", "name": name, "aspect": aspect, "tags": T + list(tags),
-              "texts": texts, "decorations": list(decos)})
+        emit({"id": rid("text"), "kind": "text", "name": name, "aspect": aspect, "tags": T + ["Phóng sự"] + list(tags),
+              "texts": [lit(x) for x in texts], "decorations": list(decos)})
 
     # ===================== text decor
     # RT1 hour chapter: big time, moment, CJK, timeline tick
@@ -801,11 +745,11 @@ def reportage_templates():
     for i in range(4):
         picks = [M[k] for k in [(0, 4, 6, 7, 13, 14), (1, 5, 7, 10, 14, 18), (2, 6, 11, 12, 15, 17), (0, 3, 9, 13, 16, 18)][i]]
         a = 0.62
-        body = "\n".join(f"{hm}     {en}" for hm, en, _, _ in picks)
+        rows = [txt([0.2, 0.2 + k * 0.5 / 6, 0.74, 0.5 / 6], f"{hm}     {en}", SANS[(i + 1) % len(SANS)], 0.03, CHARCOAL, align="left")
+                for k, (hm, en, _, _) in enumerate(picks)]
         emit_t("Dòng thời gian cả ngày", a, [
             txt([0.12, 0.04, 0.8, 0.08], ["The Day", "Our Day", "Timeline", "Hour by Hour"][i], SERIF[i % len(SERIF)], 0.06, INK, align="left"),
-            txt([0.12, 0.13, 0.8, 0.04], "{{date}}", SANS[i % len(SANS)], 0.018, GREY, align="left", letterSpacingPct=40),
-            txt([0.2, 0.2, 0.74, 0.5], body, SANS[(i + 1) % len(SANS)], 0.03, CHARCOAL, align="left", lineHeight=2.4),
+            txt([0.12, 0.13, 0.8, 0.04], "{{date}}", SANS[i % len(SANS)], 0.018, GREY, align="left", letterSpacingPct=40)] + rows + [
             brand([0.12, 0.92, 0.8, 0.04], 0.014, i, align="left")],
             [deco("reportage-04", fit_rect("reportage-04", 0.1, 0.2, 0.5 * 0.05 / a, a), LIGHT)], ["dòng thời gian"])
 

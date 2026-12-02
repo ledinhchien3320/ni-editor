@@ -1,23 +1,40 @@
 {
  "id": "text-025",
  "kind": "text",
- "name": "You & Me",
- "aspect": 3.0,
+ "name": "우리의 이야기 (chữ Hàn lớn)",
+ "aspect": 3.2,
  "tags": [
-  "tối giản"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
     0,
-    0.0,
+    0.02,
     1,
-    0.55
+    0.46
    ],
-   "text": "you & me",
+   "text": "우리의 이야기",
    "style": {
-    "family": "Libre Bodoni",
-    "sizeRel": 0.42,
+    "family": "Noto Serif KR",
+    "sizeRel": 0.32,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.46,
+    0.8,
+    0.36
+   ],
+   "text": "sweet days",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.27,
     "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true
@@ -25,35 +42,23 @@
   },
   {
    "rect": [
-    0,
-    0.72,
-    1,
-    0.2
+    0.2,
+    0.84,
+    0.6,
+    0.12
    ],
-   "text": "{{date}}",
+   "text": "NAMITALY  ·  GLOW HOUSE",
    "style": {
-    "family": "Montserrat",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
     "align": "center",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 60
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.42,
-    0.6,
-    0.16,
-    0.05
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",

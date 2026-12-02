@@ -1,59 +1,64 @@
 {
  "id": "text-021",
  "kind": "text",
- "name": "Always",
- "aspect": 3.0,
+ "name": "첫눈처럼 너에게 (trái)",
+ "aspect": 2.0,
  "tags": [
-  "tối giản"
+  "Hàn Quốc"
  ],
  "texts": [
   {
    "rect": [
-    0,
-    0.0,
-    1,
-    0.55
+    0.04,
+    0.06,
+    0.9,
+    0.2
    ],
-   "text": "always",
+   "text": "첫눈처럼 너에게",
    "style": {
-    "family": "Lora",
-    "sizeRel": 0.42,
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.13,
     "color": "#FF1E1E1E",
-    "align": "center",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.24,
+    0.96,
+    0.52
+   ],
+   "text": "you & me",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "left",
     "fitToBox": true
    }
   },
   {
    "rect": [
-    0,
-    0.72,
-    1,
-    0.2
+    0.04,
+    0.8,
+    0.9,
+    0.1
    ],
-   "text": "{{date}}",
+   "text": "GLOW HOUSE  ·  NAMITALY",
    "style": {
-    "family": "Josefin Sans",
-    "sizeRel": 0.1,
-    "color": "#FF8A8A8A",
-    "align": "center",
+    "family": "Montserrat",
+    "sizeRel": 0.055,
+    "color": "#FF1E1E1E",
+    "align": "left",
     "fitToBox": true,
-    "letterSpacingPct": 50
+    "letterSpacingPct": 55
    }
   }
  ],
- "decorations": [
-  {
-   "svg": "line-03",
-   "rect": [
-    0.42,
-    0.6,
-    0.16,
-    0.05
-   ],
-   "tint": "#FFC8C8C8",
-   "rotation": 0
-  }
- ],
+ "decorations": [],
  "spread": false,
  "background": {
   "kind": "color",
