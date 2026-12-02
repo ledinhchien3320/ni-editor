@@ -1,4 +1,5 @@
 #include <QtTest>
+#include "album_planner.h"
 #include "command_palette.h"
 #include <QTableWidget>
 #include "layers_panel.h"
@@ -240,6 +241,32 @@ private slots:
         QStringList keys;
         for (int r = 0; r < table->rowCount(); ++r) keys << table->item(r, 1)->text();
         for (const char* k : {"Ctrl+K", "Ctrl+G", "F", "\\"}) QVERIFY2(keys.contains(QString::fromUtf8(k)) || keys.join("|").contains(QString::fromUtf8(k)), k);
+    }
+    void test_autoAlbumReplacesOrAppends() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.kind = DocKind::Album;
+        d.settings.pageSizeMm = QSizeF(250, 350);
+        d.settings.spread = true;
+        Page p;
+        p.id = newId();
+        d.pages << p;
+        w.setDocument(d);
+        QVector<AlbumPhoto> ph;
+        for (int i = 0; i < 12; ++i) ph << loadAlbumPhoto(photos[i]);
+        const AlbumPlan plan = planAlbumSmart(ph, w.templateLibrary(), d.settings, {});
+        QVERIFY(plan.spreads.size() >= 2);
+        w.applyAlbumPlan(plan, false);
+        QCOMPARE(w.model()->doc().pages.size(), plan.spreads.size());
+        int placed = 0;
+        for (const auto& pg : w.model()->doc().pages)
+            for (const auto& e : pg.elements)
+                if (e.kind == ElementKind::Image && !std::get<ImageElement>(e.data).path.isEmpty()) ++placed;
+        QCOMPARE(placed, 12);
+        w.applyAlbumPlan(plan, true);
+        QCOMPARE(w.model()->doc().pages.size(), plan.spreads.size() * 2);
+        w.model()->undoStack()->undo();
+        QCOMPARE(w.model()->doc().pages.size(), plan.spreads.size());
     }
     void test_saveAndTitle() {
         MainWindow w(&fonts);

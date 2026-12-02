@@ -1,4 +1,6 @@
 #include "album_planner.h"
+#include <QImageReader>
+#include "photo_meta.h"
 #include <QHash>
 #include <QMap>
 #include <QSet>
@@ -7,6 +9,23 @@
 #include <limits>
 
 namespace ni {
+
+AlbumPhoto loadAlbumPhoto(const QString& path) {
+    AlbumPhoto a;
+    a.path = path;
+    const PhotoMeta m = readPhotoMeta(path);
+    a.taken = m.taken;
+    a.rating = m.rating;
+    QImageReader r(path);
+    r.setAutoTransform(true);
+    QSize full = r.size();
+    const QImageIOHandler::Transformations tr = r.transformation();
+    if (tr & QImageIOHandler::TransformationRotate90) full.transpose();
+    a.sizePx = full;
+    if (full.isValid()) r.setScaledSize(full.scaled(96, 96, Qt::KeepAspectRatio).expandedTo(QSize(1, 1)));
+    a.mono = isMonochrome(r.read());
+    return a;
+}
 
 namespace {
 struct Segment {

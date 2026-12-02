@@ -14,6 +14,7 @@
 #include "auto_layout.h"
 #include "canvas_view.h"
 #include <QLineEdit>
+#include "auto_album_dialog.h"
 #include "command_palette.h"
 #include "template_browser.h"
 #include <QTimer>
@@ -72,6 +73,35 @@ int main(int argc, char** argv) {
     fonts.loadBundled(ni::assetsDir() + "/fonts", &err);
     fonts.loadUserFonts();
     ni::MainWindow w(&fonts);
+
+    const int aaIdx = args.indexOf("--screenshot-auto-album");
+    if (aaIdx >= 0 && aaIdx + 1 < args.size()) {
+        // The "Dàn album" dialog for a 25×35 album, photos spread over a wedding day (args after the dir are photos).
+        const QString dir = args[aaIdx + 1];
+        QDir().mkpath(dir);
+        ni::DocSettings s;
+        s.kind = ni::DocKind::Album;
+        s.pageSizeMm = QSizeF(250, 350);
+        s.spread = true;
+        auto* dlg = new ni::AutoAlbumDialog(&w.templateLibrary(), s, w.imageProvider());
+        QVector<ni::AlbumPhoto> photos;
+        const QStringList files = args.mid(aaIdx + 2);
+        const QTime starts[] = {QTime(7, 30), QTime(10, 0), QTime(11, 30), QTime(18, 0)};
+        for (int i = 0; i < files.size(); ++i) {
+            ni::AlbumPhoto p = ni::loadAlbumPhoto(files[i]);
+            p.taken = QDateTime(QDate(2026, 12, 7), starts[i * 4 / std::max<qsizetype>(1, files.size())]).addSecs((i % 16) * 70);
+            p.rating = (i % 13 == 6) ? 5 : 0;
+            photos << p;
+        }
+        dlg->resize(1180, 760);
+        dlg->show();
+        dlg->setPhotos(photos);
+        QTimer::singleShot(3500, dlg, [dlg, dir] {
+            dlg->grab().save(dir + "/auto-album.png");
+            QApplication::quit();
+        });
+        return app.exec();
+    }
 
     const int uiIdx = args.indexOf("--screenshot-ui");
     if (uiIdx >= 0 && uiIdx + 1 < args.size()) {

@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "auto_album_dialog.h"
 #include "layers_panel.h"
 #include "command_palette.h"
 #include "renderer.h"
@@ -638,11 +639,10 @@ void MainWindow::buildMenus() {
             QMessageBox::information(this, QStringLiteral("Tự dàn album"), QStringLiteral("Chức năng này dành cho thiết kế Album."));
             return;
         }
-        const QStringList fs = QFileDialog::getOpenFileNames(this, QStringLiteral("Chọn ảnh cho album (theo thứ tự)"), QSettings().value("lastImageDir").toString(), kImageFilter);
+        const QStringList fs = QFileDialog::getOpenFileNames(this, QStringLiteral("Chọn ảnh cho album"), QSettings().value("lastImageDir").toString(), kImageFilter);
         if (fs.isEmpty()) return;
-        if (QMessageBox::question(this, QStringLiteral("Tự dàn album"), QStringLiteral("Các trang hiện tại sẽ được thay bằng bố cục mới (có thể hoàn tác). Tiếp tục?")) != QMessageBox::Yes)
-            return;
-        autoLayoutAlbum(fs);
+        QSettings().setValue("lastImageDir", QFileInfo(fs.first()).absolutePath());
+        openAutoAlbum(fs);
     });
     act(design, QStringLiteral("Logo studio…"), {}, [this] {
         LogoDialog d(m_model->doc().logo, this);
@@ -925,26 +925,44 @@ void MainWindow::insertTextDecor(const QString& id, std::optional<QPointF> pos) 
     m_canvas->selectIds(addElements(*m_model, currentPage(), els, QStringLiteral("Thêm chữ decor")));
 }
 
-void MainWindow::autoLayoutAlbum(const QStringList& paths) {
-    QVector<ImageInfo> infos;
-    for (const QString& p : paths) {
-        const ImageInfo inf = m_prov->info(p);
-        if (inf.exists) infos << inf;
-    }
+void MainWindow::openAutoAlbum(const QStringList& photos) {
+    if (m_model->doc().settings.kind != DocKind::Album || photos.isEmpty()) return;
+    AutoAlbumDialog dlg(&m_lib, m_model->doc().settings, m_prov.get(), this);
+    dlg.loadPhotos(photos);
+    if (dlg.exec() != QDialog::Accepted || dlg.plan().spreads.isEmpty()) return;
+    applyAlbumPlan(dlg.plan(), dlg.appendMode());
+}
+
+void MainWindow::applyAlbumPlan(const AlbumPlan& plan, bool append) {
     const DocSettings s = m_model->doc().settings;
-    const auto plans = planAlbum(infos, m_lib, s, 4);
-    if (plans.isEmpty()) return;
-    QApplication::setOverrideCursor(Qt::WaitCursor);
+    QProgressDialog progress(QStringLiteral("Đang dàn album…"), QString(), 0, int(plan.spreads.size()), this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(400);
     QVector<Page> pages;
-    for (const auto& plan : plans) {
+    for (int i = 0; i < plan.spreads.size(); ++i) {
+        progress.setValue(i);
         Page p;
         p.id = newId();
-        if (const Template* t = m_lib.byId(plan.templateId)) applyTemplate(p, s, *t, plan.images, *m_prov, &sharedFaceDetector());
+        if (const Template* t = m_lib.byId(plan.spreads[i].templateId)) applyTemplate(p, s, *t, plan.spreads[i].images, *m_prov, &sharedFaceDetector());
         pages << p;
     }
-    m_model->editDocument([&](Document& d) { d.pages = pages; }, QStringLiteral("Tự dàn album"));
-    QApplication::restoreOverrideCursor();
-    setPage(0);
+    progress.setValue(int(plan.spreads.size()));
+    const int first = append ? int(m_model->doc().pages.size()) : 0;
+    m_model->editDocument([&](Document& d) {
+        if (append) d.pages += pages;
+        else d.pages = pages;
+    }, append ? QStringLiteral("Thêm tờ vào album") : QStringLiteral("Dàn album"));
+    setPage(first);
+    showToast(m_stack, QStringLiteral("Đã %1 %2 tờ · %3 chương").arg(append ? QStringLiteral("thêm") : QStringLiteral("dàn")).arg(pages.size()).arg(plan.chapters.size()),
+              ToastKind::Success);
+}
+
+void MainWindow::autoLayoutAlbum(const QStringList& paths) {  // non-interactive: default story options
+    QVector<AlbumPhoto> photos;
+    for (const QString& p : paths)
+        if (QFileInfo::exists(p)) photos << loadAlbumPhoto(p);
+    const AlbumPlan plan = planAlbumSmart(photos, m_lib, m_model->doc().settings, {});
+    if (!plan.spreads.isEmpty()) applyAlbumPlan(plan, false);
 }
 
 void MainWindow::openCropTool(const QString& id) {

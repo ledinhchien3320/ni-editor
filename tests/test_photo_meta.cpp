@@ -1,6 +1,7 @@
 #include <QtTest>
 #include <QImage>
 #include <QTemporaryDir>
+#include "album_planner.h"
 #include "photo_meta.h"
 
 using namespace ni;
@@ -90,6 +91,16 @@ private slots:
         f.write(QByteArray("\xFF\xD8\xFF\xE1\x00\x08" "Exif\0\0\xFF\xFF", 14));
         f.close();
         readPhotoMeta(tmp.filePath("bad.jpg"));
+    }
+    void test_loadAlbumPhotoCombinesEverything() {
+        const QString p = writeJpeg(tmp.filePath("d.jpg"), exifSegment("2026:12:07 10:45:00", 2) + xmpSegment(4), QColor(90, 90, 90));
+        const AlbumPhoto a = loadAlbumPhoto(p);
+        QCOMPARE(a.path, p);
+        QCOMPARE(a.sizePx, QSize(64, 48));
+        QCOMPARE(a.taken, QDateTime(QDate(2026, 12, 7), QTime(10, 45)));
+        QCOMPARE(a.rating, 4);
+        QVERIFY(a.mono);
+        QVERIFY(!loadAlbumPhoto(writeJpeg(tmp.filePath("e.jpg"), {}, QColor(210, 90, 40))).mono);
     }
     void test_monochromeDetection() {
         QImage grey(40, 30, QImage::Format_RGB32);

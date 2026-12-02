@@ -17,6 +17,9 @@ struct AlbumPhoto {
     bool portrait() const { return sizePx.height() > sizePx.width(); }
 };
 
+// Size (EXIF-oriented), capture time, stars and B&W from the file; reads a small thumbnail only.
+AlbumPhoto loadAlbumPhoto(const QString& path);
+
 enum class AlbumDensity { Airy, Balanced, Dense };
 
 struct AlbumOptions {

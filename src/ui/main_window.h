@@ -1,5 +1,6 @@
 #pragma once
 #include <QMainWindow>
+#include "album_planner.h"
 #include "photo_tray.h"
 #include <memory>
 #include "document_model.h"
@@ -37,6 +38,7 @@ public:
     void setDocument(const Document&);
     const Document& document() const { return m_model->doc(); }
     DocumentModel* model() const { return m_model.get(); }
+    ImageProvider* imageProvider() const { return m_prov.get(); }
     CanvasView* canvas() const { return m_canvas; }
     int currentPage() const;
 
@@ -69,6 +71,8 @@ public:
     const TemplateLibrary& templateLibrary() const { return m_lib; }
     void autosaveNow() { autosave(); }
     void showLayers() { showLeftPanel(4); }
+    void applyAlbumPlan(const AlbumPlan&, bool append);  // one undo step
+    void openAutoAlbum(const QStringList& photos);       // the "Dàn album" dialog
     CommandPalette* buildCommandPalette();  // caller owns; menus, quick export, panels and every template
     void openCommandPalette();
     void setFocusMode(bool on);  // F: canvas only, full screen; Esc leaves
