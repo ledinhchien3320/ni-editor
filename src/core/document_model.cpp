@@ -1,4 +1,5 @@
 #include "document_model.h"
+#include <QFileInfo>
 #include <QHash>
 #include <QUndoCommand>
 
@@ -137,6 +138,31 @@ void reorder(DocumentModel& m, int page, const QString& id, int delta) {
         const int j = std::clamp(i + delta, 0, int(p.elements.size()) - 1);
         p.elements.move(i, j);
     }, QStringLiteral("Đổi thứ tự lớp"));
+}
+
+void moveToIndex(DocumentModel& m, int page, const QString& id, int index) {
+    m.editPage(page, [&](Page& p) {
+        int i = -1;
+        for (int k = 0; k < p.elements.size(); ++k)
+            if (p.elements[k].id == id) i = k;
+        if (i < 0) return;
+        p.elements.move(i, std::clamp(index, 0, int(p.elements.size()) - 1));
+    }, QStringLiteral("Đổi thứ tự lớp"));
+}
+
+void renameElement(DocumentModel& m, int page, const QString& id, const QString& name) {
+    m.editPage(page, [&](Page& p) { for (auto& e : p.elements) if (e.id == id) e.name = name.trimmed(); }, QStringLiteral("Đổi tên lớp"));
+}
+
+QString layerLabel(const Element& e) {
+    if (!e.name.isEmpty()) return e.name;
+    if (const auto* t = std::get_if<TextElement>(&e.data)) {
+        const QString first = t->text.section('\n', 0, 0).trimmed();
+        return first.isEmpty() ? QStringLiteral("Chữ") : first.left(40);
+    }
+    if (const auto* im = std::get_if<ImageElement>(&e.data))
+        return im->path.isEmpty() ? QStringLiteral("Khung ảnh") : QFileInfo(im->path).fileName();
+    return QStringLiteral("Decor");
 }
 
 void setLocked(DocumentModel& m, int page, const QStringList& ids, bool v) {

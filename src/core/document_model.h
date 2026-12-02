@@ -42,7 +42,10 @@ void setText(DocumentModel&, int page, const QString& id, const QString& text);
 void setTextStyle(DocumentModel&, int page, const QString& id, const TextStyle&, int mergeKey);
 void setDecorationTint(DocumentModel&, int page, const QString& id, const QColor&);
 void setOpacity(DocumentModel&, int page, const QString& id, double opacity, int mergeKey);
-void reorder(DocumentModel&, int page, const QString& id, int delta);  // +1 up, -1 down, large = top/bottom
+void reorder(DocumentModel&, int page, const QString& id, int delta);
+void moveToIndex(DocumentModel&, int page, const QString& id, int index);  // z index, 0 = bottom (clamped)
+void renameElement(DocumentModel&, int page, const QString& id, const QString& name);
+QString layerLabel(const Element&);  // name, else first line of text / photo file name / "Decor"  // +1 up, -1 down, large = top/bottom
 void setLocked(DocumentModel&, int page, const QStringList& ids, bool);
 void setHidden(DocumentModel&, int page, const QStringList& ids, bool);
 QString group(DocumentModel&, int page, const QStringList& ids);

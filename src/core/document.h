@@ -65,6 +65,7 @@ struct Element {
     double opacity = 1;
     bool locked = false, hidden = false;
     QString groupId;
+    QString name;  // optional label in the layers panel
     std::variant<ImageElement, TextElement, DecorationElement> data;
 };
 

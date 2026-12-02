@@ -20,6 +20,7 @@ namespace ni {
 class CanvasView;
 class ExportQueue;
 class FloatingTextBar;
+class LayersPanel;
 class PageStrip;
 class PhotoTrayWidget;
 class WelcomeScreen;
@@ -66,6 +67,7 @@ public:
     bool newDocument(const QString& preset);  // welcome-screen cards: collage | social | album-25x30 | album-30x40 | custom
     const TemplateLibrary& templateLibrary() const { return m_lib; }
     void autosaveNow() { autosave(); }
+    void showLayers() { showLeftPanel(4); }
     void setFocusMode(bool on);  // F: canvas only, full screen; Esc leaves
     bool isFocusMode() const { return m_focusMode; }
     void quickExport(QuickPreset);
@@ -119,6 +121,7 @@ private:
     QButtonGroup* m_rail = nullptr;
     PhotoTrayWidget* m_tray = nullptr;
     FloatingTextBar* m_floatBar = nullptr;
+    LayersPanel* m_layers = nullptr;
     QLabel* m_docTitle = nullptr;
     QLabel* m_saveState = nullptr;
     std::unique_ptr<ExportQueue> m_exports;

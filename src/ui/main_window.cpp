@@ -1,4 +1,5 @@
 #include "main_window.h"
+#include "layers_panel.h"
 #include "renderer.h"
 #include <QJsonObject>
 #include <QJsonDocument>
@@ -137,6 +138,8 @@ void MainWindow::buildUi() {
     m_leftStack->setObjectName("panel");
     m_leftStack->setAttribute(Qt::WA_StyledBackground);
     m_leftStack->addWidget(m_browser);
+    m_layers = new LayersPanel;
+    m_leftStack->addWidget(m_layers);
     m_leftStack->setMinimumWidth(300);
     split->addWidget(m_leftStack);
     auto* center = new QWidget;
@@ -162,7 +165,11 @@ void MainWindow::buildUi() {
 
     statusBar()->showMessage(QStringLiteral("Kéo ảnh vào khay hoặc khung · Nhấp đúp ảnh để cắt · Bấm đúp vào cụm chữ để chọn từng dòng · Alt khi kéo để tắt hít"));
 
-    connect(m_canvas, &CanvasView::selectionChanged, this, [this](const QStringList& ids) { m_props->setSelection(currentPage(), ids); });
+    connect(m_canvas, &CanvasView::selectionChanged, this, [this](const QStringList& ids) {
+        m_props->setSelection(currentPage(), ids);
+        m_layers->setSelection(ids);
+    });
+    connect(m_layers, &LayersPanel::selectionRequested, m_canvas, &CanvasView::selectIds);
     connect(m_canvas, &CanvasView::zoomChanged, this, [this](double z) {
         const double screenPxPerMm = logicalDpiX() / 25.4;
         m_zoomLabel->setText(QStringLiteral("%1%").arg(qRound(z / screenPxPerMm * 100)));
@@ -410,7 +417,7 @@ QWidget* MainWindow::buildRail() {
 
 void MainWindow::showLeftPanel(int i) {
     if (m_rail && m_rail->button(i)) m_rail->button(i)->setChecked(true);
-    m_leftStack->setCurrentWidget(m_browser);
+    m_leftStack->setCurrentWidget(i == 4 ? static_cast<QWidget*>(m_layers) : m_browser);
     const DocKind k = m_model->doc().settings.kind;
     switch (i) {
         case 0: m_browser->showKind(k == DocKind::Album ? "album" : k == DocKind::Social ? "social" : k == DocKind::PhotoDecor ? "text" : "collage"); break;
@@ -647,6 +654,7 @@ void MainWindow::buildMenus() {
 void MainWindow::attachModel() {
     m_canvas->setModel(m_model.get());
     m_props->setModel(m_model.get());
+    m_layers->setModel(m_model.get());
     m_strip->setModel(m_model.get());
     m_floatBar->setModel(m_model.get());
     connect(m_model->undoStack(), &QUndoStack::cleanChanged, this, &MainWindow::updateTitle);
@@ -683,6 +691,7 @@ int MainWindow::currentPage() const { return m_canvas->page(); }
 void MainWindow::setPage(int page) {
     m_canvas->setPage(page);
     m_strip->setCurrentPage(page);
+    m_layers->setPage(page);
     m_props->setSelection(page, {});
 }
 

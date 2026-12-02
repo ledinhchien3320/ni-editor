@@ -1,5 +1,6 @@
 #include <QtTest>
 #include <QSignalSpy>
+#include "document_json.h"
 #include "document_model.h"
 
 using namespace ni;
@@ -78,6 +79,24 @@ private slots:
         QCOMPARE(els[1].rectMm.left() - els[0].rectMm.right(), els[2].rectMm.left() - els[1].rectMm.right());
         QCOMPARE(els[0].rectMm.left(), 0.0);   // outermost stay put
         QCOMPARE(els[2].rectMm.left(), 100.0);
+    }
+    void test_renameAndLabel() {
+        DocumentModel m(docWith3());
+        QCOMPARE(layerLabel(m.doc().pages[0].elements[0]), QStringLiteral("x"));
+        renameElement(m, 0, "e1", QStringLiteral("Tiêu đề"));
+        QCOMPARE(m.doc().pages[0].elements[1].name, QStringLiteral("Tiêu đề"));
+        QCOMPARE(layerLabel(m.doc().pages[0].elements[1]), QStringLiteral("Tiêu đề"));
+        const auto back = fromJson(toJson(m.doc()), nullptr);
+        QCOMPARE(back->pages[0].elements[1].name, QStringLiteral("Tiêu đề"));
+        m.undoStack()->undo();
+        QVERIFY(m.doc().pages[0].elements[1].name.isEmpty());
+    }
+    void test_moveToIndex() {
+        DocumentModel m(docWith3());
+        moveToIndex(m, 0, "e0", 2);
+        QCOMPARE(m.doc().pages[0].elements[2].id, QStringLiteral("e0"));
+        moveToIndex(m, 0, "e0", -5);  // clamped
+        QCOMPARE(m.doc().pages[0].elements[0].id, QStringLiteral("e0"));
     }
     void test_undoRedoMove() {
         DocumentModel m(docWith3());

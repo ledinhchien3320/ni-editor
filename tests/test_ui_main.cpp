@@ -1,4 +1,6 @@
 #include <QtTest>
+#include "layers_panel.h"
+#include <QListWidget>
 #include "photo_tray.h"
 #include "properties_panel.h"
 #include <QSignalSpy>
@@ -196,6 +198,21 @@ private slots:
         QVERIFY(spy.first().at(1).toBool());
         const QString dir = trayPaths(photos[1]).folder;
         QVERIFY2(!QDir(dir).entryList({"*_original.jpg"}).isEmpty(), qPrintable(QDir(dir).entryList().join(",")));
+    }
+    void test_layersRailShowsPanelAndSyncsSelection() {
+        MainWindow w(&fonts);
+        w.openPhotos({photos[2]});
+        w.insertDecoration(QStringLiteral("reportage-01"));
+        auto* panel = w.findChild<LayersPanel*>();
+        QVERIFY(panel);
+        w.showLayers();
+        QVERIFY(panel->isVisibleTo(&w));
+        const QString top = panel->idAt(0);
+        QVERIFY(!top.isEmpty());
+        emit panel->selectionRequested({top});
+        QCOMPARE(w.canvas()->selectedIds(), QStringList{top});
+        w.canvas()->selectIds({});
+        QVERIFY(panel->findChild<QListWidget*>("layerList")->selectedItems().isEmpty());
     }
     void test_saveAndTitle() {
         MainWindow w(&fonts);

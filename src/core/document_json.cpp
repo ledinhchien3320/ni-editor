@@ -80,6 +80,7 @@ CropState cropFromJson(const QJsonObject& o) {
 QJsonObject elementToJson(const Element& e, const PathCtx& ctx) {
     QJsonObject o{{"id", e.id}, {"rect", rectToJson(e.rectMm)}, {"rotation", e.rotationDeg},
                   {"opacity", e.opacity}, {"locked", e.locked}, {"hidden", e.hidden}, {"group", e.groupId}};
+    if (!e.name.isEmpty()) o["name"] = e.name;
     if (auto* im = std::get_if<ImageElement>(&e.data)) {
         o["kind"] = "image";
         o["path"] = pathToJson(im->path, ctx);
@@ -108,6 +109,7 @@ Element elementFromJson(const QJsonObject& o, const PathCtx& ctx) {
     e.locked = o["locked"].toBool();
     e.hidden = o["hidden"].toBool();
     e.groupId = o["group"].toString();
+    e.name = o["name"].toString();
     const QString k = o["kind"].toString();
     if (k == "text") {
         e.kind = ElementKind::Text;
