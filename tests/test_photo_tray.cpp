@@ -95,6 +95,37 @@ private slots:
         QVERIFY(!els[1].groupId.isEmpty() && els[1].groupId == els[2].groupId && els[1].groupId != "g");
         QVERIFY(els[1].id != "t1");
     }
+    void test_quickPresetsScaleToTargetLongEdge() {
+        const QString photo = makePhoto("q/a.jpg", {6000, 4000});
+        Document d = photoDecorDocument(photo);
+        const double longPx = d.settings.pageSizeMm.width() / 25.4 * d.settings.dpi;
+        const ExportSettings ig = quickExportSettings(QuickPreset::Instagram, d, tmp.filePath("out"));
+        QCOMPARE(qRound(longPx * ig.scale), 1350);
+        QCOMPARE(ig.color, ColorTarget::SRgb);
+        QVERIFY(!ig.includeBleed);
+        QCOMPARE(ig.outputDir, tmp.filePath("out"));
+        QVERIFY(ig.namePattern.endsWith("_instagram"));
+        QCOMPARE(qRound(longPx * quickExportSettings(QuickPreset::Story, d, "x").scale), 1920);
+        QCOMPARE(qRound(longPx * quickExportSettings(QuickPreset::Facebook, d, "x").scale), 2048);
+        QCOMPARE(quickExportSettings(QuickPreset::Original, d, "x").scale, 1.0);
+        QCOMPARE(quickExportSettings(QuickPreset::Print, d, "x").color, ColorTarget::AdobeRgb);
+        // never upscale a small page
+        Document small = photoDecorDocument(makePhoto("q/s.jpg", {800, 600}));
+        QCOMPARE(quickExportSettings(QuickPreset::Facebook, small, "x").scale, 1.0);
+    }
+    void test_queueExportsWithGivenSettings() {
+        const QString photo = makePhoto("q2/b.jpg", {3000, 2000});
+        ImageProvider prov(tmp.filePath("cache2"));
+        ExportQueue q(&prov, &fonts);
+        QSignalSpy spy(&q, &ExportQueue::finished);
+        q.enqueue(QStringLiteral("quick:ig"), photoDecorDocument(photo), quickExportSettings(QuickPreset::Instagram, photoDecorDocument(photo), tmp.filePath("q2out")));
+        QVERIFY(spy.wait(20000));
+        QCOMPARE(spy.first().at(0).toString(), QStringLiteral("quick:ig"));
+        QVERIFY(spy.first().at(1).toBool());
+        const QStringList files = QDir(tmp.filePath("q2out")).entryList(QDir::Files);
+        QCOMPARE(files.size(), 1);
+        QCOMPARE(QImage(tmp.filePath("q2out/") + files.first()).width(), 1350);
+    }
     void test_backgroundExportWritesDecorJpg() {
         const QString ph = makePhoto("exp/IMG_7.jpg");
         Document d = photoDecorDocument(ph);

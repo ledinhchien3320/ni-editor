@@ -1,5 +1,6 @@
 #pragma once
 #include <QMainWindow>
+#include "photo_tray.h"
 #include <memory>
 #include "document_model.h"
 #include "font_library.h"
@@ -7,6 +8,8 @@
 #include "template.h"
 
 class QButtonGroup;
+class QMenu;
+class QShortcut;
 class QLabel;
 class QLockFile;
 class QStackedWidget;
@@ -63,6 +66,9 @@ public:
     bool newDocument(const QString& preset);  // welcome-screen cards: collage | social | album-25x30 | album-30x40 | custom
     const TemplateLibrary& templateLibrary() const { return m_lib; }
     void autosaveNow() { autosave(); }
+    void setFocusMode(bool on);  // F: canvas only, full screen; Esc leaves
+    bool isFocusMode() const { return m_focusMode; }
+    void quickExport(QuickPreset);
     QString autosavePath() const;
 
 protected:
@@ -101,6 +107,13 @@ private:
     QStackedWidget* m_stack = nullptr;
     WelcomeScreen* m_welcome = nullptr;
     QWidget* m_editor = nullptr;
+    QWidget* m_topBar = nullptr;
+    QWidget* m_railWidget = nullptr;
+    QMenu* m_gridMenu = nullptr;
+    QShortcut* m_exitFocus = nullptr;
+    bool m_focusMode = false;
+    bool m_wasMaximized = false;
+    void buildGridMenu();
     QStackedWidget* m_leftStack = nullptr;
     QStackedWidget* m_bottom = nullptr;
     QButtonGroup* m_rail = nullptr;

@@ -151,14 +151,49 @@ ExportQueue::~ExportQueue() { m_pool.waitForDone(); }
 
 void ExportQueue::waitForDone() { m_pool.waitForDone(); }
 
-void ExportQueue::enqueue(const QString& photo, const Document& doc) {
+QString quickPresetSuffix(QuickPreset p) {
+    switch (p) {
+        case QuickPreset::Print: return "print";
+        case QuickPreset::Facebook: return "facebook";
+        case QuickPreset::Instagram: return "instagram";
+        case QuickPreset::Story: return "story";
+        case QuickPreset::Original: return "original";
+    }
+    return {};
+}
+
+ExportSettings quickExportSettings(QuickPreset p, const Document& d, const QString& outputDir) {
+    ExportSettings s;
+    s.format = ExportFormat::Jpeg;
+    s.outputDir = outputDir;
+    s.overwrite = false;
+    s.namePattern = (d.pages.size() > 1 ? QStringLiteral("{name}_{page:02}_") : QStringLiteral("{name}_")) + quickPresetSuffix(p);
+    const double wMm = d.settings.pageSizeMm.width() * (d.settings.spread ? 2 : 1);
+    const double longPx = std::max(wMm, d.settings.pageSizeMm.height()) / 25.4 * d.settings.dpi;
+    auto fit = [&](double target) { return longPx > target ? target / longPx : 1.0; };
+    switch (p) {
+        case QuickPreset::Print:
+            s.jpegQuality = 100;
+            s.color = ColorTarget::AdobeRgb;
+            s.includeBleed = d.settings.bleedMm > 0;
+            break;
+        case QuickPreset::Facebook: s.color = ColorTarget::SRgb; s.includeBleed = false; s.jpegQuality = 92; s.scale = fit(2048); break;
+        case QuickPreset::Instagram: s.color = ColorTarget::SRgb; s.includeBleed = false; s.jpegQuality = 92; s.scale = fit(1350); break;
+        case QuickPreset::Story: s.color = ColorTarget::SRgb; s.includeBleed = false; s.jpegQuality = 92; s.scale = fit(1920); break;
+        case QuickPreset::Original: s.color = ColorTarget::Source; s.includeBleed = false; s.jpegQuality = 95; break;
+    }
+    return s;
+}
+
+void ExportQueue::enqueue(const QString& photo, const Document& doc) { enqueue(photo, doc, trayExportSettings(photo)); }
+
+void ExportQueue::enqueue(const QString& photo, const Document& doc, const ExportSettings& s) {
     ++m_pending;
     emit pendingChanged(m_pending);
     QPointer<ExportQueue> self(this);
     ImageProvider* prov = m_prov;
     const FontLibrary* fonts = m_fonts;
-    m_pool.start([self, prov, fonts, photo, doc] {
-        const ExportSettings s = trayExportSettings(photo);
+    m_pool.start([self, prov, fonts, photo, doc, s] {
         QDir().mkpath(s.outputDir);
         const ExportResult r = exportDocument(doc, s, *prov, *fonts, {});
         if (!self) return;

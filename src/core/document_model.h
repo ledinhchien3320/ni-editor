@@ -59,6 +59,11 @@ QStringList selectionUnit(const Page&, const QString& id);
 Element scaledElement(const Element&, QPointF anchorMm, double scale);
 // Replaces each element (matched by id) with its original scaled about the anchor; one undo step per mergeKey.
 void scaleElements(DocumentModel&, int page, const QVector<Element>& originals, QPointF anchorMm, double scale, int mergeKey);
+enum class AlignHow { Left, HCenter, Right, Top, VCenter, Bottom };
+// Aligns to the bounds of the selection; grouped parts move together as one unit.
+void alignElements(DocumentModel&, int page, const QStringList& ids, AlignHow);
+// Equal gaps between units (groups or single elements); the two outermost stay where they are. Needs ≥ 3 units.
+void distributeElements(DocumentModel&, int page, const QStringList& ids, Qt::Orientation);
 // Sets the first selected text (page order) to `size` and scales the other selected texts by the same factor,
 // so a grouped title keeps its big/small hierarchy.
 void setTextSizes(DocumentModel&, int page, const QStringList& ids, double size, int mergeKey);

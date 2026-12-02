@@ -1,4 +1,9 @@
 #include "canvas_view.h"
+#include "theme.h"
+#include <QContextMenuEvent>
+#include <QOpenGLWidget>
+#include <QMenu>
+#include <QGuiApplication>
 #include "paths.h"
 #include <QApplication>
 #include <QFileInfo>
@@ -137,6 +142,7 @@ void CanvasView::rebuild() {
     for (ElementItem* left : std::as_const(m_items)) { scene()->removeItem(left); delete left; }
     m_items = items;
     m_itemKeys = keys;
+    if (m_compare) applyCompareVisibility();
     QStringList keep;
     for (const auto& id : m_selection)
         if (m_items.contains(id)) keep << id;
@@ -222,6 +228,123 @@ QRectF CanvasView::selectionBounds() const {
             u = u.isNull() ? r : u.united(r);
         }
     return u;
+}
+
+void CanvasView::setGridFlags(int flags) {
+    m_grid = flags;
+    viewport()->update();
+}
+
+void CanvasView::setCustomGrid(int cols, int rows) {
+    m_gridCols = std::max(1, cols);
+    m_gridRows = std::max(1, rows);
+    viewport()->update();
+}
+
+QVector<QRectF> CanvasView::gridSnapLines() const {
+    QVector<QRectF> out;
+    if (!m_model) return out;
+    const QRectF pr = pageRect();
+    if (m_grid & GridThirds)
+        for (double k : {1.0 / 3, 2.0 / 3}) {
+            out << QRectF(pr.left() + pr.width() * k, pr.top(), 0, pr.height());
+            out << QRectF(pr.left(), pr.top() + pr.height() * k, pr.width(), 0);
+        }
+    if (m_grid & GridCustom) {
+        for (int i = 1; i < m_gridCols; ++i) out << QRectF(pr.left() + pr.width() * i / m_gridCols, pr.top(), 0, pr.height());
+        for (int i = 1; i < m_gridRows; ++i) out << QRectF(pr.left(), pr.top() + pr.height() * i / m_gridRows, pr.width(), 0);
+    }
+    return out;
+}
+
+QString CanvasView::dragInfo() const {
+    if (!m_model || m_selection.isEmpty()) return {};
+    const QRectF r = selectionBounds();
+    auto mm = [](double v) { return QString::number(v, 'f', 1); };
+    switch (m_mode) {
+        case Mode::Move: return QStringLiteral("X %1 · Y %2 mm").arg(mm(r.left()), mm(r.top()));
+        case Mode::Resize:
+        case Mode::GroupScale: return QStringLiteral("%1 × %2 mm").arg(mm(r.width()), mm(r.height()));
+        case Mode::Rotate:
+            if (const Element* e = element(m_selection.first())) return QStringLiteral("%1°").arg(qRound(e->rotationDeg));
+            return {};
+        default: return {};
+    }
+}
+
+void CanvasView::setCompare(bool on) {
+    if (m_compare == on) return;
+    m_compare = on;
+    applyCompareVisibility();
+    viewport()->update();
+}
+
+void CanvasView::applyCompareVisibility() {
+    if (!m_model || m_page >= m_model->doc().pages.size()) return;
+    for (const auto& e : m_model->doc().pages[m_page].elements)
+        if (QGraphicsItem* it = m_items.value(e.id)) it->setVisible(!e.hidden && (!m_compare || e.kind == ElementKind::Image));
+}
+
+bool CanvasView::enableGpu() {
+    const QString plat = QGuiApplication::platformName();
+    if (plat == "offscreen" || plat == "minimal") return false;
+    auto* gl = new QOpenGLWidget;
+    QSurfaceFormat f;
+    f.setSamples(4);
+    gl->setFormat(f);
+    setViewport(gl);
+    viewport()->setAcceptDrops(true);
+    setViewportUpdateMode(QGraphicsView::FullViewportUpdate);
+    return true;
+}
+
+QMenu* CanvasView::buildContextMenu() {
+    auto* m = new QMenu;
+    auto add = [&](QMenu* menu, const QString& name, const QString& icon, const QString& text, auto fn, bool enabled = true) {
+        QAction* a = menu->addAction(nicon(icon), text);
+        a->setObjectName(name);
+        a->setEnabled(enabled);
+        QObject::connect(a, &QAction::triggered, this, fn);
+        return a;
+    };
+    const QStringList sel = m_selection;
+    const bool any = !sel.isEmpty(), multi = sel.size() > 1;
+    add(m, "duplicate", "copy", QStringLiteral("Nhân bản	Ctrl+D"), [this, sel] { selectIds(duplicateElements(*m_model, m_page, sel, QPointF(5, 5))); }, any);
+    add(m, "delete", "trash", QStringLiteral("Xóa	Delete"), [this, sel] { removeElements(*m_model, m_page, sel); selectIds({}); }, any);
+    m->addSeparator();
+    add(m, "group", "group", QStringLiteral("Nhóm lại	Ctrl+G"), [this, sel] { group(*m_model, m_page, sel); }, multi);
+    add(m, "ungroup", "ungroup", QStringLiteral("Tách nhóm	Ctrl+Shift+G"), [this, sel] { ungroup(*m_model, m_page, sel); }, any);
+    QMenu* align = m->addMenu(nicon("align-horizontal-justify-center"), QStringLiteral("Căn đều"));
+    const struct { const char* name; const char* icon; QString text; AlignHow how; } aligns[] = {
+        {"alignLeft", "align-horizontal-justify-start", QStringLiteral("Mép trái"), AlignHow::Left},
+        {"alignHCenter", "align-horizontal-justify-center", QStringLiteral("Giữa ngang"), AlignHow::HCenter},
+        {"alignRight", "align-horizontal-justify-end", QStringLiteral("Mép phải"), AlignHow::Right},
+        {"alignTop", "align-vertical-justify-start", QStringLiteral("Mép trên"), AlignHow::Top},
+        {"alignVCenter", "align-vertical-justify-center", QStringLiteral("Giữa dọc"), AlignHow::VCenter},
+        {"alignBottom", "align-vertical-justify-end", QStringLiteral("Mép dưới"), AlignHow::Bottom}};
+    for (const auto& a : aligns) add(align, a.name, a.icon, a.text, [this, sel, how = a.how] { alignElements(*m_model, m_page, sel, how); }, multi);
+    align->addSeparator();
+    add(align, "distributeH", "align-horizontal-space-around", QStringLiteral("Phân bố đều ngang"), [this, sel] { distributeElements(*m_model, m_page, sel, Qt::Horizontal); }, sel.size() > 2);
+    add(align, "distributeV", "align-vertical-space-around", QStringLiteral("Phân bố đều dọc"), [this, sel] { distributeElements(*m_model, m_page, sel, Qt::Vertical); }, sel.size() > 2);
+    QMenu* order = m->addMenu(nicon("layers"), QStringLiteral("Thứ tự lớp"));
+    add(order, "bringToFront", "bring-to-front", QStringLiteral("Lên trên cùng	Ctrl+Shift+]"), [this, sel] { for (const auto& id : sel) reorder(*m_model, m_page, id, 100000); }, any);
+    add(order, "bringForward", "chevron-right", QStringLiteral("Lên một lớp	Ctrl+]"), [this, sel] { for (const auto& id : sel) reorder(*m_model, m_page, id, 1); }, any);
+    add(order, "sendBackward", "chevron-down", QStringLiteral("Xuống một lớp	Ctrl+["), [this, sel] { for (const auto& id : sel) reorder(*m_model, m_page, id, -1); }, any);
+    add(order, "sendToBack", "send-to-back", QStringLiteral("Xuống dưới cùng	Ctrl+Shift+["), [this, sel] { for (const auto& id : sel) reorder(*m_model, m_page, id, -100000); }, any);
+    m->addSeparator();
+    bool locked = false;
+    for (const QString& id : sel) if (const Element* e = element(id)) locked |= e->locked;
+    add(m, "lock", locked ? "lock-open" : "lock", locked ? QStringLiteral("Mở khóa") : QStringLiteral("Khóa"), [this, sel, locked] { setLocked(*m_model, m_page, sel, !locked); }, any);
+    add(m, "hide", "eye-off", QStringLiteral("Ẩn"), [this, sel] { ni::setHidden(*m_model, m_page, sel, true); selectIds({}); }, any);
+    return m;
+}
+
+void CanvasView::contextMenuEvent(QContextMenuEvent* ev) {
+    if (!m_model) return;
+    const QString id = elementAt(mapToScene(ev->pos()));
+    if (!id.isEmpty() && !m_selection.contains(id)) selectIds(selectionUnit(m_model->doc().pages[m_page], id));
+    std::unique_ptr<QMenu> m(buildContextMenu());
+    m->exec(ev->globalPos());
 }
 
 void CanvasView::setPreview(const QImage& img) {
@@ -377,7 +500,7 @@ void CanvasView::mouseMoveEvent(QMouseEvent* ev) {
             for (auto it = m_origRects.begin(); it != m_origRects.end(); ++it) uni = uni.isNull() ? *it : uni.united(*it);
             m_guides.clear();
             if (!noSnap && !uni.isNull()) {
-                QVector<QRectF> others = fold;
+                QVector<QRectF> others = fold + gridSnapLines();
                 for (const auto& e : d.pages[m_page].elements)
                     if (!m_origRects.contains(e.id) && !e.hidden) others << e.rectMm;
                 SnapResult r = snapMove(uni.translated(delta), others, pageRect(), d.settings.safeMarginMm, thr);
@@ -607,8 +730,20 @@ void CanvasView::wheelEvent(QWheelEvent* ev) {
     QGraphicsView::wheelEvent(ev);
 }
 
+void CanvasView::keyReleaseEvent(QKeyEvent* ev) {
+    if (ev->key() == Qt::Key_Backslash && !ev->isAutoRepeat()) {
+        setCompare(false);
+        return;
+    }
+    QGraphicsView::keyReleaseEvent(ev);
+}
+
 void CanvasView::keyPressEvent(QKeyEvent* ev) {
     if (!m_model) return;
+    if (ev->key() == Qt::Key_Backslash) {
+        if (!ev->isAutoRepeat()) setCompare(true);
+        return;
+    }
     const bool ctrl = ev->modifiers() & Qt::ControlModifier;
     const bool shift = ev->modifiers() & Qt::ShiftModifier;
     if (cropMode() && (ev->key() == Qt::Key_Return || ev->key() == Qt::Key_Enter || ev->key() == Qt::Key_Escape)) {
@@ -783,6 +918,49 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
         const double x = d.settings.pageSizeMm.width();
         p->drawLine(QPointF(x, -b), QPointF(x, pr.height() + b));
     }
+    if (m_grid) {
+        p->save();
+        p->setClipRect(pr);
+        const QColor line(255, 255, 255, 150), shade(0, 0, 0, 60);
+        auto pen = [&](Qt::PenStyle st) { QPen q(line, px(1), st); return q; };
+        if (m_grid & GridCustom) {
+            p->setPen(pen(Qt::SolidLine));
+            p->setOpacity(0.55);
+            for (int i = 1; i < m_gridCols; ++i) p->drawLine(QPointF(pr.width() * i / m_gridCols, 0), QPointF(pr.width() * i / m_gridCols, pr.height()));
+            for (int i = 1; i < m_gridRows; ++i) p->drawLine(QPointF(0, pr.height() * i / m_gridRows), QPointF(pr.width(), pr.height() * i / m_gridRows));
+            p->setOpacity(1);
+        }
+        if (m_grid & GridThirds) {
+            p->setPen(pen(Qt::SolidLine));
+            for (double k : {1.0 / 3, 2.0 / 3}) {
+                p->drawLine(QPointF(pr.width() * k, 0), QPointF(pr.width() * k, pr.height()));
+                p->drawLine(QPointF(0, pr.height() * k), QPointF(pr.width(), pr.height() * k));
+            }
+        }
+        if (m_grid & GridCenter) {
+            p->setPen(QPen(QColor(227, 163, 95, 220), px(1), Qt::DashLine));
+            p->drawLine(QPointF(pr.center().x(), 0), QPointF(pr.center().x(), pr.height()));
+            p->drawLine(QPointF(0, pr.center().y()), QPointF(pr.width(), pr.center().y()));
+        }
+        if (m_grid & GridSocialSafe) {
+            const double aspect = pr.height() / std::max(1.0, pr.width());
+            if (aspect > 1.6) {  // story / reel: UI covers the top ~13% and bottom ~18%
+                p->fillRect(QRectF(0, 0, pr.width(), pr.height() * 0.13), shade);
+                p->fillRect(QRectF(0, pr.height() * 0.82, pr.width(), pr.height() * 0.18), shade);
+                p->setPen(pen(Qt::DashLine));
+                p->drawLine(QPointF(0, pr.height() * 0.13), QPointF(pr.width(), pr.height() * 0.13));
+                p->drawLine(QPointF(0, pr.height() * 0.82), QPointF(pr.width(), pr.height() * 0.82));
+            } else {  // feed: show the 1:1 grid crop and the 4:5 frame
+                p->setPen(pen(Qt::DashLine));
+                const double sq = std::min(pr.width(), pr.height());
+                p->drawRect(QRectF(pr.center() - QPointF(sq / 2, sq / 2), QSizeF(sq, sq)));
+                const double h45 = std::min(pr.height(), pr.width() * 1.25), w45 = h45 / 1.25;
+                p->setPen(pen(Qt::DotLine));
+                p->drawRect(QRectF(pr.center() - QPointF(w45 / 2, h45 / 2), QSizeF(w45, h45)));
+            }
+        }
+        p->restore();
+    }
     if (!m_preview.isNull()) {
         p->drawImage(pr, m_preview);
         p->restore();
@@ -828,6 +1006,26 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
     for (const auto& g : m_guides) {
         if (g.orientation == Qt::Vertical) p->drawLine(QPointF(g.posMm, -b - 20), QPointF(g.posMm, pr.height() + b + 20));
         else p->drawLine(QPointF(-b - 20, g.posMm), QPointF(pr.width() + b + 20, g.posMm));
+    }
+    if (const QString info = dragInfo(); !info.isEmpty()) {
+        const QRectF sb = selectionBounds();
+        QFont f = font();
+        f.setPixelSize(12);
+        f.setWeight(QFont::DemiBold);
+        const QFontMetricsF fm(f);
+        const double s = px(1);  // scene units per screen pixel
+        const QSizeF box((fm.horizontalAdvance(info) + 16) * s, (fm.height() + 8) * s);
+        QRectF pill(QPointF(sb.center().x() - box.width() / 2, sb.bottom() + 10 * s), box);
+        p->save();
+        p->setPen(Qt::NoPen);
+        p->setBrush(QColor(30, 136, 229));
+        p->drawRoundedRect(pill, box.height() / 2, box.height() / 2);
+        p->translate(pill.topLeft());
+        p->scale(s, s);
+        p->setFont(f);
+        p->setPen(Qt::white);
+        p->drawText(QRectF(QPointF(0, 0), box / s), Qt::AlignCenter, info);
+        p->restore();
     }
     p->restore();
 }

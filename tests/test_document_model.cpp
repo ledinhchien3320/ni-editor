@@ -61,6 +61,24 @@ private slots:
         QCOMPARE(selectionUnit(p, "e1"), QStringList({"e0", "e1"}));
         QCOMPARE(selectionUnit(p, "e2"), QStringList({"e2"}));
     }
+    void test_alignToSelectionBounds() {
+        DocumentModel m(docWith3());  // e0 (0,10) e1 (10,10) e2 (20,10), each 50×20
+        moveElements(m, 0, {"e1"}, QPointF(0, 30), -1);
+        alignElements(m, 0, {"e0", "e1", "e2"}, AlignHow::Bottom);
+        for (const auto& e : m.doc().pages[0].elements) QCOMPARE(e.rectMm.bottom(), 60.0);
+        alignElements(m, 0, {"e0", "e1", "e2"}, AlignHow::HCenter);
+        for (const auto& e : m.doc().pages[0].elements) QCOMPARE(e.rectMm.center().x(), 35.0);  // centre of bounds 0..70
+    }
+    void test_distributeEvenGaps() {
+        DocumentModel m(docWith3());
+        moveElements(m, 0, {"e1"}, QPointF(5, 0), -1);   // e1 at x=15
+        moveElements(m, 0, {"e2"}, QPointF(80, 0), -1);  // e2 at x=100
+        distributeElements(m, 0, {"e0", "e1", "e2"}, Qt::Horizontal);
+        const auto& els = m.doc().pages[0].elements;
+        QCOMPARE(els[1].rectMm.left() - els[0].rectMm.right(), els[2].rectMm.left() - els[1].rectMm.right());
+        QCOMPARE(els[0].rectMm.left(), 0.0);   // outermost stay put
+        QCOMPARE(els[2].rectMm.left(), 100.0);
+    }
     void test_undoRedoMove() {
         DocumentModel m(docWith3());
         QSignalSpy spy(&m, &DocumentModel::pageChanged);

@@ -12,6 +12,7 @@ namespace ni {
 
 class ElementItem;
 }
+class QMenu;
 class QPlainTextEdit;
 namespace ni {
 
@@ -19,6 +20,15 @@ class CanvasView : public QGraphicsView {
     Q_OBJECT
 public:
     CanvasView(DocumentModel*, ImageProvider*, const FontLibrary*, QWidget* parent = nullptr);
+    enum GridFlag { GridThirds = 1, GridCenter = 2, GridCustom = 4, GridSocialSafe = 8 };
+    void setGridFlags(int flags);
+    int gridFlags() const { return m_grid; }
+    void setCustomGrid(int columns, int rows);
+    void setCompare(bool on);  // before/after: hide everything except the photos while true
+    bool compare() const { return m_compare; }
+    bool enableGpu();          // draw through OpenGL; false if not available on this platform
+    QMenu* buildContextMenu(); // caller owns
+    QString dragInfo() const;  // live "X · Y" / "W × H" readout while moving or resizing; empty otherwise
     void setModel(DocumentModel*);
     void setPage(int page);
     int page() const { return m_page; }
@@ -56,6 +66,8 @@ protected:
     void mouseDoubleClickEvent(QMouseEvent*) override;
     void wheelEvent(QWheelEvent*) override;
     void keyPressEvent(QKeyEvent*) override;
+    void keyReleaseEvent(QKeyEvent*) override;
+    void contextMenuEvent(QContextMenuEvent*) override;
     void dragEnterEvent(QDragEnterEvent*) override;
     void dragMoveEvent(QDragMoveEvent*) override;
     void dropEvent(QDropEvent*) override;
@@ -106,6 +118,10 @@ private:
     CropState m_cropOrig;
 
     QImage m_preview;
+    int m_grid = 0, m_gridCols = 6, m_gridRows = 6;
+    bool m_compare = false;
+    void applyCompareVisibility();
+    QVector<QRectF> gridSnapLines() const;
     QImage m_bgCache;
     QString m_bgKey;
 };

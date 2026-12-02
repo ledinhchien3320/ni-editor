@@ -1,4 +1,5 @@
 #include <QtTest>
+#include <QMenu>
 #include <QMimeData>
 #include <QSignalSpy>
 #include <QStandardPaths>
@@ -111,6 +112,53 @@ private slots:
         img.fill(Qt::darkCyan);
         photo = tmp.filePath("photo.png");
         img.save(photo);
+    }
+    void test_thirdsGridSnaps() {
+        auto f = make();
+        f.view->setGridFlags(CanvasView::GridThirds);
+        // drag the text so its centre lands ~1.5 mm from the vertical third (300/3 = 100 mm)
+        const QRectF r = el(*f.model, "text").rectMm;  // centre x = 70
+        drag(f.view->viewport(), vp(*f.view, r.center()), vp(*f.view, r.center() + QPointF(31.5, 40)));
+        QVERIFY2(std::abs(el(*f.model, "text").rectMm.center().x() - 100.0) < 0.01, qPrintable(QString::number(el(*f.model, "text").rectMm.center().x())));
+    }
+    void test_backslashComparesBeforeAfter() {
+        auto f = make();
+        QGraphicsItem* text = f.view->itemFor("text");
+        QVERIFY(text && text->isVisible());
+        QTest::keyPress(f.view.get(), Qt::Key_Backslash);
+        QVERIFY(!text->isVisible());
+        QVERIFY(f.view->itemFor("f1")->isVisible());  // photos stay
+        QTest::keyRelease(f.view.get(), Qt::Key_Backslash);
+        QVERIFY(text->isVisible());
+    }
+    void test_contextMenuOffersArrangeActions() {
+        auto f = make();
+        f.view->selectIds({"text", "f1"});
+        std::unique_ptr<QMenu> menu(f.view->buildContextMenu());
+        QStringList names;
+        std::function<void(QMenu*)> walk = [&](QMenu* m) {
+            for (QAction* a : m->actions()) {
+                names << a->objectName();
+                if (a->menu()) walk(a->menu());
+            }
+        };
+        walk(menu.get());
+        for (const char* n : {"alignLeft", "alignHCenter", "alignBottom", "bringToFront", "sendToBack", "group", "duplicate", "delete", "lock"})
+            QVERIFY2(names.contains(n), n);
+        for (QAction* a : menu->findChildren<QAction*>()) if (a->objectName() == "alignTop") a->trigger();
+        QCOMPARE(el(*f.model, "text").rectMm.top(), el(*f.model, "f1").rectMm.top());
+    }
+    void test_dragInfoShowsPositionWhileMoving() {
+        auto f = make();
+        QVERIFY(f.view->dragInfo().isEmpty());
+        const QRectF r = el(*f.model, "text").rectMm;
+        const QPoint a = vp(*f.view, r.center());
+        QTest::mousePress(f.view->viewport(), Qt::LeftButton, {}, a);
+        QMouseEvent mv(QEvent::MouseMove, QPointF(a + QPoint(30, 0)), f.view->viewport()->mapToGlobal(QPointF(a + QPoint(30, 0))), Qt::NoButton, Qt::LeftButton, Qt::NoModifier);
+        QApplication::sendEvent(f.view->viewport(), &mv);
+        QVERIFY2(f.view->dragInfo().contains("X"), qPrintable(f.view->dragInfo()));
+        QTest::mouseRelease(f.view->viewport(), Qt::LeftButton, {}, a + QPoint(30, 0));
+        QVERIFY(f.view->dragInfo().isEmpty());
     }
     void test_clickSelectsWholeGroup() {
         auto f = makeGrouped();

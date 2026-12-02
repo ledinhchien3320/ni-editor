@@ -35,12 +35,18 @@ Document syncDecor(const Document& source, const Document& target);
 ExportSettings trayExportSettings(const QString& photoPath);
 
 // Exports run one at a time on a worker thread so the user can move on to the next photo immediately.
+// One-click export targets. Social presets resize to the platform's long edge (never upscale) in sRGB.
+enum class QuickPreset { Print, Facebook, Instagram, Story, Original };
+ExportSettings quickExportSettings(QuickPreset, const Document&, const QString& outputDir);
+QString quickPresetSuffix(QuickPreset);
+
 class ExportQueue : public QObject {
     Q_OBJECT
 public:
     ExportQueue(ImageProvider*, const FontLibrary*, QObject* parent = nullptr);
     ~ExportQueue() override;
-    void enqueue(const QString& photoPath, const Document&);
+    void enqueue(const QString& photoPath, const Document&);  // tray export: <photo dir>/Namitaly Decor/<name>_decor.jpg
+    void enqueue(const QString& key, const Document&, const ExportSettings&);  // finished() reports `key`
     int pending() const { return m_pending; }
     void waitForDone();
 

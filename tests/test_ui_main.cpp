@@ -1,4 +1,9 @@
 #include <QtTest>
+#include "photo_tray.h"
+#include "properties_panel.h"
+#include <QSignalSpy>
+#include <QMenu>
+#include <QToolButton>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QLineEdit>
@@ -149,6 +154,48 @@ private slots:
         QCOMPARE(placed.size(), photos.size());
         QCOMPARE(QSet<QString>(placed.begin(), placed.end()).size(), photos.size());
         QVERIFY(w.document().pages.size() >= 3);
+    }
+    void test_gridMenuTogglesCanvasGrid() {
+        MainWindow w(&fonts);
+        w.openPhotos({photos[0]});
+        auto* b = w.findChild<QToolButton*>("gridButton");
+        QVERIFY(b && b->menu());
+        QAction* thirds = nullptr;
+        for (QAction* a : b->menu()->actions()) if (a->objectName() == "gridThirds") thirds = a;
+        QVERIFY(thirds && thirds->isCheckable());
+        const bool was = w.findChild<CanvasView*>()->gridFlags() & CanvasView::GridThirds;
+        thirds->trigger();
+        QCOMPARE(bool(w.findChild<CanvasView*>()->gridFlags() & CanvasView::GridThirds), !was);
+        thirds->trigger();
+    }
+    void test_focusModeHidesPanels() {
+        MainWindow w(&fonts);
+        w.openPhotos({photos[0]});
+        w.show();
+        auto* props = w.findChild<PropertiesPanel*>();
+        QVERIFY(props && props->isVisible());
+        w.setFocusMode(true);
+        QVERIFY(w.isFocusMode());
+        QVERIFY(!props->isVisible());
+        QVERIFY(!w.findChild<QWidget*>("topbar")->isVisible());
+        QVERIFY(w.findChild<CanvasView*>()->isVisible());
+        w.setFocusMode(false);
+        QVERIFY(props->isVisible());
+    }
+    void test_quickExportMenuWritesNextToPhoto() {
+        MainWindow w(&fonts);
+        w.openPhotos({photos[1]});
+        auto* b = w.findChild<QToolButton*>("quickExportButton");
+        QVERIFY(b && b->menu());
+        QStringList names;
+        for (QAction* a : b->menu()->actions()) names << a->objectName();
+        for (const char* n : {"quickPrint", "quickFacebook", "quickInstagram", "quickStory", "quickOriginal"}) QVERIFY2(names.contains(n), n);
+        QSignalSpy spy(w.exportQueue(), &ExportQueue::finished);
+        for (QAction* a : b->menu()->actions()) if (a->objectName() == "quickOriginal") a->trigger();
+        QVERIFY(spy.wait(20000));
+        QVERIFY(spy.first().at(1).toBool());
+        const QString dir = trayPaths(photos[1]).folder;
+        QVERIFY2(!QDir(dir).entryList({"*_original.jpg"}).isEmpty(), qPrintable(QDir(dir).entryList().join(",")));
     }
     void test_saveAndTitle() {
         MainWindow w(&fonts);

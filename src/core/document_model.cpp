@@ -254,4 +254,74 @@ void setTextSizes(DocumentModel& m, int page, const QStringList& ids, double siz
     }, QStringLiteral("Cỡ chữ"), mergeKey);
 }
 
+namespace {
+struct Unit {
+    QStringList ids;
+    QRectF rect;
+};
+QVector<Unit> unitsOf(const Page& p, const QStringList& ids) {
+    QVector<Unit> units;
+    QHash<QString, int> byGroup;
+    for (const auto& e : p.elements) {
+        if (!ids.contains(e.id) || e.locked) continue;
+        if (!e.groupId.isEmpty() && byGroup.contains(e.groupId)) {
+            Unit& u = units[byGroup[e.groupId]];
+            u.ids << e.id;
+            u.rect = u.rect.united(e.rectMm);
+            continue;
+        }
+        if (!e.groupId.isEmpty()) byGroup[e.groupId] = int(units.size());
+        units.push_back({{e.id}, e.rectMm});
+    }
+    return units;
+}
+void shiftUnits(DocumentModel& m, int page, const QHash<QString, QPointF>& delta, const QString& label) {
+    m.editPage(page, [&](Page& p) {
+        for (auto& e : p.elements)
+            if (delta.contains(e.id)) e.rectMm.translate(delta.value(e.id));
+    }, label);
+}
+}  // namespace
+
+void alignElements(DocumentModel& m, int page, const QStringList& ids, AlignHow how) {
+    const auto units = unitsOf(m.doc().pages[page], ids);
+    if (units.size() < 2) return;
+    QRectF b;
+    for (const auto& u : units) b = b.isNull() ? u.rect : b.united(u.rect);
+    QHash<QString, QPointF> delta;
+    for (const auto& u : units) {
+        QPointF d;
+        switch (how) {
+            case AlignHow::Left: d.setX(b.left() - u.rect.left()); break;
+            case AlignHow::HCenter: d.setX(b.center().x() - u.rect.center().x()); break;
+            case AlignHow::Right: d.setX(b.right() - u.rect.right()); break;
+            case AlignHow::Top: d.setY(b.top() - u.rect.top()); break;
+            case AlignHow::VCenter: d.setY(b.center().y() - u.rect.center().y()); break;
+            case AlignHow::Bottom: d.setY(b.bottom() - u.rect.bottom()); break;
+        }
+        for (const QString& id : u.ids) delta.insert(id, d);
+    }
+    shiftUnits(m, page, delta, QStringLiteral("Căn đều"));
+}
+
+void distributeElements(DocumentModel& m, int page, const QStringList& ids, Qt::Orientation o) {
+    auto units = unitsOf(m.doc().pages[page], ids);
+    if (units.size() < 3) return;
+    const bool h = o == Qt::Horizontal;
+    std::sort(units.begin(), units.end(), [h](const Unit& a, const Unit& b) { return h ? a.rect.left() < b.rect.left() : a.rect.top() < b.rect.top(); });
+    double total = 0;
+    for (const auto& u : units) total += h ? u.rect.width() : u.rect.height();
+    const double span = h ? units.last().rect.right() - units.first().rect.left() : units.last().rect.bottom() - units.first().rect.top();
+    const double gap = (span - total) / (units.size() - 1);
+    double at = h ? units.first().rect.right() + gap : units.first().rect.bottom() + gap;
+    QHash<QString, QPointF> delta;
+    for (int i = 1; i + 1 < units.size(); ++i) {
+        const QRectF r = units[i].rect;
+        const QPointF d = h ? QPointF(at - r.left(), 0) : QPointF(0, at - r.top());
+        for (const QString& id : units[i].ids) delta.insert(id, d);
+        at += (h ? r.width() : r.height()) + gap;
+    }
+    shiftUnits(m, page, delta, QStringLiteral("Phân bố đều"));
+}
+
 }  // namespace ni

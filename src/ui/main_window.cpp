@@ -20,6 +20,9 @@
 #include <QProgressDialog>
 #include <QPushButton>
 #include <QSettings>
+#include <QMenu>
+#include <QGuiApplication>
+#include <QShortcut>
 #include <QStandardPaths>
 #include <QStatusBar>
 #include <QThread>
@@ -107,6 +110,8 @@ MainWindow::~MainWindow() {
 void MainWindow::buildUi() {
     m_exports = std::make_unique<ExportQueue>(m_prov.get(), m_fonts);
     m_canvas = new CanvasView(m_model.get(), m_prov.get(), m_fonts);
+    // Draw the canvas through the graphics card. Must happen before anything is parented to the viewport.
+    if (QSettings().value("view/gpuCanvas", true).toBool()) m_canvas->enableGpu();
     m_browser = new TemplateBrowser(&m_lib, m_prov.get());
     m_props = new PropertiesPanel(m_model.get(), m_fonts, m_prov.get());
     m_strip = new PageStrip(m_model.get(), m_prov.get());
@@ -121,10 +126,11 @@ void MainWindow::buildUi() {
     auto* ev = new QVBoxLayout(m_editor);
     ev->setContentsMargins(0, 0, 0, 0);
     ev->setSpacing(0);
-    ev->addWidget(buildTopBar());
+    buildGridMenu();
+    ev->addWidget(m_topBar = buildTopBar());
     auto* row = new QHBoxLayout;
     row->setSpacing(0);
-    row->addWidget(buildRail());
+    row->addWidget(m_railWidget = buildRail());
     auto* split = new QSplitter(Qt::Horizontal);
     split->setChildrenCollapsible(false);
     m_leftStack = new QStackedWidget;
@@ -188,6 +194,11 @@ void MainWindow::buildUi() {
     });
     connect(m_exports.get(), &ExportQueue::pendingChanged, m_tray, &PhotoTrayWidget::setPendingExports);
     connect(m_exports.get(), &ExportQueue::finished, this, [this](const QString& photo, bool ok, const QString& err) {
+        if (photo.startsWith("quick:")) {
+            if (ok) showToast(m_stack, QStringLiteral("Đã xuất nhanh vào %1").arg(QDir::toNativeSeparators(photo.mid(6))), ToastKind::Success);
+            else showToast(m_stack, QStringLiteral("Không xuất được: %1").arg(err), ToastKind::Error, 6000);
+            return;
+        }
         m_tray->refreshStatus(photo);
         if (ok) showToast(m_stack, QStringLiteral("Đã lưu %1").arg(QFileInfo(trayPaths(photo).exportFile).fileName()), ToastKind::Success);
         else showToast(m_stack, QStringLiteral("Không xuất được %1: %2").arg(QFileInfo(photo).fileName(), err), ToastKind::Error, 6000);
@@ -264,6 +275,16 @@ QWidget* MainWindow::buildTopBar() {
     m_zoomLabel->setAlignment(Qt::AlignCenter);
     tool("zoom-in", QStringLiteral("Phóng to"), [this] { m_canvas->setZoom(m_canvas->zoom() * 1.25); });
     tool("scan-eye", QStringLiteral("Vừa màn hình (Ctrl+0)"), [this] { m_canvas->zoomToFit(); });
+    auto* grid = new QToolButton;
+    grid->setObjectName("gridButton");
+    grid->setIcon(nicon("grid-3x3"));
+    grid->setIconSize(QSize(18, 18));
+    grid->setToolTip(QStringLiteral("Lưới căn chỉnh"));
+    grid->setMenu(m_gridMenu);
+    grid->setPopupMode(QToolButton::InstantPopup);
+    l->addWidget(grid);
+    tool("columns-2", QStringLiteral("So trước / sau (giữ phím \\)"), [] {})->setObjectName("compareButton");
+    tool("maximize", QStringLiteral("Xem toàn màn hình (F)"), [this] { setFocusMode(true); });
     l->addSpacing(12);
     auto* save = new QPushButton(nicon("save"), QStringLiteral(" Lưu"));
     connect(save, &QPushButton::clicked, this, [this] { if (!m_trayPhoto.isEmpty()) saveTrayDesign(); else this->save(); });
@@ -273,7 +294,86 @@ QWidget* MainWindow::buildTopBar() {
     exp->setObjectName("primary");
     connect(exp, &QPushButton::clicked, this, [this] { exportFile(); });
     l->addWidget(exp);
+    auto* quick = new QToolButton;
+    quick->setObjectName("quickExportButton");
+    quick->setIcon(nicon("zap"));
+    quick->setIconSize(QSize(18, 18));
+    quick->setToolTip(QStringLiteral("Xuất nhanh"));
+    quick->setPopupMode(QToolButton::InstantPopup);
+    auto* qm = new QMenu(quick);
+    const struct { const char* name; const char* icon; QString text; QuickPreset p; } presets[] = {
+        {"quickPrint", "printer", QStringLiteral("In ấn — JPEG 100%, Adobe RGB, 300 dpi"), QuickPreset::Print},
+        {"quickFacebook", "globe", QStringLiteral("Facebook — cạnh dài 2048 px, sRGB"), QuickPreset::Facebook},
+        {"quickInstagram", "camera", QStringLiteral("Instagram — cạnh dài 1350 px, sRGB"), QuickPreset::Instagram},
+        {"quickStory", "smartphone", QStringLiteral("Story / Reels — cạnh dài 1920 px, sRGB"), QuickPreset::Story},
+        {"quickOriginal", "image", QStringLiteral("Ảnh gốc — giữ nguyên kích thước"), QuickPreset::Original}};
+    for (const auto& pr : presets) {
+        QAction* a = qm->addAction(nicon(pr.icon), pr.text);
+        a->setObjectName(pr.name);
+        connect(a, &QAction::triggered, this, [this, p = pr.p] { quickExport(p); });
+    }
+    quick->setMenu(qm);
+    l->addWidget(quick);
     return bar;
+}
+
+void MainWindow::buildGridMenu() {
+    m_gridMenu = new QMenu(QStringLiteral("Lưới căn chỉnh"), this);
+    const int saved = QSettings().value("view/gridFlags", 0).toInt();
+    const struct { const char* name; QString text; int flag; } items[] = {
+        {"gridThirds", QStringLiteral("Bố cục 1/3"), CanvasView::GridThirds},
+        {"gridCenter", QStringLiteral("Đường giữa"), CanvasView::GridCenter},
+        {"gridCustom", QStringLiteral("Lưới 6 × 6"), CanvasView::GridCustom},
+        {"gridSocial", QStringLiteral("Vùng an toàn mạng xã hội"), CanvasView::GridSocialSafe}};
+    for (const auto& it : items) {
+        QAction* a = m_gridMenu->addAction(it.text);
+        a->setObjectName(it.name);
+        a->setCheckable(true);
+        a->setChecked(saved & it.flag);
+        connect(a, &QAction::triggered, this, [this, flag = it.flag](bool on) {
+            const int f = on ? (m_canvas->gridFlags() | flag) : (m_canvas->gridFlags() & ~flag);
+            m_canvas->setGridFlags(f);
+            QSettings().setValue("view/gridFlags", f);
+        });
+    }
+    m_canvas->setGridFlags(saved);
+}
+
+void MainWindow::setFocusMode(bool on) {
+    if (on == m_focusMode) return;
+    if (on && m_stack->currentWidget() != m_editor) return;
+    m_focusMode = on;
+    for (QWidget* w : {m_topBar, m_railWidget, static_cast<QWidget*>(m_leftStack), static_cast<QWidget*>(m_props), static_cast<QWidget*>(m_bottom)})
+        w->setVisible(!on);
+    menuBar()->setVisible(!on);
+    statusBar()->setVisible(!on);
+    if (m_floatBar) m_floatBar->setVisible(false);
+    m_exitFocus->setEnabled(on);
+    if (on) {
+        m_wasMaximized = isMaximized();
+        m_canvas->selectIds({});
+        if (QGuiApplication::platformName() != "offscreen") showFullScreen();
+        showToast(m_stack, QStringLiteral("Xem toàn màn hình · Esc để thoát · giữ \\ để so trước/sau"));
+    } else if (isFullScreen()) {
+        m_wasMaximized ? showMaximized() : showNormal();
+    }
+    QTimer::singleShot(0, m_canvas, [this] { m_canvas->zoomToFit(); });
+}
+
+void MainWindow::quickExport(QuickPreset preset) {
+    QString dir;
+    if (!m_trayPhoto.isEmpty()) dir = trayPaths(m_trayPhoto).folder;
+    else if (!m_model->doc().filePath.isEmpty()) dir = QFileInfo(m_model->doc().filePath).absolutePath() + "/" + kDecorFolderName;
+    else {
+        dir = QFileDialog::getExistingDirectory(this, QStringLiteral("Chọn thư mục xuất"), QSettings().value("lastExportDir").toString());
+        if (dir.isEmpty()) return;
+        QSettings().setValue("lastExportDir", dir);
+    }
+    const Document doc = m_model->doc();
+    ExportSettings s = quickExportSettings(preset, doc, dir);
+    if (!m_trayPhoto.isEmpty()) s.namePattern.replace("{name}", QFileInfo(m_trayPhoto).completeBaseName());
+    m_exports->enqueue(QStringLiteral("quick:") + dir, doc, s);
+    showToast(m_stack, QStringLiteral("Đang xuất nhanh (chạy nền)…"));
 }
 
 QWidget* MainWindow::buildRail() {
@@ -511,6 +611,21 @@ void MainWindow::buildMenus() {
     safe->setCheckable(true);
     safe->setChecked(true);
     connect(safe, &QAction::toggled, m_canvas, &CanvasView::setShowSafeArea);
+    view->addMenu(m_gridMenu);
+    view->addSeparator();
+    QAction* focus = act(view, QStringLiteral("Xem toàn màn hình"), QKeySequence(Qt::Key_F11), [this] { setFocusMode(!m_focusMode); });
+    Q_UNUSED(focus);
+    auto* fKey = new QShortcut(QKeySequence(Qt::Key_F), m_canvas, [this] { setFocusMode(!m_focusMode); });
+    fKey->setContext(Qt::WidgetShortcut);
+    m_exitFocus = new QShortcut(QKeySequence(Qt::Key_Escape), this, [this] { setFocusMode(false); });
+    m_exitFocus->setEnabled(false);
+    QAction* gpu = view->addAction(QStringLiteral("Vẽ bằng card đồ hoạ (GPU)"));
+    gpu->setCheckable(true);
+    gpu->setChecked(QSettings().value("view/gpuCanvas", true).toBool());
+    connect(gpu, &QAction::toggled, this, [this](bool on) {
+        QSettings().setValue("view/gpuCanvas", on);
+        showToast(m_stack, QStringLiteral("Khởi động lại NI Editor để áp dụng."));
+    });
 
     QMenu* settings = menuBar()->addMenu(QStringLiteral("&Cài đặt"));
     act(settings, QStringLiteral("Profile màu màn hình…"), {}, [this] {
