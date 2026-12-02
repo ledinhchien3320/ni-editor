@@ -224,6 +224,17 @@ QRectF CanvasView::selectionBounds() const {
     return u;
 }
 
+void CanvasView::setPreview(const QImage& img) {
+    m_preview = img;
+    viewport()->update();
+}
+
+void CanvasView::clearPreview() {
+    if (m_preview.isNull()) return;
+    m_preview = QImage();
+    viewport()->update();
+}
+
 QRect CanvasView::selectionViewportRect() const {
     const QRectF b = selectionBounds();
     return b.isNull() ? QRect() : mapFromScene(b).boundingRect();
@@ -771,6 +782,11 @@ void CanvasView::drawForeground(QPainter* p, const QRectF&) {
         p->setPen(QPen(QColor(0, 0, 0, 110), 0, Qt::DashDotLine));
         const double x = d.settings.pageSizeMm.width();
         p->drawLine(QPointF(x, -b), QPointF(x, pr.height() + b));
+    }
+    if (!m_preview.isNull()) {
+        p->drawImage(pr, m_preview);
+        p->restore();
+        return;  // while previewing a template, the page shows only the preview
     }
     // selection
     const QColor sel(30, 136, 229);

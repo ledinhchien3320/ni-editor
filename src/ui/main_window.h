@@ -45,6 +45,9 @@ public:
     void autoLayoutAlbum(const QStringList& imagePaths);
     void applyTemplateToPage(const QString& templateId);
     void insertTextDecor(const QString& templateId, std::optional<QPointF> posMm = {});
+    void insertDecoration(const QString& svgId);
+    void previewTemplate(const QString& templateId);  // live look on the canvas while hovering the library
+    void clearTemplatePreview();
     bool checkAutosaveRecovery();  // true if a crashed session was restored
 
     // Photo tray workflow (decorate photos one after another; results in "Namitaly Decor" next to the originals).

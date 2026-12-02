@@ -39,6 +39,9 @@ public:
     void setShowSafeArea(bool on) { m_showSafe = on; viewport()->update(); }
     QPointF focusFor(const QString& imagePath) const;
     QRect selectionViewportRect() const;  // selected elements' bounds in viewport pixels (empty if nothing selected)
+    void setPreview(const QImage& pageImage);  // drawn over the page until cleared (template hover preview)
+    void clearPreview();
+    bool hasPreview() const { return !m_preview.isNull(); }
 
 signals:
     void selectionChanged(const QStringList& ids);
@@ -102,6 +105,7 @@ private:
     QString m_cropId;
     CropState m_cropOrig;
 
+    QImage m_preview;
     QImage m_bgCache;
     QString m_bgKey;
 };

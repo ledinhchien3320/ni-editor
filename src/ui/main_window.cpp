@@ -1,4 +1,8 @@
 #include "main_window.h"
+#include "renderer.h"
+#include <QJsonObject>
+#include <QJsonDocument>
+#include <QJsonArray>
 #include "paths.h"
 #include <QAction>
 #include <QApplication>
@@ -161,6 +165,9 @@ void MainWindow::buildUi() {
     connect(m_strip, &PageStrip::pageSelected, this, &MainWindow::setPage);
     connect(m_browser, &TemplateBrowser::applyTemplate, this, &MainWindow::applyTemplateToPage);
     connect(m_browser, &TemplateBrowser::insertTextDecor, this, [this](const QString& id) { insertTextDecor(id); });
+    connect(m_browser, &TemplateBrowser::insertDecoration, this, &MainWindow::insertDecoration);
+    connect(m_browser, &TemplateBrowser::previewRequested, this, &MainWindow::previewTemplate);
+    connect(m_browser, &TemplateBrowser::previewCleared, this, &MainWindow::clearTemplatePreview);
     connect(m_props, &PropertiesPanel::requestCropTool, this, &MainWindow::openCropTool);
     connect(m_props, &PropertiesPanel::requestReplaceImage, this, &MainWindow::replaceImage);
     connect(m_props, &PropertiesPanel::requestBlurredBackground, this, &MainWindow::chooseBlurredBackground);
@@ -682,6 +689,55 @@ void MainWindow::applyTemplateToPage(const QString& id) {
     m_model->editPage(page, [&](Page& p) { applyTemplate(p, s, *t, imgs, *m_prov, &sharedFaceDetector()); }, QStringLiteral("Áp dụng mẫu"));
     QApplication::restoreOverrideCursor();
 }
+
+void MainWindow::insertDecoration(const QString& svgId) {
+    double aspect = 1.0;
+    QFile f(ni::assetsDir() + "/decorations/index.json");
+    if (f.open(QIODevice::ReadOnly))
+        for (const auto& v : QJsonDocument::fromJson(f.readAll()).array())
+            if (v.toObject()["id"].toString() == svgId) aspect = v.toObject()["aspect"].toDouble(1.0);
+    const QSizeF c = m_model->doc().canvasSizeMm();
+    const double pageW = m_model->doc().settings.spread ? c.width() / 2 : c.width();
+    double w = pageW * (aspect > 4 ? 0.4 : 0.3), h = w / aspect;
+    if (h > c.height() * 0.4) { h = c.height() * 0.4; w = h * aspect; }
+    const QPointF centre(m_model->doc().settings.spread ? pageW * 1.5 : c.width() / 2, c.height() / 2);
+    Element e;
+    e.id = newId();
+    e.kind = ElementKind::Decoration;
+    e.rectMm = QRectF(centre - QPointF(w / 2, h / 2), QSizeF(w, h));
+    e.data = DecorationElement{svgId, m_model->doc().settings.kind == DocKind::PhotoDecor ? QColor(Qt::white) : QColor("#3A2E2A")};
+    m_canvas->selectIds({addElement(*m_model, currentPage(), e)});
+}
+
+void MainWindow::previewTemplate(const QString& id) {
+    const Template* t = m_lib.byId(id);
+    if (!t || m_model->doc().pages.isEmpty()) return;
+    Document temp = m_model->doc();
+    const int page = currentPage();
+    if (t->kind == "text") {
+        const QSizeF c = temp.canvasSizeMm();
+        const double pageW = temp.settings.spread ? c.width() / 2 : c.width();
+        double w = pageW * 0.6, h = w / t->aspect;
+        if (h > c.height() * 0.5) { h = c.height() * 0.5; w = h * t->aspect; }
+        const QPointF centre(temp.settings.spread ? pageW * 1.5 : c.width() / 2, c.height() * 0.7);
+        temp.pages[page].elements += placeTextDecor(*t, QRectF(centre - QPointF(w / 2, h / 2), QSizeF(w, h)), c.height());
+    } else {
+        QStringList imgs;
+        for (const auto& e : temp.pages[page].elements)
+            if (auto* im = std::get_if<ImageElement>(&e.data); im && !im->path.isEmpty()) imgs << im->path;
+        applyTemplate(temp.pages[page], temp.settings, *t, imgs, *m_prov, nullptr);  // no face detection: keep hover snappy
+    }
+    RenderOptions o;
+    o.preview = true;
+    o.includeBleed = false;
+    o.drawLogo = true;
+    const QSizeF c = temp.canvasSizeMm();
+    const double targetPx = std::max(400.0, m_canvas->viewport()->width() * devicePixelRatioF());
+    o.dpi = std::clamp(int(targetPx / (c.width() / 25.4)), 30, 300);
+    m_canvas->setPreview(renderPage(temp, page, *m_prov, o));
+}
+
+void MainWindow::clearTemplatePreview() { m_canvas->clearPreview(); }
 
 void MainWindow::insertTextDecor(const QString& id, std::optional<QPointF> pos) {
     const Template* t = m_lib.byId(id);

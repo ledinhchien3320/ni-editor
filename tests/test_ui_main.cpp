@@ -62,6 +62,35 @@ private slots:
         QVERIFY(item);
         QCOMPARE(item->displayText(), QStringLiteral("Ngọc Ánh & Đức Huy"));
     }
+    void test_hoverPreviewNeverTouchesTheDesign() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.kind = DocKind::PhotoDecor;
+        d.settings.pageSizeMm = QSizeF(200, 150);
+        d.pages << Page{newId(), {}, {}};
+        w.setDocument(d);
+        const QString textId = w.templateLibrary().query("text").first()->id;
+        w.previewTemplate(textId);
+        QVERIFY(w.canvas()->hasPreview());
+        QCOMPARE(w.document().pages[0].elements.size(), 0);
+        QCOMPARE(w.model()->undoStack()->count(), 0);
+        w.clearTemplatePreview();
+        QVERIFY(!w.canvas()->hasPreview());
+    }
+    void test_insertDecorationAddsOrnament() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.kind = DocKind::PhotoDecor;
+        d.settings.pageSizeMm = QSizeF(200, 150);
+        d.pages << Page{newId(), {}, {}};
+        w.setDocument(d);
+        w.insertDecoration("reportage-01");
+        QCOMPARE(w.document().pages[0].elements.size(), 1);
+        const Element& e = w.document().pages[0].elements[0];
+        QCOMPARE(e.kind, ElementKind::Decoration);
+        QVERIFY(std::abs(e.rectMm.width() / e.rectMm.height() - 1.5) < 0.01);  // keeps the ornament's own shape
+        QCOMPARE(w.canvas()->selectedIds(), QStringList({e.id}));
+    }
     void test_coupleDialogEditsBrand() {
         CoupleInfo c;
         CoupleInfoDialog dlg(c);
