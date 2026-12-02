@@ -187,7 +187,8 @@ private slots:
             for (const auto& x : t->texts) {
                 QVERIFY2(!x.text.contains("{{"), qPrintable(t->id + ": " + x.text));
                 if (x.text.contains('\n')) {
-                    for (QChar c : QString(x.text).remove('\n')) {  // only vertical CJK may stack characters
+                    const QString stacked = QString(x.text).remove('\n');  // own the string: the loop must not run over a dead temporary
+                    for (QChar c : stacked) {  // only vertical CJK may stack characters
                         const ushort u = c.unicode();
                         const bool cjk = (u >= 0x3400 && u <= 0x9FFF) || (u >= 0xF900 && u <= 0xFAFF) || (u >= 0xAC00 && u <= 0xD7AF) || (u >= 0x1100 && u <= 0x11FF) || (u >= 0x3130 && u <= 0x318F);
                         QVERIFY2(cjk || c.isSpace(), qPrintable(t->id + QStringLiteral(" U+%1 in ").arg(u, 4, 16, QChar('0')) + x.text.toUtf8().toHex(' ')));
