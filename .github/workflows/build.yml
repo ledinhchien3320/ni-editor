@@ -87,16 +87,23 @@ jobs:
           cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DNI_BUILD_TESTS=ON -DCMAKE_PREFIX_PATH="$(brew --prefix qt)" ${OpenCV_DIR:+-DOpenCV_DIR="$OpenCV_DIR"}
           cmake --build build
       - name: Test
-        run: QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
+        run: QT_QPA_PLATFORM=offscreen QTEST_FUNCTION_TIMEOUT=60000 ctest --test-dir build --output-on-failure --timeout 150
       - name: Diagnose failing tests
         if: failure()
         run: |
           export QT_QPA_PLATFORM=offscreen
           for t in build/tests/test_*; do
             [ -x "$t" ] || continue
-            if ! "$t" -silent >/dev/null 2>&1; then
-              echo "=== $t"
-              lldb --batch -o run -o "bt 25" -o quit -- "$t" 2>&1 | tail -60
+            "$t" -v1 > out.txt 2>&1 &
+            pid=$!
+            for i in $(seq 1 40); do kill -0 $pid 2>/dev/null || break; sleep 1; done
+            if kill -0 $pid 2>/dev/null; then
+              echo "=== HANG $t"
+              grep -E "INFO|PASS|FAIL|QWARN" out.txt | tail -12
+              lldb -p $pid --batch -o "thread backtrace all" -o detach 2>&1 | grep -E "frame #|thread #" | head -120
+              kill -9 $pid
+            else
+              wait $pid || { echo "=== FAIL $t"; grep -E "FAIL|Loc|QFATAL" out.txt | head -20; }
             fi
           done
       - name: Bundle
