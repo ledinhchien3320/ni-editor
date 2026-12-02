@@ -1,0 +1,83 @@
+{
+ "id": "text-lx-011",
+ "kind": "text",
+ "name": "Chữ xoay cạnh · the vows",
+ "aspect": 1.5,
+ "tags": [
+  "Tối giản",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.66333,
+    0.4475,
+    0.57333,
+    0.105
+   ],
+   "text": "NAMITALY BRIDAL",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.063,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   },
+   "rotation": 90
+  },
+  {
+   "rect": [
+    0.04,
+    0.2,
+    0.8,
+    0.34
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.58,
+    0.8,
+    0.1
+   ],
+   "text": "영원히 함께",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.04,
+    0.74,
+    0.3,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

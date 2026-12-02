@@ -1,0 +1,136 @@
+{
+ "id": "text-lx-054",
+ "kind": "text",
+ "name": "Vé / nhãn · Just Married",
+ "aspect": 3.0,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.53,
+    0.1,
+    0.4,
+    0.14
+   ],
+   "text": "N°08",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.1,
+    0.4,
+    0.14
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.3,
+    0.86,
+    0.36
+   ],
+   "text": "Just Married",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.28,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.43,
+    0.74,
+    0.5,
+    0.14
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.065,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.72,
+    0.33,
+    0.16
+   ],
+   "text": "百年",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "frame-09",
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "line-01",
+   "rect": [
+    0.07,
+    0.27,
+    0.86,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "line-01",
+   "rect": [
+    0.07,
+    0.69,
+    0.86,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

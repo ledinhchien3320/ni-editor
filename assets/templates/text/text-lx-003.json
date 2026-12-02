@@ -1,0 +1,70 @@
+{
+ "id": "text-lx-003",
+ "kind": "text",
+ "name": "Cột chữ dọc · Our Love Story",
+ "aspect": 0.75,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.06,
+    0.24,
+    0.88
+   ],
+   "text": "余\n生",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.32,
+    0.14,
+    0.64,
+    0.34
+   ],
+   "text": "Our Love Story",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.11,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.32,
+    0.52,
+    0.64,
+    0.08
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1361,6 +1361,304 @@ def fanpage_templates():
         tr = grid(1, 2, sa, 0, 0.01, pin(R, 22))
         spread("Ba ảnh dọc", tl + tr, tags=["3 ảnh"])
 
+# --------------------------------------------------------------------------- Dec 2026: varied text compositions
+def variety_text_templates():
+    """The first library repeated one composition (big line, caps line, signature, centred) in different fonts. These
+    16 compositions — vertical CJK columns, turned side lines, hollow letters, staircases, justified blocks, corner
+    splits, tickets, hairline strips, tall banners, tilted script, faint big glyphs, two columns, quotes, letter
+    grids, caption posts, hollow numerals — each come in 8 shapes and are spread over every style."""
+    n = [0]
+
+    def nid():
+        n[0] += 1
+        return f"text-lx-{n[0]:03d}"
+
+    THIN = pick(["WindSong", "Ephesis", "Ms Madi", "The Nautigal", "Hurricane", "Corinthia"])
+    ROMAN = pick(["Great Vibes", "Allura", "Alex Brush", "Pinyon Script", "Imperial Script", "Birthstone", "Dancing Script"])
+    DIDOT = pick(["Playfair Display", "Libre Bodoni", "Prata", "Cormorant Garamond", "EB Garamond", "Fraunces", "Lora"])
+    CAPS = pick(["Montserrat", "Josefin Sans", "Be Vietnam Pro", "Raleway", "Urbanist", "Questrial"])
+    BIG = pick(["Oswald", "Big Shoulders Display"])
+    GEO = pick(["Montserrat", "Unbounded", "Space Grotesk", "Archivo"])
+    ZHF, KRF = "Noto Serif SC", "Noto Serif KR"
+    STYLES = ["Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự", "Nghi lễ"]
+    CAPS_LINES = ["NAMITALY STUDIO", "GLOW HOUSE", "NAMITALY  ·  GLOW HOUSE", "PHOTOGRAPHY BY NAMITALY", "WEDDING SNAP  ·  NAMITALY",
+                  "SHOT AT GLOW HOUSE", "NAMITALY BRIDAL", "A NAMITALY STORY"]
+    KO_STACK = ["너와나", "우리둘", "사랑해", "봄날", "함께", "영원히", "설렘", "첫눈"]
+    ZH_STACK = ["一生一世", "爱你", "余生", "执子之手", "白首", "岁月静好", "心动", "良缘"]
+    KO = ["우리의 봄날", "너와 나", "오늘부터 우리", "영원히 함께", "설레는 하루", "너의 곁에서", "소중한 순간", "늘 지금처럼"]
+    ZHL = ["余生请多指教", "一生一世", "爱你如初", "白首不分离", "甜蜜时光", "岁月静好", "我们结婚啦", "幸福的模样"]
+    C = {  # per style: en title, single word, script phrase, three words, quote (2 lines), CJK line/stack and font
+        "Hàn Quốc": dict(en=["our spring", "you & me", "always us", "sweet days", "with love", "just us two", "in your arms", "softly yours"],
+                         word=["SPRING", "LOVE", "YOURS", "SWEET", "BLOOM", "DEAR", "HUG", "US"],
+                         w3=[("YOU", "AND", "ME"), ("ONLY", "US", "TWO"), ("SOFT", "SPRING", "DAYS"), ("HOLD", "MY", "HAND")],
+                         q=[("you are my favorite", "kind of morning"), ("little moments,", "big love")], cjk=KO, stack=KO_STACK, f=KRF),
+        "Trung Quốc": dict(en=["Love Story", "Forever", "True Love", "Together", "My Love", "The One", "Sweet Heart", "Love Diary"],
+                           word=["AMOUR", "LOVE", "BLISS", "DESTINY", "YOURS", "FOREVER", "ONE", "ROMANCE"],
+                           w3=[("TWO", "HEARTS", "ONE"), ("LOVE", "IS", "HOME"), ("FOR", "THE", "REST"), ("MEANT", "TO", "BE")],
+                           q=[("for the rest of my life", "please take care of me"), ("hand in hand", "until we grow old")],
+                           cjk=ZHL, stack=ZH_STACK, f=ZHF),
+        "Việt Nam": dict(en=["Happy Wedding", "Just Married", "Our Love Story", "Forever Love", "The Big Day", "Love Forever", "Sweet Love", "Wedding Day"],
+                         word=["WEDDING", "LOVE", "FOREVER", "BRIDE", "VOWS", "JOY", "HAPPY", "DAY"],
+                         w3=[("JUST", "MARRIED", "TODAY"), ("THE", "BIG", "DAY"), ("LOVE", "WINS", "ALWAYS"), ("HAPPY", "EVER", "AFTER")],
+                         q=[("today I marry", "my best friend"), ("and so the adventure", "begins")], cjk=ZHL, stack=ZH_STACK, f=ZHF),
+        "Tạp chí": dict(en=["The Love Issue", "Bridal Edit", "Cover Story", "Spring Issue", "The Wedding Edit", "Special Edition", "Vol. 26", "The Bride"],
+                        word=["ISSUE", "EDIT", "COVER", "BRIDE", "STYLE", "MODE", "MUSE", "ICON"],
+                        w3=[("THE", "LOVE", "ISSUE"), ("BRIDE", "OF THE", "YEAR"), ("COVER", "STORY", "N°07"), ("THE", "NEW", "ROMANCE")],
+                        q=[("love never goes", "out of style"), ("the art of", "being together")], cjk=KO, stack=KO_STACK, f=KRF),
+        "Viết tay": dict(en=["my favorite chapter", "hand in hand", "here's to us", "still falling", "the start of us", "everyday love", "golden us", "you, always"],
+                         word=["LOVE", "YOU", "ALWAYS", "DEAR", "HONEY", "MINE", "OURS", "BLISS"],
+                         w3=[("hello", "my", "love"), ("you", "&", "me"), ("our", "little", "world"), ("sweet", "sweet", "love")],
+                         q=[("I choose you,", "again and again"), ("you are my", "sunshine")], cjk=ZHL, stack=ZH_STACK, f=ZHF),
+        "Tối giản": dict(en=["wedding snap", "quiet love", "soft hours", "the vows", "golden hour", "after the vows", "last dance", "a quiet moment"],
+                         word=["QUIET", "SOFT", "PURE", "STILL", "LIGHT", "CALM", "TRUE", "ONE"],
+                         w3=[("LESS", "BUT", "TRUE"), ("SLOW", "SOFT", "LOVE"), ("ONE", "QUIET", "DAY"), ("JUST", "THE", "TWO")],
+                         q=[("simply,", "us"), ("nothing more,", "nothing less")], cjk=KO, stack=KO_STACK, f=KRF),
+        "Phóng sự": dict(en=["Getting Ready", "First Look", "The Vows", "Tea Ceremony", "The Entrance", "Cake & Toast", "First Dance", "Into the Night"],
+                         word=["REAL", "CANDID", "LIVE", "FRAME", "ROLL", "TAKE", "SCENE", "DAY"],
+                         w3=[("NO", "POSE", "NEEDED"), ("AS", "IT", "HAPPENED"), ("FROM", "MORNING", "TO NIGHT"), ("REAL", "TEARS", "REAL LOVE")],
+                         q=[("the moments you were", "too busy to see"), ("nothing staged,", "everything felt")], cjk=ZHL, stack=ZH_STACK, f=ZHF),
+        "Nghi lễ": dict(en=["Tea Ceremony", "The Engagement", "Welcoming the Bride", "Family Blessing", "Wedding Ceremony", "The Reception", "Our Vows", "Just Married"],
+                        word=["VOWS", "BLESSED", "UNION", "FAMILY", "PROMISE", "TOGETHER", "HONOR", "UNITY"],
+                        w3=[("TWO", "FAMILIES", "ONE"), ("TEA", "FOR", "TWO"), ("BLESSED", "AND", "WED"), ("ONE", "PROMISE", "FOREVER")],
+                        q=[("two families,", "one love"), ("with the blessing", "of our parents")], cjk=ZHL, stack=["囍", "良缘", "喜结", "百年"], f=ZHF),
+    }
+
+    def col(i):
+        return INK if i % 3 == 2 else WHITE
+
+    def faint(c):
+        return ("#55" if c == WHITE else "#33") + c[3:]
+
+    def turned(cx, cy, along, across, A):
+        """Unturned rect of a 90°-turned line centred at (cx, cy): `along` = height it covers, `across` = width it covers."""
+        w, h = along / A, across * A
+        return [cx - w / 2, cy - h / 2, w, h]
+
+    def emit_t(name, style, A, texts, decos=()):
+        import math
+        for x in texts:
+            r = x["rect"]
+            if not x.get("rotation"):
+                assert r[0] >= -1e-6 and r[1] >= -1e-6 and r[0] + r[2] <= 1 + 1e-6 and r[1] + r[3] <= 1 + 1e-6, (name, x)
+            else:  # same rule as the app: the turned box must stay inside
+                a = math.radians(x["rotation"])
+                W, H = r[2] * A, r[3]
+                bw = (abs(W * math.cos(a)) + abs(H * math.sin(a))) / A
+                bh = abs(W * math.sin(a)) + abs(H * math.cos(a))
+                cx, cy = r[0] + r[2] / 2, r[1] + r[3] / 2
+                assert cx - bw / 2 >= -1e-3 and cx + bw / 2 <= 1 + 1e-3 and cy - bh / 2 >= -1e-3 and cy + bh / 2 <= 1 + 1e-3, (name, x)
+        emit({"id": nid(), "kind": "text", "name": name, "aspect": A, "tags": [style, "bố cục mới"], "texts": texts, "decorations": list(decos)})
+
+    def stack_text(s):
+        return "\n".join(s)
+
+    def mirror(x, w, m):
+        return 1 - x - w if m else x
+
+    def al(a, m):
+        return {"left": "right", "right": "left"}.get(a, a) if m else a
+
+    arche = []
+
+    def A1(v, st, c, k):  # vertical CJK column beside an English block
+        m, A, extra = v % 2, [1.3, 0.75][(v // 2) % 2], v // 4
+        stack = c["stack"][k % len(c["stack"])]
+        nch = len(stack)
+        colw = 0.16 if A > 1 else 0.24
+        t = [txt([mirror(0.04, colw, m), 0.06, colw, 0.88], stack_text(stack), c["f"], min(0.22, 0.8 / nch / 1.15), col(k), lineHeight=1.1)]
+        bx = mirror(0.04 + colw + 0.04, 1 - colw - 0.12, m)
+        bw = 1 - colw - 0.12
+        t += [txt([bx, 0.3 if A > 1 else 0.14, bw, 0.26 if A > 1 else 0.34], c["en"][k], DIDOT[k % len(DIDOT)], 0.16 if A > 1 else 0.11, col(k), align=al("left", m)),
+              txt([bx, 0.58 if A > 1 else 0.52, bw, 0.08], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.045 if A > 1 else 0.03, col(k), align=al("left", m), letterSpacingPct=50)]
+        decos = [deco("line-01", [bx, 0.7 if A > 1 else 0.64, bw * 0.4, 0.01], col(k))] if extra else []
+        if m and decos:
+            decos[0]["rect"][0] = bx + bw * 0.6
+        return "Cột chữ dọc", A, t, decos
+    arche.append(A1)
+
+    def A2(v, st, c, k):  # turned caps line along a side, title across
+        m, A, extra = v % 2, [1.0, 1.5][(v // 2) % 2], v // 4
+        side = 0.95 if not m else 0.05
+        t = [dict(txt(turned(side, 0.5, 0.86, 0.07, A), CAPS_LINES[(k + 3) % 8], CAPS[k % len(CAPS)], 0.07 * A * 0.6, col(k), letterSpacingPct=60), rotation=90 if not m else -90),
+             txt([mirror(0.04, 0.8, m), 0.2 if not extra else 0.5, 0.8, 0.34], c["en"][k], ROMAN[k % len(ROMAN)] if extra else DIDOT[k % len(DIDOT)], 0.22, col(k), align=al("left", m)),
+             txt([mirror(0.04, 0.8, m), 0.58 if not extra else 0.1, 0.8, 0.1], c["cjk"][k % len(c["cjk"])], c["f"], 0.06, col(k), align=al("left", m), letterSpacingPct=15)]
+        return "Chữ xoay cạnh", A, t, [deco("line-01", [mirror(0.04, 0.3, m), 0.74, 0.3, 0.01], col(k))]
+    arche.append(A2)
+
+    def A3(v, st, c, k):  # hollow (outlined) big word with solid script across
+        m, A, extra = v % 2, [2.2, 1.4][(v // 2) % 2], v // 4
+        word = c["word"][k]
+        wy, sy = (0.05, 0.32) if not extra else (0.3, 0.02)
+        t = [dict(txt([0, wy, 1, 0.55], word, BIG[k % len(BIG)] if extra else DIDOT[k % len(DIDOT)], 0.5, "#00FFFFFF", outline=True,
+                      outlineColor=col(k), letterSpacingPct=4), outlineRel=0.008),
+             txt([0.1 + (0.25 if m else 0), sy, 0.65, 0.34], c["en"][k].lower(), ROMAN[(k + 2) % len(ROMAN)], 0.26, col(k),
+                 align="right" if m else "center"),
+             txt([0.15, 0.78 if not extra else 0.88, 0.7, 0.1], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.055, col(k), letterSpacingPct=55)]
+        return "Chữ rỗng viền", A, t, []
+    arche.append(A3)
+
+    def A4(v, st, c, k):  # staircase of three words
+        m, A, extra = v % 2, [1.2, 1.7][(v // 2) % 2], v // 4
+        w1, w2, w3 = c["w3"][k % len(c["w3"])]
+        t = []
+        for j, (w, fam, size) in enumerate(((w1, DIDOT[k % len(DIDOT)], 0.2), (w2, ROMAN[k % len(ROMAN)], 0.24), (w3, DIDOT[(k + 1) % len(DIDOT)], 0.2))):
+            x = 0.04 + j * 0.16
+            t.append(txt([mirror(x, 0.62, m), 0.04 + j * 0.25, 0.62, 0.26], w, fam, size, col(k), align=al("left", m), letterSpacingPct=6 if j != 1 else 0))
+        t.append(txt([mirror(0.04, 0.5, not m), 0.84, 0.5, 0.08], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.045, col(k), align=al("right", m), letterSpacingPct=50))
+        if extra:
+            t.append(txt([mirror(0.72, 0.24, m), 0.1, 0.24, 0.1], c["stack"][k % len(c["stack"])], c["f"], 0.06, col(k), align=al("right", m)))
+        return "Bậc thang", A, t, []
+    arche.append(A4)
+
+    def A5(v, st, c, k):  # justified block: every line the same width
+        m, A, extra = v % 2, [1.0, 0.6][(v // 2) % 2], v // 4
+        w1, w2, w3 = c["w3"][(k + 1) % len(c["w3"])]
+        x0, w = (0.1, 0.8) if not m else (0.18, 0.64)
+        lines = [(w1, 0.17), (w2, 0.27), (w3, 0.17)]
+        t, y = [], 0.04
+        for j, (word, h) in enumerate(lines):
+            t.append(txt([x0, y, w, h], word.upper(), [BIG, DIDOT, CAPS][j][k % 2], h * 0.9, col(k), letterSpacingPct=3))
+            y += h + 0.02
+        t.append(txt([x0, y + 0.02, w, 0.08], CAPS_LINES[(k + 2) % 8], CAPS[(k + 1) % len(CAPS)], 0.04, col(k), letterSpacingPct=80))
+        if extra:
+            t.append(txt([x0, y + 0.13, w, 0.12], c["en"][k].lower(), THIN[k % len(THIN)], 0.1, col(k)))
+        return "Khối căn đều", A, t, [deco("line-01", [x0, y - 0.005, w, 0.008], col(k))]
+    arche.append(A5)
+
+    def A6(v, st, c, k):  # corner split: big top-left, caption bottom-right
+        m, A, extra = v % 2, [1.8, 1.2][(v // 2) % 2], v // 4
+        t = [txt([mirror(0.0, 0.7, m), 0.0, 0.7, 0.42], c["en"][k], DIDOT[(k + 3) % len(DIDOT)], 0.3, col(k), align=al("left", m)),
+             txt([mirror(0.45, 0.55, m), 0.74, 0.55, 0.1], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.05, col(k), align=al("right", m), letterSpacingPct=50),
+             txt([mirror(0.45, 0.55, m), 0.86, 0.55, 0.1], c["cjk"][k % len(c["cjk"])], c["f"], 0.055, col(k), align=al("right", m), letterSpacingPct=12)]
+        if extra:
+            t.append(txt([mirror(0.0, 0.4, m), 0.46, 0.4, 0.14], c["word"][k].lower(), THIN[k % len(THIN)], 0.12, col(k), align=al("left", m)))
+        return "Chia góc", A, t, [deco("line-01", [0.3, 0.66, 0.4, 0.01], col(k))]
+    arche.append(A6)
+
+    def A7(v, st, c, k):  # ticket / label in a hairline frame
+        m, A, extra = v % 2, [3.0, 1.6][(v // 2) % 2], v // 4
+        t = [txt([mirror(0.07, 0.4, m), 0.1, 0.4, 0.14], f"N°{k + 1:02d}", STAMP[0], 0.09, col(k), align=al("left", m)),
+             txt([mirror(0.53, 0.4, m), 0.1, 0.4, 0.14], "GLOW HOUSE", CAPS[k % len(CAPS)], 0.07, col(k), align=al("right", m), letterSpacingPct=50),
+             txt([0.07, 0.3, 0.86, 0.36], c["en"][k], ROMAN[k % len(ROMAN)] if m else DIDOT[k % len(DIDOT)], 0.28, col(k), align="left" if extra else "center"),
+             txt([mirror(0.07, 0.5, m), 0.74, 0.5, 0.14], "NAMITALY STUDIO", CAPS[(k + 1) % len(CAPS)], 0.065, col(k), align=al("left", m), letterSpacingPct=45),
+             txt([mirror(0.6, 0.33, m), 0.72, 0.33, 0.16], c["stack"][k % len(c["stack"])], c["f"], 0.08, col(k), align=al("right", m))]
+        return "Vé / nhãn", A, t, [deco("frame-09" if A > 2.5 else "frame-02", [0, 0, 1, 1], col(k)),
+                                   deco("line-01", [0.07, 0.27, 0.86, 0.01], col(k)), deco("line-01", [0.07, 0.69, 0.86, 0.01], col(k))]
+    arche.append(A7)
+
+    def A8(v, st, c, k):  # hairline strip
+        m, A, extra = v % 2, [7.0, 5.0][(v // 2) % 2], v // 4
+        if not extra:
+            short = ["NAMITALY", "GLOW HOUSE", "WEDDING SNAP", "NAMITALY STUDIO"][k % 4] if not m else c["word"][k]
+            t = [txt([0.24, 0.27, 0.52, 0.46], short, CAPS[k % len(CAPS)], 0.38, col(k), letterSpacingPct=45),
+                 txt([0.84, 0.2, 0.16, 0.6], c["stack"][k % len(c["stack"])], c["f"], 0.4, col(k), align="right")]
+            d = [deco("line-01", [0.02, 0.49, 0.2, 0.02], col(k)), deco("line-01", [0.78 if not m else 0.62, 0.49, 0.05, 0.02], col(k))]
+        else:
+            t = [txt([0.0, 0.0, 0.42, 1.0], c["en"][k], ROMAN[k % len(ROMAN)], 0.7, col(k), align="left" if not m else "right"),
+                 txt([0.52, 0.3, 0.48, 0.4], ["NAMITALY", "GLOW HOUSE", "WEDDING SNAP", "NAMITALY STUDIO"][(k + 1) % 4], CAPS[k % len(CAPS)], 0.35, col(k), align="right", letterSpacingPct=45)]
+            d = [deco("line-01", [0.44, 0.49, 0.06, 0.02], col(k))]
+        return "Dải mảnh", A, t, d
+    arche.append(A8)
+
+    def A9(v, st, c, k):  # tall banner
+        m, A, extra = v % 2, [0.4, 0.55][(v // 2) % 2], v // 4
+        if not extra:
+            stack = c["stack"][k % len(c["stack"])]
+            t = [txt([0.15, 0.04, 0.7, 0.5], stack_text(stack), c["f"], min(0.12, 0.45 / len(stack) / 1.1), col(k), lineHeight=1.1),
+                 txt([0.02, 0.58, 0.96, 0.14], c["en"][k].lower(), THIN[k % len(THIN)], 0.075, col(k)),
+                 txt([0.05, 0.86, 0.9, 0.06], "NAMITALY", CAPS[k % len(CAPS)], 0.025, col(k), letterSpacingPct=60)]
+            return "Dải dọc cao", A, t, [deco("line-01", [0.35, 0.78, 0.3, 0.005], col(k))]
+        t = [dict(txt(turned(0.5 + (0.12 if m else -0.12), 0.42, 0.78, 0.3, A), c["en"][k].upper(), DIDOT[k % len(DIDOT)], 0.3 * A * 0.55, col(k),
+                      letterSpacingPct=12), rotation=90 if not m else -90),
+             txt([0.6 if not m else 0.05, 0.06, 0.35, 0.4], stack_text(c["stack"][k % len(c["stack"])]), c["f"], 0.06, col(k), lineHeight=1.1),
+             txt([0.05, 0.88, 0.9, 0.06], "GLOW HOUSE", CAPS[k % len(CAPS)], 0.025, col(k), letterSpacingPct=60)]
+        return "Dải dọc cao", A, t, []
+    arche.append(A9)
+
+    def A10(v, st, c, k):  # tilted script over caps
+        m, A, extra = v % 2, [2.0, 1.0][(v // 2) % 2], v // 4
+        ang = -8 if not m else 7
+        if not m:
+            t = [dict(txt([0.08, 0.12, 0.84, 0.46], c["en"][k], ROMAN[(k + 1) % len(ROMAN)], 0.3, col(k)), rotation=ang),
+                 txt([0.15, 0.66, 0.7, 0.1], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.05, col(k), letterSpacingPct=60)]
+        else:
+            t = [dict(txt([0.04, 0.12, 0.7, 0.4], c["en"][k], ROMAN[(k + 1) % len(ROMAN)], 0.28, col(k), align="left"), rotation=ang),
+                 txt([0.4, 0.6, 0.56, 0.1], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.05, col(k), align="right", letterSpacingPct=60)]
+        if extra:
+            t.append(txt([0.35, 0.8, 0.3, 0.14], c["stack"][k % len(c["stack"])], c["f"], 0.07, col(k)))
+        return "Chữ nghiêng", A, t, [deco("line-01", [0.42, 0.62, 0.16, 0.01], col(k))]
+    arche.append(A10)
+
+    def A11(v, st, c, k):  # faint giant glyph behind
+        m, A, extra = v % 2, [1.3, 1.0][(v // 2) % 2], v // 4
+        glyph = ["&", "N°"][(v + k) % 2] if not extra else c["cjk"][k % len(c["cjk"])][0]
+        gf = DIDOT[k % len(DIDOT)] if not extra else c["f"]
+        t = [txt([mirror(0.0, 0.6, m), 0.0, 0.6, 1.0], glyph, gf, 0.9, faint(col(k))),
+             txt([mirror(0.3, 0.7, m), 0.3 if not extra else 0.06, 0.7, 0.26], c["en"][k], ROMAN[k % len(ROMAN)], 0.2, col(k), align=al("left", m)),
+             txt([mirror(0.3, 0.7, m), 0.6 if not extra else 0.86, 0.7, 0.08], CAPS_LINES[(k + 5) % 8], CAPS[k % len(CAPS)], 0.04, col(k), align=al("left", m), letterSpacingPct=55)]
+        return "Ký tự lớn mờ", A, t, []
+    arche.append(A11)
+
+    def A12(v, st, c, k):  # two columns split by a vertical hairline
+        m, A, extra = v % 2, [2.4, 1.6][(v // 2) % 2], v // 4
+        left = [txt([mirror(0.0, 0.46, m), 0.18, 0.46, 0.4], c["en"][k], ROMAN[k % len(ROMAN)] if not extra else DIDOT[k % len(DIDOT)], 0.3, col(k), align=al("right", m)),
+                txt([mirror(0.0, 0.46, m), 0.62, 0.46, 0.12], c["cjk"][k % len(c["cjk"])], c["f"], 0.07, col(k), align=al("right", m))]
+        right = [txt([mirror(0.54, 0.46, m), 0.2 + j * 0.2, 0.46, 0.12], line, CAPS[(k + j) % len(CAPS)], 0.06, col(k), align=al("left", m), letterSpacingPct=45)
+                 for j, line in enumerate(("NAMITALY STUDIO", "GLOW HOUSE", ["WEDDING SNAP", "PRE-WEDDING", "THE BIG DAY", "SEASON 07"][k % 4]))]
+        if extra:
+            left.append(txt([mirror(0.0, 0.46, m), 0.04, 0.46, 0.12], c["word"][k], CAPS[k % len(CAPS)], 0.06, col(k), align=al("right", m), letterSpacingPct=60))
+        return "Hai cột", A, left + right, [deco("line-06", [0.497, 0.1, 0.006, 0.8], col(k))]
+    arche.append(A12)
+
+    def A13(v, st, c, k):  # quote with faint marks
+        m, A, extra = v % 2, [1.6, 0.75][(v // 2) % 2], v // 4
+        q1, q2 = c["q"][k % len(c["q"])]
+        t = [txt([mirror(0.0, 0.25, m), 0.0, 0.25, 0.4], "“", DIDOT[0], 0.4, faint(col(k)), align=al("left", m)),
+             txt([0.06, 0.24 if not extra else 0.38, 0.88, 0.2], q1, DIDOT[(k + 4) % len(DIDOT)] if not extra else ROMAN[k % len(ROMAN)], 0.13 if A > 1 else 0.09, col(k), align=al("left", m)),
+             txt([0.06, 0.45 if not extra else 0.56, 0.88, 0.2], q2, DIDOT[(k + 4) % len(DIDOT)] if not extra else ROMAN[k % len(ROMAN)], 0.13 if A > 1 else 0.09, col(k), align=al("left", m)),
+             txt([0.06, 0.74 if not extra else 0.08, 0.88, 0.08], "—  NAMITALY", CAPS[k % len(CAPS)], 0.045 if A > 1 else 0.025, col(k), align=al("right", m), letterSpacingPct=55)]
+        return "Trích dẫn", A, t, []
+    arche.append(A13)
+
+    def A14(v, st, c, k):  # 2×2 letter grid with script across
+        m, A, extra = v % 2, [1.0, 0.6][(v // 2) % 2], v // 4
+        four = ["LOVE", "OURS", "SOUL", "VOWS", "HOME", "DUET", "KISS", "ONLY"][(k + v) % 8]
+        fam = BIG[k % len(BIG)] if not extra else DIDOT[k % len(DIDOT)]
+        t = [txt([0.06, 0.04, 0.88, 0.38], four[:2], fam, 0.36, col(k), letterSpacingPct=30, align=al("left", m)),
+             txt([0.06, 0.42, 0.88, 0.38], four[2:], fam, 0.36, col(k), letterSpacingPct=30, align=al("right", m)),
+             txt([0.05, 0.3 if not extra else 0.78, 0.9, 0.2 if extra else 0.24], c["en"][k].lower(), ROMAN[(k + 3) % len(ROMAN)], 0.14 if extra else 0.16, col(k)),
+             txt([0.1, 0.86 if not extra else 0.0, 0.8, 0.06 if extra else 0.08], CAPS_LINES[k], CAPS[k % len(CAPS)], 0.035, col(k), letterSpacingPct=60)]
+        return "Chữ cái lưới", A, t, []
+    arche.append(A14)
+
+    def A15(v, st, c, k):  # caption post: hashtag, lowercase headline, handle
+        m, A, extra = v % 2, [1.8, 1.2][(v // 2) % 2], v // 4
+        t = [txt([mirror(0.0, 0.5, m), 0.02, 0.5, 0.1], "#glowhouse  #namitaly", CAPS[k % len(CAPS)], 0.05, col(k), align=al("left", m)),
+             txt([mirror(0.0, 0.92, m), 0.16, 0.92, 0.3], c["en"][k].lower(), GEO[k % len(GEO)], 0.22, col(k), align=al("left", m)),
+             txt([mirror(0.0, 0.92, m), 0.5, 0.92, 0.18], c["cjk"][k % len(c["cjk"])], c["f"], 0.1, col(k), align=al("left", m)),
+             txt([mirror(0.5, 0.5, m), 0.86, 0.5, 0.1], "@namitaly.studio", CAPS[(k + 2) % len(CAPS)], 0.05, col(k), align=al("right", m))]
+        decos = [deco("line-01", [mirror(0.0, 0.2, m), 0.76, 0.2, 0.01], col(k))] if extra else []
+        return "Chú thích bài đăng", A, t, decos
+    arche.append(A15)
+
+    def A16(v, st, c, k):  # hollow numeral + title
+        m, A, extra = v % 2, [1.8, 1.25][(v // 2) % 2], v // 4
+        num = f"{(k * 3 + v) % 12 + 1:02d}"
+        t = [dict(txt([mirror(0.0, 0.42, m), 0.04, 0.42, 0.9], num, DIDOT[k % len(DIDOT)] if not extra else BIG[k % len(BIG)], 0.8, "#00FFFFFF",
+                      outline=True, outlineColor=col(k), align=al("left", m)), outlineRel=0.007),
+             txt([mirror(0.45, 0.53, m), 0.2, 0.53, 0.3], c["en"][k], DIDOT[(k + 2) % len(DIDOT)], 0.2, col(k), align=al("left", m)),
+             txt([mirror(0.45, 0.53, m), 0.54, 0.53, 0.1], c["cjk"][k % len(c["cjk"])], c["f"], 0.07, col(k), align=al("left", m), letterSpacingPct=12),
+             txt([mirror(0.45, 0.53, m), 0.72 if not extra else 0.06, 0.53, 0.08], "CHAPTER  ·  NAMITALY", CAPS[k % len(CAPS)], 0.045, col(k), align=al("left", m), letterSpacingPct=55)]
+        return "Số rỗng", A, t, []
+    arche.append(A16)
+
+    for a, fn in enumerate(arche):
+        for v in range(8):
+            st = STYLES[(a * 3 + v) % len(STYLES)]
+            k = (a + v * 5) % 8
+            name, A, texts, decos = fn(v, st, C[st], k)
+            emit_t(f"{name} · {C[st]['en'][k]}", st, A, texts, decos)
+
 
 def main():
     if os.path.isdir(OUT):
@@ -1373,6 +1671,7 @@ def main():
     album_templates()
     reportage_templates()
     fanpage_templates()
+    variety_text_templates()
     print(counts, sum(counts.values()))
 
 

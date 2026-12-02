@@ -1,0 +1,96 @@
+{
+ "id": "text-lx-120",
+ "kind": "text",
+ "name": "Chú thích bài đăng · Forever",
+ "aspect": 1.2,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.5,
+    0.02,
+    0.5,
+    0.1
+   ],
+   "text": "#glowhouse  #namitaly",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.16,
+    0.92,
+    0.3
+   ],
+   "text": "forever",
+   "style": {
+    "family": "Unbounded",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.5,
+    0.92,
+    0.18
+   ],
+   "text": "一生一世",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.5,
+    0.1
+   ],
+   "text": "@namitaly.studio",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.8,
+    0.76,
+    0.2,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

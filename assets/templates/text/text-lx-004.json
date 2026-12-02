@@ -1,0 +1,70 @@
+{
+ "id": "text-lx-004",
+ "kind": "text",
+ "name": "Cột chữ dọc · The Bride",
+ "aspect": 0.75,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.72,
+    0.06,
+    0.24,
+    0.88
+   ],
+   "text": "첫\n눈",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.14,
+    0.64,
+    0.34
+   ],
+   "text": "The Bride",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.11,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.52,
+    0.64,
+    0.08
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.03,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

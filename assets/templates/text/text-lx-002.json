@@ -1,0 +1,70 @@
+{
+ "id": "text-lx-002",
+ "kind": "text",
+ "name": "Cột chữ dọc · The One",
+ "aspect": 1.3,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.8,
+    0.06,
+    0.16,
+    0.88
+   ],
+   "text": "岁\n月\n静\n好",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.1739130434782609,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.3,
+    0.72,
+    0.26
+   ],
+   "text": "The One",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.58,
+    0.72,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

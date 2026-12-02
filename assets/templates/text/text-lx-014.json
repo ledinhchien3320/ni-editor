@@ -1,0 +1,83 @@
+{
+ "id": "text-lx-014",
+ "kind": "text",
+ "name": "Chữ xoay cạnh · always us",
+ "aspect": 1.0,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    -0.38,
+    0.465,
+    0.86,
+    0.07
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.042,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   },
+   "rotation": -90
+  },
+  {
+   "rect": [
+    0.16,
+    0.5,
+    0.8,
+    0.34
+   ],
+   "text": "always us",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.16,
+    0.1,
+    0.8,
+    0.1
+   ],
+   "text": "오늘부터 우리",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.66,
+    0.74,
+    0.3,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,115 @@
+{
+ "id": "text-lx-092",
+ "kind": "text",
+ "name": "Hai cột · here's to us",
+ "aspect": 1.6,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.54,
+    0.18,
+    0.46,
+    0.4
+   ],
+   "text": "here's to us",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.62,
+    0.46,
+    0.12
+   ],
+   "text": "爱你如初",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.2,
+    0.46,
+    0.12
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.4,
+    0.46,
+    0.12
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.6,
+    0.46,
+    0.12
+   ],
+   "text": "THE BIG DAY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-06",
+   "rect": [
+    0.497,
+    0.1,
+    0.006,
+    0.8
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

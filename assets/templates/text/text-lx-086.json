@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-086",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · Spring Issue",
+ "aspect": 1.3,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.4,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "영",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.06,
+    0.7,
+    0.26
+   ],
+   "text": "Spring Issue",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.7,
+    0.08
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

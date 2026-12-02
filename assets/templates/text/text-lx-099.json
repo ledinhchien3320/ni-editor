@@ -1,0 +1,85 @@
+{
+ "id": "text-lx-099",
+ "kind": "text",
+ "name": "Trích dẫn · First Dance",
+ "aspect": 0.75,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.25,
+    0.4
+   ],
+   "text": "“",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.4,
+    "color": "#55FFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.24,
+    0.88,
+    0.2
+   ],
+   "text": "the moments you were",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.45,
+    0.88,
+    0.2
+   ],
+   "text": "too busy to see",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.74,
+    0.88,
+    0.08
+   ],
+   "text": "—  NAMITALY",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.025,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

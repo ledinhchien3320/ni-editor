@@ -1,0 +1,73 @@
+{
+ "id": "text-lx-023",
+ "kind": "text",
+ "name": "Chữ rỗng viền · my favorite chapter",
+ "aspect": 1.4,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.3,
+    1,
+    0.55
+   ],
+   "text": "LOVE",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.5,
+    "color": "#00FFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FFFFFFFF",
+    "letterSpacingPct": 4
+   },
+   "outlineRel": 0.008
+  },
+  {
+   "rect": [
+    0.1,
+    0.02,
+    0.65,
+    0.34
+   ],
+   "text": "my favorite chapter",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.26,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.88,
+    0.7,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

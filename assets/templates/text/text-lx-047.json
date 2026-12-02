@@ -1,0 +1,98 @@
+{
+ "id": "text-lx-047",
+ "kind": "text",
+ "name": "Chia góc · the vows",
+ "aspect": 1.2,
+ "tags": [
+  "Tối giản",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "PHOTOGRAPHY BY NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "영원히 함께",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.46,
+    0.4,
+    0.14
+   ],
+   "text": "still",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.12,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

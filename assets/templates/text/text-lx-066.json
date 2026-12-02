@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-066",
+ "kind": "text",
+ "name": "Dải dọc cao · The One",
+ "aspect": 0.4,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.15,
+    0.04,
+    0.7,
+    0.5
+   ],
+   "text": "岁\n月\n静\n好",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.10227272727272727,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.58,
+    0.96,
+    0.14
+   ],
+   "text": "the one",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.075,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.86,
+    0.9,
+    0.06
+   ],
+   "text": "NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.025,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.35,
+    0.78,
+    0.3,
+    0.005
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

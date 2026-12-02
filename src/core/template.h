@@ -27,6 +27,7 @@ struct TemplateText {
     QString text;
     TextStyle style;
     double sizeRel = 0.05;  // font size as a fraction of the page (or decor box) height
+    double outlineRel = 0;  // >0: outline width as a fraction of the box height (hollow letters scale with the decor)
 };
 struct TemplateDeco {
     QString svg;
@@ -49,6 +50,10 @@ struct Template {
 
 std::optional<Template> parseTemplate(const QJsonObject&, QString* error);
 QJsonObject templateToJson(const Template&);
+// Shape of a text decor's composition (alignment, part positions, rotation, outline) — same recipe, same signature.
+QString layoutSignature(const Template&);
+// Keeps the order of first appearance but alternates layout shapes, so neighbouring tiles look different.
+QVector<const Template*> interleaveByLayout(const QVector<const Template*>&);
 
 class TemplateLibrary {
 public:

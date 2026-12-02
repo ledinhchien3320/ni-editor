@@ -1,0 +1,70 @@
+{
+ "id": "text-lx-001",
+ "kind": "text",
+ "name": "Cột chữ dọc · our spring",
+ "aspect": 1.3,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.06,
+    0.16,
+    0.88
+   ],
+   "text": "너\n와\n나",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.24,
+    0.3,
+    0.72,
+    0.26
+   ],
+   "text": "our spring",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.16,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.24,
+    0.58,
+    0.72,
+    0.08
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

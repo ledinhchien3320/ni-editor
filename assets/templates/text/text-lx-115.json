@@ -1,0 +1,84 @@
+{
+ "id": "text-lx-115",
+ "kind": "text",
+ "name": "Chú thích bài đăng · my favorite chapter",
+ "aspect": 1.2,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.02,
+    0.5,
+    0.1
+   ],
+   "text": "#glowhouse  #namitaly",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.16,
+    0.92,
+    0.3
+   ],
+   "text": "my favorite chapter",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.5,
+    0.92,
+    0.18
+   ],
+   "text": "余生请多指教",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.86,
+    0.5,
+    0.1
+   ],
+   "text": "@namitaly.studio",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

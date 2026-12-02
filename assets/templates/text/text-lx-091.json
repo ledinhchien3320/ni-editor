@@ -1,0 +1,115 @@
+{
+ "id": "text-lx-091",
+ "kind": "text",
+ "name": "Hai cột · Special Edition",
+ "aspect": 1.6,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.18,
+    0.46,
+    0.4
+   ],
+   "text": "Special Edition",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.62,
+    0.46,
+    0.12
+   ],
+   "text": "너의 곁에서",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.2,
+    0.46,
+    0.12
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.4,
+    0.46,
+    0.12
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.6,
+    0.46,
+    0.12
+   ],
+   "text": "PRE-WEDDING",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-06",
+   "rect": [
+    0.497,
+    0.1,
+    0.006,
+    0.8
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

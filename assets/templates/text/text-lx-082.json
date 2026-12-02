@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-082",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · Just Married",
+ "aspect": 1.3,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.4,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "&",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.3,
+    0.7,
+    0.26
+   ],
+   "text": "Just Married",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.6,
+    0.7,
+    0.08
+   ],
+   "text": "WEDDING SNAP  ·  NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

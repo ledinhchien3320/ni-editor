@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-083",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · with love",
+ "aspect": 1.0,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "&",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.3,
+    0.7,
+    0.26
+   ],
+   "text": "with love",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.6,
+    0.7,
+    0.08
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

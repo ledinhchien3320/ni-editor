@@ -1,0 +1,87 @@
+{
+ "id": "text-lx-107",
+ "kind": "text",
+ "name": "Chữ cái lưới · Love Diary",
+ "aspect": 0.6,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.38
+   ],
+   "text": "OU",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.42,
+    0.88,
+    0.38
+   ],
+   "text": "RS",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.3,
+    0.9,
+    0.24
+   ],
+   "text": "love diary",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.16,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.86,
+    0.8,
+    0.08
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.035,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

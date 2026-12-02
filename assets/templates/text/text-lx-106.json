@@ -1,0 +1,87 @@
+{
+ "id": "text-lx-106",
+ "kind": "text",
+ "name": "Chữ cái lưới · always us",
+ "aspect": 1.0,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.38
+   ],
+   "text": "VO",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.42,
+    0.88,
+    0.38
+   ],
+   "text": "WS",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.3,
+    0.9,
+    0.24
+   ],
+   "text": "always us",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.86,
+    0.8,
+    0.08
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.035,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

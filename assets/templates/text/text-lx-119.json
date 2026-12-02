@@ -1,0 +1,96 @@
+{
+ "id": "text-lx-119",
+ "kind": "text",
+ "name": "Chú thích bài đăng · with love",
+ "aspect": 1.2,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.02,
+    0.5,
+    0.1
+   ],
+   "text": "#glowhouse  #namitaly",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.16,
+    0.92,
+    0.3
+   ],
+   "text": "with love",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.5,
+    0.92,
+    0.18
+   ],
+   "text": "설레는 하루",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.86,
+    0.5,
+    0.1
+   ],
+   "text": "@namitaly.studio",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.0,
+    0.76,
+    0.2,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

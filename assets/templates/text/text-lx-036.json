@@ -1,0 +1,100 @@
+{
+ "id": "text-lx-036",
+ "kind": "text",
+ "name": "Khối căn đều · Family Blessing",
+ "aspect": 0.6,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.18,
+    0.04,
+    0.64,
+    0.17
+   ],
+   "text": "TWO",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.15300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.23,
+    0.64,
+    0.27
+   ],
+   "text": "FAMILIES",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.24300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.52,
+    0.64,
+    0.17
+   ],
+   "text": "ONE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.15300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.73,
+    0.64,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 80
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.18,
+    0.705,
+    0.64,
+    0.008
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

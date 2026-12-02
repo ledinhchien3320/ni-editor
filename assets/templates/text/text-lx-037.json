@@ -1,0 +1,116 @@
+{
+ "id": "text-lx-037",
+ "kind": "text",
+ "name": "Khối căn đều · our spring",
+ "aspect": 1.0,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.04,
+    0.8,
+    0.17
+   ],
+   "text": "ONLY",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.15300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.23,
+    0.8,
+    0.27
+   ],
+   "text": "US",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.24300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.52,
+    0.8,
+    0.17
+   ],
+   "text": "TWO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.15300000000000002,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 3
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.73,
+    0.8,
+    0.08
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 80
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.84,
+    0.8,
+    0.12
+   ],
+   "text": "our spring",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.1,
+    0.705,
+    0.8,
+    0.008
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,96 @@
+{
+ "id": "text-lx-117",
+ "kind": "text",
+ "name": "Chú thích bài đăng · The Vows",
+ "aspect": 1.8,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.02,
+    0.5,
+    0.1
+   ],
+   "text": "#glowhouse  #namitaly",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.16,
+    0.92,
+    0.3
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Space Grotesk",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.5,
+    0.92,
+    0.18
+   ],
+   "text": "爱你如初",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.1,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5,
+    0.86,
+    0.5,
+    0.1
+   ],
+   "text": "@namitaly.studio",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.0,
+    0.76,
+    0.2,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

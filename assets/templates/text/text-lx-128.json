@@ -1,0 +1,89 @@
+{
+ "id": "text-lx-128",
+ "kind": "text",
+ "name": "Số rỗng · here's to us",
+ "aspect": 1.25,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.58,
+    0.04,
+    0.42,
+    0.9
+   ],
+   "text": "02",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.8,
+    "color": "#00FFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FF1E1E1E"
+   },
+   "outlineRel": 0.007
+  },
+  {
+   "rect": [
+    0.02,
+    0.2,
+    0.53,
+    0.3
+   ],
+   "text": "here's to us",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.54,
+    0.53,
+    0.1
+   ],
+   "text": "爱你如初",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.06,
+    0.53,
+    0.08
+   ],
+   "text": "CHAPTER  ·  NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

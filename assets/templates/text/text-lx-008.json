@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-008",
+ "kind": "text",
+ "name": "Cột chữ dọc · Family Blessing",
+ "aspect": 0.75,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.72,
+    0.06,
+    0.24,
+    0.88
+   ],
+   "text": "百\n年",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.14,
+    0.64,
+    0.34
+   ],
+   "text": "Family Blessing",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.11,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.52,
+    0.64,
+    0.08
+   ],
+   "text": "PHOTOGRAPHY BY NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.03,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.424,
+    0.64,
+    0.256,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,98 @@
+{
+ "id": "text-lx-046",
+ "kind": "text",
+ "name": "Chia góc · golden us",
+ "aspect": 1.8,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.3,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "golden us",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "NAMITALY BRIDAL",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "我们结婚啦",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.46,
+    0.4,
+    0.14
+   ],
+   "text": "ours",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.12,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

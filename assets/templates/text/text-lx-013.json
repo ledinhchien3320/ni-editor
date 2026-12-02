@@ -1,0 +1,83 @@
+{
+ "id": "text-lx-013",
+ "kind": "text",
+ "name": "Chữ xoay cạnh · The Reception",
+ "aspect": 1.0,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.52,
+    0.465,
+    0.86,
+    0.07
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.042,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   },
+   "rotation": 90
+  },
+  {
+   "rect": [
+    0.04,
+    0.5,
+    0.8,
+    0.34
+   ],
+   "text": "The Reception",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.1,
+    0.8,
+    0.1
+   ],
+   "text": "岁月静好",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.04,
+    0.74,
+    0.3,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

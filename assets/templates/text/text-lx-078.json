@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-078",
+ "kind": "text",
+ "name": "Chữ nghiêng · always us",
+ "aspect": 2.0,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.12,
+    0.7,
+    0.4
+   ],
+   "text": "always us",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.28,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   },
+   "rotation": 7
+  },
+  {
+   "rect": [
+    0.4,
+    0.6,
+    0.56,
+    0.1
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.35,
+    0.8,
+    0.3,
+    0.14
+   ],
+   "text": "사랑해",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.42,
+    0.62,
+    0.16,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

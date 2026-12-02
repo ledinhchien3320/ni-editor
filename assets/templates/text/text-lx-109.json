@@ -1,0 +1,87 @@
+{
+ "id": "text-lx-109",
+ "kind": "text",
+ "name": "Chữ cái lưới · Bridal Edit",
+ "aspect": 1.0,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.38
+   ],
+   "text": "DU",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.42,
+    0.88,
+    0.38
+   ],
+   "text": "ET",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.78,
+    0.9,
+    0.2
+   ],
+   "text": "bridal edit",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.14,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.0,
+    0.8,
+    0.06
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.035,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -237,3 +237,7 @@ Phản hồi sau khi dùng thử bản 0.1.0, đã chốt với chủ studio:
 - Chữ: nhóm mới "Nghi lễ" (Tea Ceremony, The Engagement, Welcoming the Bride, Family Blessing, Wedding Ceremony, The Reception…) — vẫn theo quy tắc chỉ tiếng Anh, điểm nhấn 囍 / chữ Hàn–Trung; thêm 26 mẫu phóng sự (thẻ chương có giờ, nhãn cuộn phim, masthead tài liệu).
 - Bố cục: bìa truyền thông, ảnh lớn + hàng ảnh nhỏ, lưới phóng sự 6–12 ảnh, ba dải ảnh, dòng thời gian, dải phim dọc; contact sheet, instax, bento, tạp chí phóng sự; bìa album (trang đơn + bìa trải) và 10 trải phóng sự cho mọi khổ album.
 - Mọi mẫu đều tự dựng, nền trắng, mỗi ký tự có trong font của nó (kiểm tra tự động).
+
+## 17. Bố cục chữ đa dạng (12/2026)
+
+Phản hồi: chữ decor chỉ xoay quanh một khuôn (dòng lớn ở giữa + dòng in hoa + chữ ký). Bổ sung 16 bố cục, mỗi bố cục 8 hình (lật trái/phải, đổi tỉ lệ khung, thêm/bớt thành phần), chia đều cho cả 8 phong cách: cột chữ dọc Hàn/Trung, chữ xoay cạnh, chữ rỗng viền, bậc thang, khối căn đều, chia góc, vé/nhãn, dải mảnh, dải dọc cao, chữ nghiêng, ký tự lớn mờ, hai cột, trích dẫn, chữ cái lưới, chú thích bài đăng, số rỗng. Từ 30 lên hơn 120 kiểu bố cục khác nhau. Trong bảng mẫu, mỗi phong cách xếp xen kẽ các kiểu bố cục. Kỹ thuật: độ dày viền của chữ rỗng theo tỉ lệ khung (outlineRel); chữ xoay được kiểm tra theo khung sau khi xoay.

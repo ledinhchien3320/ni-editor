@@ -1,0 +1,104 @@
+{
+ "id": "text-lx-032",
+ "kind": "text",
+ "name": "Bậc thang · in your arms",
+ "aspect": 1.7,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.34,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "SOFT",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "SPRING",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.24,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "DAYS",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "NAMITALY BRIDAL",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.1,
+    0.24,
+    0.1
+   ],
+   "text": "설렘",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

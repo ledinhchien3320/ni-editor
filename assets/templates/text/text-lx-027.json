@@ -1,0 +1,88 @@
+{
+ "id": "text-lx-027",
+ "kind": "text",
+ "name": "Bậc thang · Special Edition",
+ "aspect": 1.7,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "BRIDE",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "OF THE",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.24,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.36,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "YEAR",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.46,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

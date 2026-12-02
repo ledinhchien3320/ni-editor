@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-067",
+ "kind": "text",
+ "name": "Dải dọc cao · Our Love Story",
+ "aspect": 0.55,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.15,
+    0.04,
+    0.7,
+    0.5
+   ],
+   "text": "余\n生",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.58,
+    0.96,
+    0.14
+   ],
+   "text": "our love story",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.075,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.86,
+    0.9,
+    0.06
+   ],
+   "text": "NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.025,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.35,
+    0.78,
+    0.3,
+    0.005
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

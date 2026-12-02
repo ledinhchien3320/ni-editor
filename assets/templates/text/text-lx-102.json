@@ -1,0 +1,85 @@
+{
+ "id": "text-lx-102",
+ "kind": "text",
+ "name": "Trích dẫn · The One",
+ "aspect": 1.6,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.75,
+    0.0,
+    0.25,
+    0.4
+   ],
+   "text": "“",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.4,
+    "color": "#331E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.38,
+    0.88,
+    0.2
+   ],
+   "text": "hand in hand",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.13,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.56,
+    0.88,
+    0.2
+   ],
+   "text": "until we grow old",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.13,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.88,
+    0.08
+   ],
+   "text": "—  NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

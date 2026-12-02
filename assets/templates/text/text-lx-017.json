@@ -1,0 +1,73 @@
+{
+ "id": "text-lx-017",
+ "kind": "text",
+ "name": "Chữ rỗng viền · The Vows",
+ "aspect": 2.2,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.55
+   ],
+   "text": "LIVE",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.5,
+    "color": "#00FFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FF1E1E1E",
+    "letterSpacingPct": 4
+   },
+   "outlineRel": 0.008
+  },
+  {
+   "rect": [
+    0.1,
+    0.32,
+    0.65,
+    0.34
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.26,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.78,
+    0.7,
+    0.1
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.055,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

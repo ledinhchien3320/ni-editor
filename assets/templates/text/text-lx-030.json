@@ -1,0 +1,104 @@
+{
+ "id": "text-lx-030",
+ "kind": "text",
+ "name": "Bậc thang · The Entrance",
+ "aspect": 1.2,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.34,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "NO",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.18,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "POSE",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.24,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "NEEDED",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "WEDDING SNAP  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.04,
+    0.1,
+    0.24,
+    0.1
+   ],
+   "text": "白首",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

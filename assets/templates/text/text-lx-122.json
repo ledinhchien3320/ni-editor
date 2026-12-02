@@ -1,0 +1,89 @@
+{
+ "id": "text-lx-122",
+ "kind": "text",
+ "name": "Số rỗng · The Entrance",
+ "aspect": 1.8,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.58,
+    0.04,
+    0.42,
+    0.9
+   ],
+   "text": "02",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.8,
+    "color": "#00FFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FFFFFFFF"
+   },
+   "outlineRel": 0.007
+  },
+  {
+   "rect": [
+    0.02,
+    0.2,
+    0.53,
+    0.3
+   ],
+   "text": "The Entrance",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.54,
+    0.53,
+    0.1
+   ],
+   "text": "甜蜜时光",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.72,
+    0.53,
+    0.08
+   ],
+   "text": "CHAPTER  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

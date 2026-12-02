@@ -1,0 +1,98 @@
+{
+ "id": "text-lx-048",
+ "kind": "text",
+ "name": "Chia góc · Getting Ready",
+ "aspect": 1.2,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.3,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "Getting Ready",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "余生请多指教",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.46,
+    0.4,
+    0.14
+   ],
+   "text": "real",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.12,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

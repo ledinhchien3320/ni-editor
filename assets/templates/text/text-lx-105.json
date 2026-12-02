@@ -1,0 +1,87 @@
+{
+ "id": "text-lx-105",
+ "kind": "text",
+ "name": "Chữ cái lưới · The Reception",
+ "aspect": 1.0,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.38
+   ],
+   "text": "DU",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.42,
+    0.88,
+    0.38
+   ],
+   "text": "ET",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.3,
+    0.9,
+    0.24
+   ],
+   "text": "the reception",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.16,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.86,
+    0.8,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.035,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

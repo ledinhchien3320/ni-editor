@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-087",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · my favorite chapter",
+ "aspect": 1.0,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "余",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.06,
+    0.7,
+    0.26
+   ],
+   "text": "my favorite chapter",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.86,
+    0.7,
+    0.08
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

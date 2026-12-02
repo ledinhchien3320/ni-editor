@@ -1,0 +1,85 @@
+{
+ "id": "text-lx-100",
+ "kind": "text",
+ "name": "Trích dẫn · Family Blessing",
+ "aspect": 0.75,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.75,
+    0.0,
+    0.25,
+    0.4
+   ],
+   "text": "“",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.4,
+    "color": "#55FFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.24,
+    0.88,
+    0.2
+   ],
+   "text": "with the blessing",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.45,
+    0.88,
+    0.2
+   ],
+   "text": "of our parents",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.74,
+    0.88,
+    0.08
+   ],
+   "text": "—  NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.025,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

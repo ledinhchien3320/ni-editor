@@ -1,0 +1,89 @@
+{
+ "id": "text-lx-125",
+ "kind": "text",
+ "name": "Số rỗng · Together",
+ "aspect": 1.8,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.04,
+    0.42,
+    0.9
+   ],
+   "text": "02",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.8,
+    "color": "#00FFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FFFFFFFF"
+   },
+   "outlineRel": 0.007
+  },
+  {
+   "rect": [
+    0.45,
+    0.2,
+    0.53,
+    0.3
+   ],
+   "text": "Together",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.54,
+    0.53,
+    0.1
+   ],
+   "text": "白首不分离",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.06,
+    0.53,
+    0.08
+   ],
+   "text": "CHAPTER  ·  NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

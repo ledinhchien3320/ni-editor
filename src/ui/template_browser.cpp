@@ -357,6 +357,14 @@ void TemplateBrowser::fill() {
                 return int(order.size());
             };
             std::stable_sort(list.begin(), list.end(), [&](const Template* a, const Template* b) { return rank(a) < rank(b); });
+            decltype(list) mixed;  // inside each style, alternate the compositions
+            for (int i = 0; i < list.size();) {
+                int j = i;
+                while (j < list.size() && rank(list[j]) == rank(list[i])) ++j;
+                mixed += interleaveByLayout(list.mid(i, j - i));
+                i = j;
+            }
+            list = mixed;
         }
         for (const Template* t : list) {
             if (m_filter > 0 && kind != "text" && t->imageCount != m_filter) continue;

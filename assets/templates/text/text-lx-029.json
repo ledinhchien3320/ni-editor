@@ -1,0 +1,104 @@
+{
+ "id": "text-lx-029",
+ "kind": "text",
+ "name": "Bậc thang · a quiet moment",
+ "aspect": 1.2,
+ "tags": [
+  "Tối giản",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "JUST",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "THE",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.24,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.36,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "TWO",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.46,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.72,
+    0.1,
+    0.24,
+    0.1
+   ],
+   "text": "첫눈",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

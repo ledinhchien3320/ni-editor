@@ -1,0 +1,115 @@
+{
+ "id": "text-lx-090",
+ "kind": "text",
+ "name": "Hai cột · Happy Wedding",
+ "aspect": 2.4,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.54,
+    0.18,
+    0.46,
+    0.4
+   ],
+   "text": "Happy Wedding",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.62,
+    0.46,
+    0.12
+   ],
+   "text": "余生请多指教",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.2,
+    0.46,
+    0.12
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.4,
+    0.46,
+    0.12
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    -0.0,
+    0.6,
+    0.46,
+    0.12
+   ],
+   "text": "WEDDING SNAP",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-06",
+   "rect": [
+    0.497,
+    0.1,
+    0.006,
+    0.8
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

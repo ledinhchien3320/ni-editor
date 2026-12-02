@@ -1,0 +1,87 @@
+{
+ "id": "text-lx-110",
+ "kind": "text",
+ "name": "Chữ cái lưới · golden us",
+ "aspect": 1.0,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.38
+   ],
+   "text": "VO",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.42,
+    0.88,
+    0.38
+   ],
+   "text": "WS",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.78,
+    0.9,
+    0.2
+   ],
+   "text": "golden us",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.14,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.0,
+    0.8,
+    0.06
+   ],
+   "text": "NAMITALY BRIDAL",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.035,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

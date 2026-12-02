@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-041",
+ "kind": "text",
+ "name": "Chia góc · The Reception",
+ "aspect": 1.8,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "The Reception",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "SHOT AT GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "岁月静好",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.055,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

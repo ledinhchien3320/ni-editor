@@ -1,4 +1,6 @@
 #include "template.h"
+#include <cmath>
+#include <QtMath>
 #include <QDir>
 #include <QDirIterator>
 #include <QFile>
@@ -14,13 +16,31 @@
 namespace ni {
 
 namespace {
-bool readRect(const QJsonValue& v, QRectF* out, QString* error) {
+// A turned element is judged by the box it covers once turned (box units: width = aspect, height = 1).
+QRectF turnedBounds(const QRectF& r, double rotationDeg, double aspect) {
+    const double a = qDegreesToRadians(rotationDeg), c = std::abs(std::cos(a)), s = std::abs(std::sin(a));
+    const double w = r.width() * aspect, h = r.height();
+    const double bw = w * c + h * s, bh = w * s + h * c;
+    const QPointF ctr = r.center();
+    return QRectF(ctr.x() - bw / aspect / 2, ctr.y() - bh / 2, bw / aspect, bh);
+}
+bool readRect(const QJsonValue& v, QRectF* out, QString* error, double rotationDeg = 0, double aspect = 1) {
     const auto a = v.toArray();
     if (a.size() != 4) {
         if (error) *error = QStringLiteral("rect phải có 4 số");
         return false;
     }
     const QRectF r(a[0].toDouble(), a[1].toDouble(), a[2].toDouble(), a[3].toDouble());
+    if (rotationDeg != 0 && r.width() > 0 && r.height() > 0) {
+        const QRectF b = turnedBounds(r, rotationDeg, std::max(0.01, aspect));
+        constexpr double tol = 1e-3;
+        if (b.left() < -tol || b.top() < -tol || b.right() > 1 + tol || b.bottom() > 1 + tol) {
+            if (error) *error = QStringLiteral("chữ xoay nằm ngoài khung");
+            return false;
+        }
+        *out = r;
+        return true;
+    }
     const double eps = 1e-6;
     if (r.width() <= 0 || r.height() <= 0 || r.left() < -eps || r.top() < -eps || r.right() > 1 + eps || r.bottom() > 1 + eps) {
         if (error) *error = QStringLiteral("rect nằm ngoài khoảng 0–1");
@@ -45,6 +65,7 @@ Element makeText(const TemplateText& t, const QRectF& box, double refHeightMm) {
     te.text = t.text;
     te.style = t.style;
     te.style.sizePt = ptFromMm(t.sizeRel * refHeightMm);
+    if (t.outlineRel > 0) te.style.outlineWidthMm = t.outlineRel * e.rectMm.height() / t.rect.height();
     e.data = te;
     return e;
 }
@@ -108,7 +129,7 @@ std::optional<Template> parseTemplate(const QJsonObject& o, QString* error) {
     for (const auto& v : o["texts"].toArray()) {
         const auto to = v.toObject();
         TemplateText x;
-        if (!readRect(to["rect"], &x.rect, &err)) {
+        if (!readRect(to["rect"], &x.rect, &err, to["rotation"].toDouble(), t.aspect)) {
             if (error) *error = t.id + ": " + err;
             return std::nullopt;
         }
@@ -117,6 +138,7 @@ std::optional<Template> parseTemplate(const QJsonObject& o, QString* error) {
         const auto so = to["style"].toObject();
         x.style = textStyleFromJson(so);
         x.sizeRel = so["sizeRel"].toDouble(0.05);
+        x.outlineRel = so["outlineRel"].toDouble();
         t.texts.append(x);
     }
     for (const auto& v : o["decorations"].toArray()) {
@@ -144,6 +166,7 @@ QJsonObject templateToJson(const Template& t) {
         QJsonObject style = textStyleToJson(x.style);
         style.remove("size");
         style["sizeRel"] = x.sizeRel;
+        if (x.outlineRel > 0) style["outlineRel"] = x.outlineRel;
         texts.append(QJsonObject{{"rect", rectJson(x.rect)}, {"rotation", x.rotation}, {"text", x.text}, {"style", style}});
     }
     for (const auto& d : t.decorations)
@@ -345,6 +368,33 @@ bool saveUserTemplate(const Template& t, QString* error) {
         return false;
     }
     return true;
+}
+
+QString layoutSignature(const Template& t) {
+    QStringList parts{QString::number(qRound(std::log(std::max(0.05, t.aspect)) * 2))};
+    for (const auto& x : t.texts) {
+        const char al = x.style.align & Qt::AlignLeft ? 'L' : x.style.align & Qt::AlignRight ? 'R' : 'C';
+        parts << QStringLiteral("%1%2.%3.%4%5%6").arg(al).arg(qRound(x.rect.x() * 4)).arg(qRound(x.rect.y() * 4)).arg(qRound(x.rect.width() * 4))
+                     .arg(x.rotation != 0 ? "r" : "").arg(x.style.outline ? "o" : "");
+    }
+    parts << QString::number(t.decorations.size());
+    return parts.join('|');
+}
+
+QVector<const Template*> interleaveByLayout(const QVector<const Template*>& in) {
+    QStringList order;
+    QHash<QString, QVector<const Template*>> buckets;
+    for (const Template* t : in) {
+        const QString s = layoutSignature(*t);
+        if (!buckets.contains(s)) order << s;
+        buckets[s] << t;
+    }
+    QVector<const Template*> out;
+    out.reserve(in.size());
+    for (int round = 0; out.size() < in.size(); ++round)
+        for (const QString& s : order)
+            if (round < buckets[s].size()) out << buckets[s][round];
+    return out;
 }
 
 }  // namespace ni

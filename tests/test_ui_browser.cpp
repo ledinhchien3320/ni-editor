@@ -43,6 +43,9 @@ private slots:
             QVERIFY2(idx >= last, qPrintable(id));  // grouped in style order
             last = idx;
         }
+        int same = 0;  // neighbours inside one style should not repeat the same composition
+        for (int i = 1; i < ids.size(); ++i) same += layoutSignature(*lib.byId(ids[i])) == layoutSignature(*lib.byId(ids[i - 1]));
+        QVERIFY2(same * 4 <= ids.size(), qPrintable(QString::number(same) + " of " + QString::number(ids.size())));
         b.setStyleFilter("Trung Quốc");
         ids = b.itemIds("text");
         QVERIFY(ids.size() >= 12);
@@ -60,7 +63,7 @@ private slots:
             const Template* t = lib.byId(id);
             QString all = t->name + " " + t->tags.join(' ');
             for (const auto& x : t->texts) all += " " + x.text;
-            QVERIFY2(all.contains("glow house", Qt::CaseInsensitive), qPrintable(id));
+            QVERIFY2(all.contains("glow house", Qt::CaseInsensitive) || all.contains("glowhouse", Qt::CaseInsensitive), qPrintable(id));  // #glowhouse counts
         }
     }
     void test_favoritesPersist() {

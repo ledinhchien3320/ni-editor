@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-081",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · The Vows",
+ "aspect": 1.3,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "&",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.9,
+    "color": "#331E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.3,
+    0.7,
+    0.26
+   ],
+   "text": "The Vows",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.6,
+    0.7,
+    0.08
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.04,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

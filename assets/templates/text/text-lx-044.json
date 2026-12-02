@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-044",
+ "kind": "text",
+ "name": "Chia góc · The Big Day",
+ "aspect": 1.2,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.3,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "The Big Day",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "WEDDING SNAP  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "甜蜜时光",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

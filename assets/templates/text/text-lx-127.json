@@ -1,0 +1,89 @@
+{
+ "id": "text-lx-127",
+ "kind": "text",
+ "name": "Số rỗng · Special Edition",
+ "aspect": 1.25,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.04,
+    0.42,
+    0.9
+   ],
+   "text": "10",
+   "style": {
+    "family": "Big Shoulders Display",
+    "sizeRel": 0.8,
+    "color": "#00FFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FF1E1E1E"
+   },
+   "outlineRel": 0.007
+  },
+  {
+   "rect": [
+    0.45,
+    0.2,
+    0.53,
+    0.3
+   ],
+   "text": "Special Edition",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.54,
+    0.53,
+    0.1
+   ],
+   "text": "너의 곁에서",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.06,
+    0.53,
+    0.08
+   ],
+   "text": "CHAPTER  ·  NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

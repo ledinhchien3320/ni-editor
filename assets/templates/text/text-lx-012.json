@@ -1,0 +1,83 @@
+{
+ "id": "text-lx-012",
+ "kind": "text",
+ "name": "Chữ xoay cạnh · Getting Ready",
+ "aspect": 1.5,
+ "tags": [
+  "Phóng sự",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    -0.23667,
+    0.4475,
+    0.57333,
+    0.105
+   ],
+   "text": "PHOTOGRAPHY BY NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.063,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   },
+   "rotation": -90
+  },
+  {
+   "rect": [
+    0.16,
+    0.2,
+    0.8,
+    0.34
+   ],
+   "text": "Getting Ready",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.16,
+    0.58,
+    0.8,
+    0.1
+   ],
+   "text": "余生请多指教",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.66,
+    0.74,
+    0.3,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

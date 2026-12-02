@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-080",
+ "kind": "text",
+ "name": "Chữ nghiêng · The Big Day",
+ "aspect": 1.0,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.12,
+    0.7,
+    0.4
+   ],
+   "text": "The Big Day",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.28,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   },
+   "rotation": 7
+  },
+  {
+   "rect": [
+    0.4,
+    0.6,
+    0.56,
+    0.1
+   ],
+   "text": "WEDDING SNAP  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.35,
+    0.8,
+    0.3,
+    0.14
+   ],
+   "text": "白首",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.42,
+    0.62,
+    0.16,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

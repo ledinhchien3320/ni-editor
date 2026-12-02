@@ -1,0 +1,73 @@
+{
+ "id": "text-lx-018",
+ "kind": "text",
+ "name": "Chữ rỗng viền · Just Married",
+ "aspect": 2.2,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.05,
+    1,
+    0.55
+   ],
+   "text": "UNITY",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.5,
+    "color": "#00FFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "outline": true,
+    "outlineColor": "#FFFFFFFF",
+    "letterSpacingPct": 4
+   },
+   "outlineRel": 0.008
+  },
+  {
+   "rect": [
+    0.35,
+    0.32,
+    0.65,
+    0.34
+   ],
+   "text": "just married",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.26,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.78,
+    0.7,
+    0.1
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

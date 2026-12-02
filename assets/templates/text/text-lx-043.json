@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-043",
+ "kind": "text",
+ "name": "Chia góc · Love Diary",
+ "aspect": 1.2,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "Love Diary",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.45,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "幸福的模样",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

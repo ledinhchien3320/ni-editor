@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-042",
+ "kind": "text",
+ "name": "Chia góc · always us",
+ "aspect": 1.8,
+ "tags": [
+  "Hàn Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.3,
+    0.0,
+    0.7,
+    0.42
+   ],
+   "text": "always us",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.3,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.74,
+    0.55,
+    0.1
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.55,
+    0.1
+   ],
+   "text": "오늘부터 우리",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.055,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.3,
+    0.66,
+    0.4,
+    0.01
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

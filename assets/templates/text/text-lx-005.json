@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-005",
+ "kind": "text",
+ "name": "Cột chữ dọc · the start of us",
+ "aspect": 1.3,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.06,
+    0.16,
+    0.88
+   ],
+   "text": "白\n首",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.24,
+    0.3,
+    0.72,
+    0.26
+   ],
+   "text": "the start of us",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.16,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.24,
+    0.58,
+    0.72,
+    0.08
+   ],
+   "text": "WEDDING SNAP  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.24,
+    0.7,
+    0.288,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

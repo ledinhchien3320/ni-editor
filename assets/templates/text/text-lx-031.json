@@ -1,0 +1,104 @@
+{
+ "id": "text-lx-031",
+ "kind": "text",
+ "name": "Bậc thang · The Engagement",
+ "aspect": 1.7,
+ "tags": [
+  "Nghi lễ",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "TEA",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "FOR",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.24,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.36,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "TWO",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.46,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.72,
+    0.1,
+    0.24,
+    0.1
+   ],
+   "text": "良缘",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

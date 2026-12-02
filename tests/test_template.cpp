@@ -128,6 +128,51 @@ private slots:
         QCOMPARE(els[0].groupId, els[1].groupId);
         QVERIFY(qAbs(std::get<TextElement>(els[0].data).style.sizePt * ptToMm(1) - 25) < 0.01);
     }
+    void test_hollowOutlineScalesWithDecorBox() {
+        // Outlined (hollow) letters keep their weight whatever size the decor is placed at.
+        QJsonObject o{{"id", "t-hollow"}, {"kind", "text"}, {"name", "x"}, {"aspect", 2.0},
+                      {"texts", QJsonArray{QJsonObject{{"rect", QJsonArray{0, 0, 1, 1}}, {"text", "LOVE"},
+                                                       {"style", QJsonObject{{"family", "Montserrat"}, {"sizeRel", 0.5}, {"color", "#00FFFFFF"},
+                                                                             {"outline", true}, {"outlineRel", 0.01}}}}}}};
+        auto t = parseTemplate(o, nullptr);
+        QVERIFY(t);
+        QCOMPARE(templateToJson(*t)["texts"].toArray()[0].toObject()["style"].toObject()["outlineRel"].toDouble(), 0.01);
+        auto small = placeTextDecor(*t, QRectF(0, 0, 100, 50), 400);
+        auto big = placeTextDecor(*t, QRectF(0, 0, 400, 200), 400);
+        QCOMPARE(std::get<TextElement>(small[0].data).style.outlineWidthMm, 0.5);
+        QCOMPARE(std::get<TextElement>(big[0].data).style.outlineWidthMm, 2.0);
+    }
+    void test_rotatedTextJudgedByItsTurnedBox() {
+        // A word turned 90° along the right edge: its unturned box pokes out of 0–1, the turned one does not.
+        auto withText = [](QJsonArray rect, double rot) {
+            return QJsonObject{{"id", "t-rot"}, {"kind", "text"}, {"name", "x"}, {"aspect", 1.0},
+                               {"texts", QJsonArray{QJsonObject{{"rect", rect}, {"rotation", rot}, {"text", "GLOW HOUSE"},
+                                                                {"style", QJsonObject{{"family", "Montserrat"}, {"sizeRel", 0.05}}}}}}};
+        };
+        QVERIFY(parseTemplate(withText(QJsonArray{0.5, 0.45, 0.9, 0.1}, 90), nullptr));    // turned: x 0.9–1.0, y 0.05–0.95
+        QVERIFY(!parseTemplate(withText(QJsonArray{0.5, 0.45, 0.9, 0.1}, 0), nullptr));    // flat, it overflows
+        QVERIFY(!parseTemplate(withText(QJsonArray{0.7, 0.45, 0.9, 0.1}, 90), nullptr));   // turned, still off the right edge
+    }
+    void test_interleaveByLayoutAlternatesShapes() {
+        auto mk = [](const QString& id, double x, Qt::Alignment al) {
+            Template t;
+            t.id = id;
+            t.kind = "text";
+            t.aspect = 2;
+            TemplateText a;
+            a.rect = QRectF(x, 0, 0.5, 0.5);
+            a.style.align = al;
+            t.texts << a;
+            return t;
+        };
+        const Template a1 = mk("a1", 0, Qt::AlignHCenter), a2 = mk("a2", 0, Qt::AlignHCenter), a3 = mk("a3", 0, Qt::AlignHCenter);
+        const Template b1 = mk("b1", 0.5, Qt::AlignLeft), b2 = mk("b2", 0.5, Qt::AlignLeft);
+        QStringList ids;
+        for (const Template* t : interleaveByLayout({&a1, &a2, &a3, &b1, &b2})) ids << t->id;
+        QCOMPARE(ids, (QStringList{"a1", "b1", "a2", "b2", "a3"}));
+        QVERIFY(layoutSignature(a1) == layoutSignature(a2));
+        QVERIFY(layoutSignature(a1) != layoutSignature(b1));
+    }
     void test_saveAsTemplateRoundTrip() {
         auto t = parseTemplate(readJson(dir + "/collage-2-pl.json"), nullptr);
         Page page;

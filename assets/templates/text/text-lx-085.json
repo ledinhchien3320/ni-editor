@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-085",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · Sweet Love",
+ "aspect": 1.3,
+ "tags": [
+  "Việt Nam",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "我",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.06,
+    0.7,
+    0.26
+   ],
+   "text": "Sweet Love",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.86,
+    0.7,
+    0.08
+   ],
+   "text": "PHOTOGRAPHY BY NAMITALY",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

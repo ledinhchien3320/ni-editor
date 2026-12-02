@@ -1,0 +1,85 @@
+{
+ "id": "text-lx-097",
+ "kind": "text",
+ "name": "Trích dẫn · the start of us",
+ "aspect": 1.6,
+ "tags": [
+  "Viết tay",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.25,
+    0.4
+   ],
+   "text": "“",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.4,
+    "color": "#55FFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.24,
+    0.88,
+    0.2
+   ],
+   "text": "I choose you,",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.13,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.45,
+    0.88,
+    0.2
+   ],
+   "text": "again and again",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.13,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.74,
+    0.88,
+    0.08
+   ],
+   "text": "—  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

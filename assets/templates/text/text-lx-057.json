@@ -1,0 +1,76 @@
+{
+ "id": "text-lx-057",
+ "kind": "text",
+ "name": "Dải mảnh · a quiet moment",
+ "aspect": 7.0,
+ "tags": [
+  "Tối giản",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.24,
+    0.27,
+    0.52,
+    0.46
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.38,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.84,
+    0.2,
+    0.16,
+    0.6
+   ],
+   "text": "첫눈",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.4,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.02,
+    0.49,
+    0.2,
+    0.02
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  },
+  {
+   "svg": "line-01",
+   "rect": [
+    0.78,
+    0.49,
+    0.05,
+    0.02
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

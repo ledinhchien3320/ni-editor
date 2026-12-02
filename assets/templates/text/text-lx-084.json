@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-084",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · Forever",
+ "aspect": 1.0,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.4,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "&",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.9,
+    "color": "#55FFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.3,
+    0.7,
+    0.26
+   ],
+   "text": "Forever",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.6,
+    0.7,
+    0.08
+   ],
+   "text": "NAMITALY BRIDAL",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.04,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

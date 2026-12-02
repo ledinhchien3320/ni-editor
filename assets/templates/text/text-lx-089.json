@@ -1,0 +1,115 @@
+{
+ "id": "text-lx-089",
+ "kind": "text",
+ "name": "Hai cột · Together",
+ "aspect": 2.4,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.18,
+    0.46,
+    0.4
+   ],
+   "text": "Together",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.62,
+    0.46,
+    0.12
+   ],
+   "text": "白首不分离",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.2,
+    0.46,
+    0.12
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.4,
+    0.46,
+    0.12
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.54,
+    0.6,
+    0.46,
+    0.12
+   ],
+   "text": "SEASON 07",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-06",
+   "rect": [
+    0.497,
+    0.1,
+    0.006,
+    0.8
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,69 @@
+{
+ "id": "text-lx-088",
+ "kind": "text",
+ "name": "Ký tự lớn mờ · after the vows",
+ "aspect": 1.0,
+ "tags": [
+  "Tối giản",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.4,
+    0.0,
+    0.6,
+    1.0
+   ],
+   "text": "너",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.9,
+    "color": "#331E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.06,
+    0.7,
+    0.26
+   ],
+   "text": "after the vows",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.2,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.86,
+    0.7,
+    0.08
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.04,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

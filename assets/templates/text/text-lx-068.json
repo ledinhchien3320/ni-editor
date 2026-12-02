@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-068",
+ "kind": "text",
+ "name": "Dải dọc cao · The Bride",
+ "aspect": 0.55,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.15,
+    0.04,
+    0.7,
+    0.5
+   ],
+   "text": "첫\n눈",
+   "style": {
+    "family": "Noto Serif KR",
+    "sizeRel": 0.12,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "lineHeight": 1.1
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.58,
+    0.96,
+    0.14
+   ],
+   "text": "the bride",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.075,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.86,
+    0.9,
+    0.06
+   ],
+   "text": "NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.025,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.35,
+    0.78,
+    0.3,
+    0.005
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

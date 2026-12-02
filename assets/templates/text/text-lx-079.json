@@ -1,0 +1,82 @@
+{
+ "id": "text-lx-079",
+ "kind": "text",
+ "name": "Chữ nghiêng · Love Diary",
+ "aspect": 1.0,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.12,
+    0.84,
+    0.46
+   ],
+   "text": "Love Diary",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   },
+   "rotation": -8
+  },
+  {
+   "rect": [
+    0.15,
+    0.66,
+    0.7,
+    0.1
+   ],
+   "text": "A NAMITALY STORY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.35,
+    0.8,
+    0.3,
+    0.14
+   ],
+   "text": "良缘",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.07,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.42,
+    0.62,
+    0.16,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

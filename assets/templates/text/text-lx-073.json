@@ -1,0 +1,66 @@
+{
+ "id": "text-lx-073",
+ "kind": "text",
+ "name": "Chữ nghiêng · Bridal Edit",
+ "aspect": 2.0,
+ "tags": [
+  "Tạp chí",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.12,
+    0.84,
+    0.46
+   ],
+   "text": "Bridal Edit",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   },
+   "rotation": -8
+  },
+  {
+   "rect": [
+    0.15,
+    0.66,
+    0.7,
+    0.1
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.42,
+    0.62,
+    0.16,
+    0.01
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

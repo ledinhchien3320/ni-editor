@@ -1,0 +1,88 @@
+{
+ "id": "text-lx-025",
+ "kind": "text",
+ "name": "Bậc thang · Together",
+ "aspect": 1.2,
+ "tags": [
+  "Trung Quốc",
+  "bố cục mới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.62,
+    0.26
+   ],
+   "text": "MEANT",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.29,
+    0.62,
+    0.26
+   ],
+   "text": "TO",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.24,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 0
+   }
+  },
+  {
+   "rect": [
+    0.36,
+    0.54,
+    0.62,
+    0.26
+   ],
+   "text": "BE",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.2,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 6
+   }
+  },
+  {
+   "rect": [
+    0.46,
+    0.84,
+    0.5,
+    0.08
+   ],
+   "text": "PHOTOGRAPHY BY NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.045,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

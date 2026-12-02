@@ -247,6 +247,37 @@ private slots:
         for (const Template* t : lib.query("album")) covers += t->tags.contains("bìa") && !t->spread;
         QVERIFY2(covers >= 18, qPrintable(QString::number(covers)));
     }
+    void test_textLayoutsAreVaried() {
+        // Not one centred stack in different fonts: many compositions, rotated and hollow letters, vertical CJK,
+        // tall and wide boxes, and several compositions inside every style.
+        static const QStringList styles{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự", "Nghi lễ"};
+        QSet<QString> sigs;
+        QMap<QString, QSet<QString>> perStyle;
+        int rotated = 0, hollow = 0, vertical = 0, tall = 0, wide = 0, offCentre = 0;
+        for (const Template* t : lib.query("text")) {
+            const QString sig = layoutSignature(*t);
+            sigs << sig;
+            for (const QString& st : styles) if (t->tags.contains(st)) perStyle[st] << sig;
+            bool r = false, h = false, v = false, oc = false;
+            for (const auto& x : t->texts) {
+                r |= x.rotation != 0;
+                h |= x.style.outline && x.style.color.alpha() == 0;
+                v |= x.text.contains('\n');
+                oc |= !(x.style.align & Qt::AlignHCenter);
+            }
+            rotated += r; hollow += h; vertical += v; offCentre += oc;
+            tall += t->aspect < 0.8;
+            wide += t->aspect >= 5;
+        }
+        QVERIFY2(sigs.size() >= 120, qPrintable(QString::number(sigs.size())));
+        for (const QString& st : styles) QVERIFY2(perStyle[st].size() >= 12, qPrintable(st + " " + QString::number(perStyle[st].size())));
+        QVERIFY2(rotated >= 12, qPrintable(QString::number(rotated)));
+        QVERIFY2(hollow >= 10, qPrintable(QString::number(hollow)));
+        QVERIFY2(vertical >= 14, qPrintable(QString::number(vertical)));
+        QVERIFY2(tall >= 14, qPrintable(QString::number(tall)));
+        QVERIFY2(wide >= 8, qPrintable(QString::number(wide)));
+        QVERIFY2(offCentre >= 80, qPrintable(QString::number(offCentre)));
+    }
     void test_cjkFontsBundled() {
         QVERIFY(fonts.fonts(FontCategory::Cjk).size() >= 2);
     }
