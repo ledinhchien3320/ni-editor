@@ -88,6 +88,7 @@ NewDocumentDialog::NewDocumentDialog(QWidget* parent) : QDialog(parent) {
     auto* af = new QFormLayout(albumPage);
     m_albumSize = new QComboBox;
     m_albumSize->addItem("25 × 30 cm", "25x30");
+    m_albumSize->addItem("25 × 35 cm", "25x35");
     m_albumSize->addItem("30 × 40 cm", "30x40");
     m_portrait = new QCheckBox(QStringLiteral("Khổ dọc"));
     m_portrait->setChecked(true);
@@ -206,8 +207,8 @@ Document NewDocumentDialog::document() const {
         }
         case 3: {
             d.settings.kind = DocKind::Album;
-            const bool big = m_albumSize->currentData().toString() == "30x40";
-            QSizeF s = big ? QSizeF(300, 400) : QSizeF(250, 300);
+            const QString size = m_albumSize->currentData().toString();
+            QSizeF s = size == "30x40" ? QSizeF(300, 400) : size == "25x35" ? QSizeF(250, 350) : QSizeF(250, 300);
             if (!m_portrait->isChecked()) s.transpose();
             d.settings.pageSizeMm = s;
             d.settings.spread = m_spread->isChecked();

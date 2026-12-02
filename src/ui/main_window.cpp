@@ -761,6 +761,7 @@ bool MainWindow::newDocument(const QString& preset) {
     else if (preset == "social") dlg.selectSocial("social-4x5");
     else if (preset == "album-25x30") dlg.selectAlbum("25x30", true, true, 10);
     else if (preset == "album-30x40") dlg.selectAlbum("30x40", true, true, 10);
+    else if (preset == "album-25x35") dlg.selectAlbum("25x35", true, true, 10);
     else if (preset == "custom") dlg.selectCustom(QSizeF(20, 30), 300, 3, 1);
     if (dlg.exec() != QDialog::Accepted) return false;
     setDocument(dlg.document());

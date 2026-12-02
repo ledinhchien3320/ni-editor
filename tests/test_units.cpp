@@ -23,6 +23,9 @@ private slots:
         QCOMPARE(findPreset("album-25x30-l").pageMm, QSizeF(300, 250));
         QCOMPARE(findPreset("album-25x30-p").pageMm, QSizeF(250, 300));
         QCOMPARE(findPreset("album-30x40-l").pageMm, QSizeF(400, 300));
+        QCOMPARE(findPreset("album-25x35-p").pageMm, QSizeF(250, 350));  // the 25×35 book most VN labs print
+        QCOMPARE(findPreset("album-25x35-l").pageMm, QSizeF(350, 250));
+        QVERIFY(findPreset("album-25x35-p").spread);
     }
     void test_socialPresetPixels() {
         auto p = findPreset("social-4x5");
@@ -31,6 +34,9 @@ private slots:
         QCOMPARE(p.bleedMm, 0.0);
         QCOMPARE(qRound(ni::mmToPx(findPreset("social-9x16").pageMm.height(), 300)), 1920);
         QCOMPARE(qRound(ni::mmToPx(findPreset("social-1x1").pageMm.width(), 300)), 1080);
+        const auto t = findPreset("social-2x3");  // "ảnh truyền thông": tall 2:3 fanpage posts
+        QCOMPARE(qRound(ni::mmToPx(t.pageMm.width(), 300)), 1080);
+        QCOMPARE(qRound(ni::mmToPx(t.pageMm.height(), 300)), 1620);
     }
 };
 QTEST_GUILESS_MAIN(TestUnits)

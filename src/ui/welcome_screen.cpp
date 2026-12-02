@@ -105,7 +105,8 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
     grid->setSpacing(12);
     const struct { const char* icon; QString title, sub, kind; } cards[] = {
         {"layout-template", QStringLiteral("Ghép ảnh"), QStringLiteral("In 20×30, 30×30…"), "collage"},
-        {"square-dashed-mouse-pointer", QStringLiteral("Mạng xã hội"), QStringLiteral("Bài 4:5, 1:1, Story 9:16"), "social"},
+        {"square-dashed-mouse-pointer", QStringLiteral("Mạng xã hội"), QStringLiteral("Truyền thông 2:3, 4:5, 1:1, Story"), "social"},
+        {"book-open", QStringLiteral("Album 25×35"), QStringLiteral("Trang đôi, tự dàn"), "album-25x35"},
         {"book-open", QStringLiteral("Album 25×30"), QStringLiteral("Trang đôi, tự dàn"), "album-25x30"},
         {"book-open", QStringLiteral("Album 30×40"), QStringLiteral("Trang đôi, tự dàn"), "album-30x40"},
         {"file-plus", QStringLiteral("Tùy chỉnh"), QStringLiteral("Tự đặt kích thước"), "custom"},
@@ -114,7 +115,8 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
     for (const auto& c : cards) {
         auto* b = card(c.icon, c.title, c.sub);
         connect(b, &QToolButton::clicked, this, [this, k = c.kind] { emit newDesignRequested(k); });
-        grid->addWidget(b, 0, i++);
+        grid->addWidget(b, i / 3, i % 3);
+        ++i;
     }
     main->addLayout(grid);
     main->addStretch();

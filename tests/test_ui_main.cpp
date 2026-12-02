@@ -48,6 +48,12 @@ private slots:
         QVERIFY(d.settings.spread);
         QCOMPARE(d.settings.pageSizeMm, QSizeF(300, 400));
         QCOMPARE(d.settings.bleedMm, 3.0);
+        dlg.selectAlbum(QStringLiteral("25x35"), true, true, 10);
+        QCOMPARE(dlg.document().settings.pageSizeMm, QSizeF(250, 350));
+        dlg.selectAlbum(QStringLiteral("25x35"), false, true, 10);
+        QCOMPARE(dlg.document().settings.pageSizeMm, QSizeF(350, 250));
+        dlg.selectSocial(QStringLiteral("social-2x3"));
+        QCOMPARE(qRound(dlg.document().settings.pageSizeMm.height() / dlg.document().settings.pageSizeMm.width() * 100), 150);
         dlg.selectSocial(QStringLiteral("social-9x16"));
         QCOMPARE(dlg.document().settings.kind, DocKind::Social);
         QCOMPARE(dlg.document().settings.bleedMm, 0.0);
