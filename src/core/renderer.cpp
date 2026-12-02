@@ -1,3 +1,4 @@
+#include "font_library.h"
 #include "renderer.h"
 #include <QFileInfo>
 #include <QSvgRenderer>
@@ -179,7 +180,7 @@ QStringList graphemes(const QString& s) {
 
 namespace {
 QPainterPath layoutText(const TextElement& t, const QString& text, const QRectF& box, int pixelSize, bool wrap = true) {
-    QFont font(t.style.family);
+    QFont font(resolvedFamily(t.style.family));
     if (!t.style.styleName.isEmpty()) font.setStyleName(t.style.styleName);
     font.setPixelSize(std::max(1, pixelSize));
     font.setHintingPreference(QFont::PreferNoHinting);

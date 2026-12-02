@@ -1,4 +1,6 @@
 #include <QtTest>
+#include <QGuiApplication>
+#include <QFontDatabase>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -130,6 +132,12 @@ private slots:
         QVERIFY(lib.favorites().contains("Allura"));
         lib.setFavorite("Allura", false);
         QVERIFY(!lib.favorites().contains("Allura"));
+    }
+    void test_unknownFamilyResolvesToAvailableFont() {
+        QCOMPARE(resolvedFamily(QStringLiteral("Be Vietnam Pro")), QStringLiteral("Be Vietnam Pro"));
+        const QString r = resolvedFamily(QStringLiteral("No Such Font 7f3a"));
+        QVERIFY(r != QStringLiteral("No Such Font 7f3a"));
+        QVERIFY(QFontDatabase::hasFamily(r) || r == QGuiApplication::font().family());
     }
 };
 QTEST_MAIN(TestFonts)

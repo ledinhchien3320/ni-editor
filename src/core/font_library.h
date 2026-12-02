@@ -39,5 +39,8 @@ private:
 };
 
 QString categoryLabel(FontCategory);
+// `family` if it is installed or bundled, else a family that is: never hand the platform an unknown name
+// (on macOS that starts a blocking downloadable-font lookup as soon as a glyph needs a fallback).
+QString resolvedFamily(const QString& family);
 
 }  // namespace ni

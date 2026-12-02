@@ -3,11 +3,15 @@
 #include <QFile>
 #include <QFileInfo>
 #include <QFontDatabase>
+#include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRawFont>
 #include <QStandardPaths>
+#ifdef Q_OS_MACOS
+#include <CoreText/CoreText.h>
+#endif
 
 namespace ni {
 
@@ -43,7 +47,28 @@ QString categoryLabel(FontCategory c) {
     return {};
 }
 
+QString resolvedFamily(const QString& family) {
+    if (!family.isEmpty() && QFontDatabase::hasFamily(family)) return family;
+    if (QFontDatabase::hasFamily(QStringLiteral("Be Vietnam Pro"))) return QStringLiteral("Be Vietnam Pro");
+    return QGuiApplication::font().family();
+}
+
+#ifdef Q_OS_MACOS
+// Qt keeps application fonts private to its own database; Core Text must know them too, or looking up glyph
+// fallbacks for their family name turns into a download request.
+static void registerWithCoreText(const QString& path) {
+    const QByteArray p = QFile::encodeName(path);
+    CFURLRef url = CFURLCreateFromFileSystemRepresentation(nullptr, reinterpret_cast<const UInt8*>(p.constData()), p.size(), false);
+    if (!url) return;
+    CTFontManagerRegisterFontsForURL(url, kCTFontManagerScopeProcess, nullptr);  // "already registered" is fine
+    CFRelease(url);
+}
+#endif
+
 std::optional<FontEntry> FontLibrary::registerFile(const QString& path, FontCategory cat, bool bundled, QString* error) {
+#ifdef Q_OS_MACOS
+    registerWithCoreText(path);
+#endif
     const int id = QFontDatabase::addApplicationFont(path);
     if (id < 0) {
         if (error) *error = QStringLiteral("Không đọc được font: %1").arg(QFileInfo(path).fileName());
