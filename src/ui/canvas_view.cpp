@@ -224,6 +224,11 @@ QRectF CanvasView::selectionBounds() const {
     return u;
 }
 
+QRect CanvasView::selectionViewportRect() const {
+    const QRectF b = selectionBounds();
+    return b.isNull() ? QRect() : mapFromScene(b).boundingRect();
+}
+
 int CanvasView::handleAt(QPointF s) const {
     if (cropMode() || m_selection.isEmpty()) return -1;
     if (m_selection.size() > 1) {

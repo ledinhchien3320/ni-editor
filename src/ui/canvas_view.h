@@ -38,6 +38,7 @@ public:
     void setShowBleed(bool on) { m_showBleed = on; viewport()->update(); }
     void setShowSafeArea(bool on) { m_showSafe = on; viewport()->update(); }
     QPointF focusFor(const QString& imagePath) const;
+    QRect selectionViewportRect() const;  // selected elements' bounds in viewport pixels (empty if nothing selected)
 
 signals:
     void selectionChanged(const QStringList& ids);

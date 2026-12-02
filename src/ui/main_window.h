@@ -16,6 +16,7 @@ namespace ni {
 
 class CanvasView;
 class ExportQueue;
+class FloatingTextBar;
 class PageStrip;
 class PhotoTrayWidget;
 class WelcomeScreen;
@@ -101,6 +102,7 @@ private:
     QStackedWidget* m_bottom = nullptr;
     QButtonGroup* m_rail = nullptr;
     PhotoTrayWidget* m_tray = nullptr;
+    FloatingTextBar* m_floatBar = nullptr;
     QLabel* m_docTitle = nullptr;
     QLabel* m_saveState = nullptr;
     std::unique_ptr<ExportQueue> m_exports;

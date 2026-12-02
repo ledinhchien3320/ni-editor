@@ -32,6 +32,7 @@
 #include "exporter.h"
 #include "face_detector.h"
 #include "page_strip.h"
+#include "floating_text_bar.h"
 #include "photo_tray.h"
 #include "photo_tray_widget.h"
 #include "theme.h"
@@ -106,6 +107,7 @@ void MainWindow::buildUi() {
     m_props = new PropertiesPanel(m_model.get(), m_fonts, m_prov.get());
     m_strip = new PageStrip(m_model.get(), m_prov.get());
     m_tray = new PhotoTrayWidget(m_prov.get());
+    m_floatBar = new FloatingTextBar(m_canvas, m_fonts);
 
     m_stack = new QStackedWidget;
     m_welcome = new WelcomeScreen;
@@ -137,13 +139,7 @@ void MainWindow::buildUi() {
     m_bottom->addWidget(m_strip);
     cv->addWidget(m_bottom);
     split->addWidget(center);
-    auto* propsScroll = new QScrollArea;
-    propsScroll->setObjectName("panel");
-    propsScroll->setWidget(m_props);
-    propsScroll->setWidgetResizable(true);
-    propsScroll->setMinimumWidth(320);
-    propsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    split->addWidget(propsScroll);
+    split->addWidget(m_props);
     split->setStretchFactor(0, 0);
     split->setStretchFactor(1, 1);
     split->setStretchFactor(2, 0);
@@ -168,6 +164,7 @@ void MainWindow::buildUi() {
     connect(m_props, &PropertiesPanel::requestCropTool, this, &MainWindow::openCropTool);
     connect(m_props, &PropertiesPanel::requestReplaceImage, this, &MainWindow::replaceImage);
     connect(m_props, &PropertiesPanel::requestBlurredBackground, this, &MainWindow::chooseBlurredBackground);
+    connect(m_props, &PropertiesPanel::selectionReplaced, this, [this](const QStringList& ids) { m_canvas->selectIds(ids); });
 
     // photo tray
     connect(m_tray, &PhotoTrayWidget::photoActivated, this, &MainWindow::openTrayPhoto);
@@ -529,6 +526,7 @@ void MainWindow::attachModel() {
     m_canvas->setModel(m_model.get());
     m_props->setModel(m_model.get());
     m_strip->setModel(m_model.get());
+    m_floatBar->setModel(m_model.get());
     connect(m_model->undoStack(), &QUndoStack::cleanChanged, this, &MainWindow::updateTitle);
     auto updateBottom = [this] {
         const bool tray = m_model->doc().settings.kind == DocKind::PhotoDecor && !m_trayPhoto.isEmpty();

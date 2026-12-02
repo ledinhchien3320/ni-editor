@@ -240,4 +240,18 @@ void scaleElements(DocumentModel& m, int page, const QVector<Element>& originals
     }, QStringLiteral("Thu phóng"), mergeKey);
 }
 
+void setTextSizes(DocumentModel& m, int page, const QStringList& ids, double size, int mergeKey) {
+    double first = -1;
+    for (const auto& e : m.doc().pages[page].elements)
+        if (ids.contains(e.id))
+            if (auto* t = std::get_if<TextElement>(&e.data)) { first = t->style.sizePt; break; }
+    if (first <= 0) return;
+    const double k = size / first;
+    m.editPage(page, [&](Page& p) {
+        for (auto& e : p.elements)
+            if (ids.contains(e.id))
+                if (auto* t = std::get_if<TextElement>(&e.data)) t->style.sizePt = std::max(1.0, t->style.sizePt * k);
+    }, QStringLiteral("Cỡ chữ"), mergeKey);
+}
+
 }  // namespace ni
