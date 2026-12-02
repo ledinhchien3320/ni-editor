@@ -1,0 +1,57 @@
+{
+ "id": "album-128",
+ "kind": "album",
+ "name": "Nửa tràn + chữ (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52857,
+    0.08,
+    0.44286,
+    0.54
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.53571,
+    0.74,
+    0.44286,
+    0.1
+   ],
+   "text": "The Wedding Of",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 2
+}

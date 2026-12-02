@@ -1,0 +1,151 @@
+{
+ "id": "album-fp-034",
+ "kind": "album",
+ "name": "Mở chương · Wedding Ceremony (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "phóng sự",
+  "chương",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.465,
+    0.44,
+    0.49
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.045,
+    0.21667,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.045,
+    0.21667,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.505,
+    0.21667,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.505,
+    0.21667,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04167,
+    0.1,
+    0.41667,
+    0.08
+   ],
+   "text": "Wedding Ceremony",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04167,
+    0.19,
+    0.41667,
+    0.03
+   ],
+   "text": "THE WEDDING CEREMONY",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.04167,
+    0.24,
+    0.41667,
+    0.03
+   ],
+   "text": "婚礼",
+   "style": {
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.04167,
+    0.3,
+    0.41667,
+    0.03
+   ],
+   "text": "18:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.04167,
+    0.285,
+    0.06,
+    0.003
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

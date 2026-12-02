@@ -1,0 +1,84 @@
+{
+ "id": "album-100",
+ "kind": "album",
+ "name": "Trang kết (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "kết",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.07143,
+    0.4,
+    0.85714
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.55,
+    0.38,
+    0.42,
+    0.14
+   ],
+   "text": "Thank You",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.12,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.55,
+    0.54,
+    0.42,
+    0.06
+   ],
+   "text": "{{bride}} & {{groom}}",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.026,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 25
+   }
+  },
+  {
+   "rect": [
+    0.55,
+    0.9,
+    0.42,
+    0.03
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 1
+}

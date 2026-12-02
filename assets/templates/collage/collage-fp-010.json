@@ -1,0 +1,152 @@
+{
+ "id": "collage-fp-010",
+ "kind": "collage",
+ "name": "Instax 4 ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "instax",
+  "phóng sự",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0925,
+    0.08,
+    0.37,
+    0.296
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.5375,
+    0.08,
+    0.37,
+    0.296
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.0925,
+    0.49,
+    0.37,
+    0.296
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.5375,
+    0.49,
+    0.37,
+    0.296
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0925,
+    0.384,
+    0.37,
+    0.05
+   ],
+   "text": "our day",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5375,
+    0.384,
+    0.37,
+    0.05
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0925,
+    0.794,
+    0.37,
+    0.05
+   ],
+   "text": "smile",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5375,
+    0.794,
+    0.37,
+    0.05
+   ],
+   "text": "cheers",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.92,
+    0.8,
+    0.025
+   ],
+   "text": "Shot at {{set}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

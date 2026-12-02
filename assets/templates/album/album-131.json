@@ -1,0 +1,50 @@
+{
+ "id": "album-131",
+ "kind": "album",
+ "name": "Ba ảnh so le (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "3 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.02571,
+    0.072,
+    0.44857,
+    0.476
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51714,
+    0.048,
+    0.21571,
+    0.454
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52571,
+    0.522,
+    0.44857,
+    0.406
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

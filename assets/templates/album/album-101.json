@@ -1,0 +1,100 @@
+{
+ "id": "album-101",
+ "kind": "album",
+ "name": "Trang triển lãm (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "tối giản",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.59,
+    0.12857,
+    0.32,
+    0.74286
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.07,
+    0.62,
+    0.38,
+    0.06
+   ],
+   "text": "A Photo Diary",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.69,
+    0.38,
+    0.04
+   ],
+   "text": "빛이 머무는 곳",
+   "style": {
+    "family": "Gowun Batang",
+    "sizeRel": 0.018,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.75,
+    0.38,
+    0.03
+   ],
+   "text": "{{date}}  ·  {{venue}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.07,
+    0.9,
+    0.38,
+    0.03
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "imageCount": 1
+}

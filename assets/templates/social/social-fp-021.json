@@ -1,0 +1,124 @@
+{
+ "id": "social-fp-021",
+ "kind": "social",
+ "name": "2:3 — ảnh lớn + 4 ảnh nhỏ",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    0.6
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0,
+    0.60533,
+    0.244,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.252,
+    0.60533,
+    0.244,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.504,
+    0.60533,
+    0.244,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.756,
+    0.60533,
+    0.244,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.8944,
+    0.6,
+    0.06
+   ],
+   "text": "Just Married",
+   "style": {
+    "family": "Allura",
+    "sizeRel": 0.0384,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.9544,
+    0.6,
+    0.0288
+   ],
+   "text": "WEDDING RECEPTION",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0144,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.928,
+    0.34,
+    0.0288
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0085,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

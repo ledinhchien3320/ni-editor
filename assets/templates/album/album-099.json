@@ -1,0 +1,70 @@
+{
+ "id": "album-099",
+ "kind": "album",
+ "name": "Dải toàn cảnh giữa (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "5 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0.06,
+    1,
+    0.56
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04,
+    0.66,
+    0.2058,
+    0.27
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.2542,
+    0.66,
+    0.2058,
+    0.27
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.54,
+    0.66,
+    0.2058,
+    0.27
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.7542,
+    0.66,
+    0.2058,
+    0.27
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 5
+}

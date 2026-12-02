@@ -1,0 +1,151 @@
+{
+ "id": "album-fp-005",
+ "kind": "album",
+ "name": "Mở chương · Tea Ceremony (25x30 dọc)",
+ "aspect": 1.6667,
+ "spread": true,
+ "tags": [
+  "25x30-p",
+  "phóng sự",
+  "chương",
+  "5 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.036,
+    0.48,
+    0.428,
+    0.46
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.536,
+    0.06,
+    0.211,
+    0.435
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.753,
+    0.06,
+    0.211,
+    0.435
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.536,
+    0.505,
+    0.211,
+    0.435
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.753,
+    0.505,
+    0.211,
+    0.435
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.1,
+    0.4,
+    0.08
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.19,
+    0.4,
+    0.03
+   ],
+   "text": "THE TEA CEREMONY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.24,
+    0.4,
+    0.03
+   ],
+   "text": "奉茶",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.014,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.3,
+    0.4,
+    0.03
+   ],
+   "text": "09:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.05,
+    0.285,
+    0.06,
+    0.003
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 5
+}

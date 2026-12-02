@@ -1,0 +1,71 @@
+{
+ "id": "text-fp-031",
+ "kind": "text",
+ "name": "GLOW HOUSE · The Farewell",
+ "aspect": 2.6,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.04,
+    1,
+    0.42
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.34,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.34,
+    0.7,
+    0.34
+   ],
+   "text": "the farewell",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.25,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.72,
+    0.8,
+    0.1
+   ],
+   "text": "THE BRIDE'S FAREWELL  ·  NAMITALY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

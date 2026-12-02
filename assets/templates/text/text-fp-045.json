@@ -1,0 +1,115 @@
+{
+ "id": "text-fp-045",
+ "kind": "text",
+ "name": "Chương 11 · Guests Arrive",
+ "aspect": 2.4,
+ "tags": [
+  "Phóng sự",
+  "fanpage",
+  "chương"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.3,
+    0.62
+   ],
+   "text": "11",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.5,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.08,
+    0.7,
+    0.32
+   ],
+   "text": "Guests Arrive",
+   "style": {
+    "family": "Lora",
+    "sizeRel": 0.22,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.42,
+    0.7,
+    0.14
+   ],
+   "text": "宾客到来",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.09,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.72,
+    0.4,
+    0.12
+   ],
+   "text": "• 18:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.08,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.4,
+    0.74,
+    0.6,
+    0.1
+   ],
+   "text": "A WEDDING DAY DOCUMENTARY  ·  NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.0,
+    0.66,
+    1.0,
+    0.03
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,92 @@
+{
+ "id": "album-fp-038",
+ "kind": "album",
+ "name": "Ảnh lớn + bento (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "phóng sự",
+  "7 ảnh",
+  "bento"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.045,
+    0.44,
+    0.91
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.045,
+    0.29133,
+    0.60367
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82733,
+    0.045,
+    0.14267,
+    0.29733
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82733,
+    0.35133,
+    0.14267,
+    0.29733
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.65767,
+    0.14267,
+    0.29733
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67867,
+    0.65767,
+    0.14267,
+    0.29733
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82733,
+    0.65767,
+    0.14267,
+    0.29733
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 7
+}

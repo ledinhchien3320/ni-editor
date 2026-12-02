@@ -1,0 +1,83 @@
+{
+ "id": "text-fp-021",
+ "kind": "text",
+ "name": "Tea Ceremony (khung)",
+ "aspect": 3.33,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới",
+  "khung"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.16,
+    0.8,
+    0.42
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.6,
+    0.7,
+    0.12
+   ],
+   "text": "THE TEA CEREMONY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.08,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.74,
+    0.4,
+    0.1
+   ],
+   "text": "NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 80
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "frame-09",
+   "rect": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

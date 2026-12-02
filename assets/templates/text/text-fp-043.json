@@ -1,0 +1,115 @@
+{
+ "id": "text-fp-043",
+ "kind": "text",
+ "name": "Chương 09 · Ancestral Rites",
+ "aspect": 2.4,
+ "tags": [
+  "Phóng sự",
+  "fanpage",
+  "chương"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.3,
+    0.62
+   ],
+   "text": "09",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.5,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.08,
+    0.7,
+    0.32
+   ],
+   "text": "Ancestral Rites",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.22,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.42,
+    0.7,
+    0.14
+   ],
+   "text": "祭祖",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.09,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.72,
+    0.4,
+    0.12
+   ],
+   "text": "• 10:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.08,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.4,
+    0.74,
+    0.6,
+    0.1
+   ],
+   "text": "A WEDDING DAY DOCUMENTARY  ·  NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 35
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-03",
+   "rect": [
+    0.0,
+    0.66,
+    1.0,
+    0.03
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

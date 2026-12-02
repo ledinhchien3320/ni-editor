@@ -1,0 +1,60 @@
+{
+ "id": "album-113",
+ "kind": "album",
+ "name": "Bốn ảnh (25x35 dọc)",
+ "aspect": 0.7143,
+ "spread": false,
+ "tags": [
+  "25x35-p",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.04286,
+    0.43,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51,
+    0.04286,
+    0.43,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.50714,
+    0.43,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.51,
+    0.50714,
+    0.43,
+    0.45
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

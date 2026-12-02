@@ -1,0 +1,71 @@
+{
+ "id": "text-fp-033",
+ "kind": "text",
+ "name": "GLOW HOUSE · Welcoming the Bride",
+ "aspect": 2.6,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.04,
+    1,
+    0.42
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.34,
+    0.7,
+    0.34
+   ],
+   "text": "welcoming the bride",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.25,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.72,
+    0.8,
+    0.1
+   ],
+   "text": "WELCOMING THE BRIDE  ·  NAMITALY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

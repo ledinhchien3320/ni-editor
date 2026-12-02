@@ -1,0 +1,82 @@
+{
+ "id": "text-fp-049",
+ "kind": "text",
+ "name": "Cuộn phim · as it happened",
+ "aspect": 3.0,
+ "tags": [
+  "Phóng sự",
+  "fanpage",
+  "phim"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.02,
+    0.6,
+    0.14
+   ],
+   "text": "ROLL 05  ·  FRAME 18A",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.09,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.2,
+    1.0,
+    0.5
+   ],
+   "text": "as it happened",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.36,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.8,
+    0.7,
+    0.12
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-05",
+   "rect": [
+    0.0,
+    0.74,
+    0.62,
+    0.02
+   ],
+   "tint": "#FF1E1E1E",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

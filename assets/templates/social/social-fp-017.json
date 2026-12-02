@@ -1,0 +1,102 @@
+{
+ "id": "social-fp-017",
+ "kind": "social",
+ "name": "9:16 — bìa truyền thông",
+ "aspect": 0.5625,
+ "tags": [
+  "9:16",
+  "truyền thông",
+  "phóng sự",
+  "bìa",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.02813,
+    0.9,
+    0.72
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.76812,
+    0.84,
+    0.08594
+   ],
+   "text": "Wedding Ceremony",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.061875,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.8575,
+    0.84,
+    0.03094
+   ],
+   "text": "THE WEDDING CEREMONY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0171875,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.89531,
+    0.84,
+    0.0275
+   ],
+   "text": "婚礼",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.01546875,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.955,
+    0.8,
+    0.025
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.009,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

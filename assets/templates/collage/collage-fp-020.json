@@ -1,0 +1,120 @@
+{
+ "id": "collage-fp-020",
+ "kind": "collage",
+ "name": "Bento 8 ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "bento",
+  "phóng sự",
+  "8 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.032,
+    0.454,
+    0.4632
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.506,
+    0.032,
+    0.454,
+    0.2268
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.506,
+    0.2684,
+    0.221,
+    0.2268
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.739,
+    0.2684,
+    0.221,
+    0.2268
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04,
+    0.5048,
+    0.221,
+    0.2268
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.273,
+    0.5048,
+    0.221,
+    0.2268
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.506,
+    0.5048,
+    0.454,
+    0.4632
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04,
+    0.7412,
+    0.454,
+    0.2268
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.968,
+    0.8,
+    0.022
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0095,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 8
+}

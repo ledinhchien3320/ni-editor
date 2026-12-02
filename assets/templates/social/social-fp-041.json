@@ -1,0 +1,238 @@
+{
+ "id": "social-fp-041",
+ "kind": "social",
+ "name": "2:3 — dòng thời gian",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "dòng thời gian",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.08,
+    0.56,
+    0.204
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.292,
+    0.56,
+    0.204
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.504,
+    0.56,
+    0.204
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.06,
+    0.716,
+    0.56,
+    0.204
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.02,
+    0.88,
+    0.05
+   ],
+   "text": "From Morning to Night",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.14528,
+    0.28,
+    0.04
+   ],
+   "text": "10:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.02,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.18728,
+    0.3,
+    0.035
+   ],
+   "text": "Tea Ceremony",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.016,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.35728,
+    0.28,
+    0.04
+   ],
+   "text": "12:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.02,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.39928,
+    0.3,
+    0.035
+   ],
+   "text": "Family Portraits",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.016,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.56928,
+    0.28,
+    0.04
+   ],
+   "text": "19:15",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.02,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.61128,
+    0.3,
+    0.035
+   ],
+   "text": "First Dance",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.016,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.78128,
+    0.28,
+    0.04
+   ],
+   "text": "21:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.02,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.82328,
+    0.3,
+    0.035
+   ],
+   "text": "After Party",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.016,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.95,
+    0.88,
+    0.022
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.0085,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-04",
+   "rect": [
+    0.64,
+    0.08,
+    0.008,
+    0.84
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

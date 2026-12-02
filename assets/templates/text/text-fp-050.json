@@ -1,0 +1,82 @@
+{
+ "id": "text-fp-050",
+ "kind": "text",
+ "name": "Cuộn phim · the quiet before",
+ "aspect": 3.0,
+ "tags": [
+  "Phóng sự",
+  "fanpage",
+  "phim"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0,
+    0.02,
+    0.6,
+    0.14
+   ],
+   "text": "ROLL 06  ·  FRAME 21A",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.09,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.2,
+    1.0,
+    0.5
+   ],
+   "text": "the quiet before",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.0,
+    0.8,
+    0.7,
+    0.12
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "reportage-05",
+   "rect": [
+    0.0,
+    0.74,
+    0.62,
+    0.02
+   ],
+   "tint": "#FFFFFFFF",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

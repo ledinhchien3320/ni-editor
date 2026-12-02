@@ -1,0 +1,40 @@
+{
+ "id": "album-109",
+ "kind": "album",
+ "name": "Hai ảnh dọc (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "2 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.08571,
+    0.38,
+    0.82857
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.56,
+    0.08571,
+    0.38,
+    0.82857
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 2
+}

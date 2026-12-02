@@ -1,0 +1,92 @@
+{
+ "id": "album-fp-080",
+ "kind": "album",
+ "name": "Ảnh lớn + bento (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "phóng sự",
+  "7 ảnh",
+  "bento"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02571,
+    0.072,
+    0.44857,
+    0.856
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52571,
+    0.072,
+    0.29705,
+    0.56507
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82876,
+    0.072,
+    0.14552,
+    0.27413
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82876,
+    0.36293,
+    0.14552,
+    0.27413
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52571,
+    0.65387,
+    0.14552,
+    0.27413
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67724,
+    0.65387,
+    0.14552,
+    0.27413
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82876,
+    0.65387,
+    0.14552,
+    0.27413
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 7
+}

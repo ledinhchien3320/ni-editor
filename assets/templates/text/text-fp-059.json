@@ -1,0 +1,86 @@
+{
+ "id": "text-fp-059",
+ "kind": "text",
+ "name": "Real Love (phóng sự)",
+ "aspect": 2.8,
+ "tags": [
+  "Phóng sự",
+  "fanpage"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.02,
+    1,
+    0.5
+   ],
+   "text": "REAL LOVE",
+   "style": {
+    "family": "Oswald",
+    "sizeRel": 0.42,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.56,
+    0.9,
+    0.14
+   ],
+   "text": "candid frames by namitaly",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.78,
+    0.8,
+    0.1
+   ],
+   "text": "NAMITALY DOCUMENTARY",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.055,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 70
+   }
+  },
+  {
+   "rect": [
+    0.42,
+    0.9,
+    0.16,
+    0.08
+   ],
+   "text": "REC •",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.05,
+    "color": "#FFE07A2F",
+    "align": "center",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

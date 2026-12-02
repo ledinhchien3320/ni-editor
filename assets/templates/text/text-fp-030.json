@@ -1,0 +1,71 @@
+{
+ "id": "text-fp-030",
+ "kind": "text",
+ "name": "GLOW HOUSE · Family Blessing",
+ "aspect": 2.6,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.04,
+    1,
+    0.42
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 12
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.34,
+    0.7,
+    0.34
+   ],
+   "text": "family blessing",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.25,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.72,
+    0.8,
+    0.1
+   ],
+   "text": "FAMILY BLESSING  ·  NAMITALY",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

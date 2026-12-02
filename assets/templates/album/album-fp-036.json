@@ -1,0 +1,142 @@
+{
+ "id": "album-fp-036",
+ "kind": "album",
+ "name": "Phóng sự 12 ảnh (30x40 dọc)",
+ "aspect": 1.5,
+ "spread": true,
+ "tags": [
+  "30x40-p",
+  "phóng sự",
+  "12 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.045,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.045,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.35167,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.35167,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.65833,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25333,
+    0.65833,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.045,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.045,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.35167,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.35167,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.65833,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75333,
+    0.65833,
+    0.21667,
+    0.29667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 12
+}

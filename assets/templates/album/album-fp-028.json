@@ -1,0 +1,51 @@
+{
+ "id": "album-fp-028",
+ "kind": "album",
+ "name": "Ba ảnh dọc (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "phóng sự",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03667,
+    0.088,
+    0.42667,
+    0.824
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53667,
+    0.088,
+    0.21125,
+    0.824
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75208,
+    0.088,
+    0.21125,
+    0.824
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

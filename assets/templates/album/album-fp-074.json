@@ -1,0 +1,83 @@
+{
+ "id": "album-fp-074",
+ "kind": "album",
+ "name": "Bìa trải (sau + trước) (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "phóng sự",
+  "bìa"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.54286,
+    0.12,
+    0.41429,
+    0.58
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.54286,
+    0.86,
+    0.41429,
+    0.05
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.035,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.54286,
+    0.915,
+    0.41429,
+    0.025
+   ],
+   "text": "WEDDING ALBUM  ·  NAMITALY",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  },
+  {
+   "rect": [
+    0.05714,
+    0.9,
+    0.38571,
+    0.025
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 70
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

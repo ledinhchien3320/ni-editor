@@ -1,0 +1,279 @@
+{
+ "id": "album-fp-054",
+ "kind": "album",
+ "name": "Contact sheet 24 ảnh (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "phóng sự",
+  "24 ảnh",
+  "contact sheet"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0275,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17658,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32567,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0275,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17658,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32567,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0275,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17658,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32567,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0275,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.17658,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.32567,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5275,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67658,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82567,
+    0.07333,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5275,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67658,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82567,
+    0.28817,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5275,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67658,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82567,
+    0.503,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5275,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67658,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.82567,
+    0.71783,
+    0.14683,
+    0.20883
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.0275,
+    0.03333,
+    0.3,
+    0.03
+   ],
+   "text": "CONTACT SHEET  ·  ROLL 07",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 24
+}

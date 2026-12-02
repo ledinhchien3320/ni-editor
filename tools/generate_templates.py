@@ -925,7 +925,8 @@ def reportage_templates():
 
 
 # --------------------------------------------------------------------------- album (≥80)
-ALBUM_PAGES = {"25x30-p": (250, 300), "25x30-l": (300, 250), "30x40-p": (300, 400), "30x40-l": (400, 300)}
+ALBUM_PAGES = {"25x30-p": (250, 300), "25x30-l": (300, 250), "30x40-p": (300, 400), "30x40-l": (400, 300),
+               "25x35-p": (250, 350), "25x35-l": (350, 250)}  # 25×35 added Dec 2026 (most VN labs print it)
 
 
 def album_templates():
@@ -1027,6 +1028,339 @@ def album_templates():
         single("Ảnh + chữ", [inset([0, 0, 1, 0.75], pa, 0.07)], tags=["1 ảnh"],
                texts=[txt([0.1, 0.78, 0.8, 0.12], PHRASES["en"][5], SERIF[4], 0.05, INK)])
 
+# --------------------------------------------------------------------------- Dec 2026: fanpage / Tizino-style update
+def fanpage_templates():
+    """Added after studying Vietnamese wedding-reportage fanpages and the Tizino album / typo sets (album 25×35, reportage,
+    tall 'truyền thông' posts, typo per ceremony, album covers). Wording stays English with CJK accents (studio rule),
+    everything sits on white, and every layout is an original recipe."""
+    n = {}
+
+    def nid(kind):
+        n[kind] = n.get(kind, 0) + 1
+        return f"{kind}-fp-{n[kind]:03d}"
+
+    THIN = pick(["WindSong", "Ephesis", "Ms Madi", "The Nautigal", "Hurricane", "Corinthia"])
+    ROMAN = pick(["Great Vibes", "Allura", "Alex Brush", "Pinyon Script", "Imperial Script", "Birthstone", "Dancing Script"])
+    DIDOT = pick(["Playfair Display", "Libre Bodoni", "Prata", "Cormorant Garamond", "EB Garamond", "Fraunces", "Lora"])
+    CAPS = pick(["Montserrat", "Josefin Sans", "Be Vietnam Pro", "Raleway", "Urbanist", "Questrial"])
+    BIG = pick(["Oswald", "Big Shoulders Display"])
+    M = PHRASES["reportage_moments"]
+
+    def col(i):
+        return INK if i % 3 == 2 else WHITE
+
+    # ceremony, small caps line, CJK accent (font) — Vietnamese wedding-day ceremonies, worded in English
+    CER = [("Tea Ceremony", "THE TEA CEREMONY", "奉茶", ZH), ("The Engagement", "ENGAGEMENT DAY", "약혼식", KR),
+           ("Welcoming the Bride", "WELCOMING THE BRIDE", "迎亲", ZH), ("Family Blessing", "FAMILY BLESSING", "가족의 축복", KR),
+           ("Wedding Ceremony", "THE WEDDING CEREMONY", "婚礼", ZH), ("The Reception", "WEDDING RECEPTION", "웨딩 파티", KR),
+           ("The Farewell", "THE BRIDE'S FAREWELL", "出嫁", ZH), ("Our Vows", "THE WEDDING CEREMONY", "본식", KR),
+           ("Just Married", "WEDDING RECEPTION", "新婚", ZH), ("Happy Wedding", "THE TEA CEREMONY", "결혼식", KR)]
+    XI = "囍"
+    XI_FONT = "Noto Serif SC"  # the one bundled CJK face that has 囍
+
+    def emit_text(name, aspect, texts, decos=(), style="", tags=()):
+        emit({"id": nid("text"), "kind": "text", "name": name, "aspect": aspect, "tags": [style] + list(tags), "texts": texts,
+              "decorations": list(decos)})
+
+    # ================================================================ text: Nghi lễ (ceremony typo)
+    for i, (title, caps, cjk, cfont) in enumerate(CER):  # N1 script title, caps line, signature; 囍 crown on every other one
+        top = 0.0
+        texts = []
+        if i % 2 == 0:
+            texts.append(txt([0.4, 0.0, 0.2, 0.2], XI, XI_FONT, 0.17, col(i)))
+            top = 0.2
+        texts += [txt([0.02, top, 0.96, 0.5 - top * 0.4], title, ROMAN[i % len(ROMAN)], 0.36 - top * 0.5, col(i)),
+                  txt([0.1, 0.64, 0.8, 0.12], caps, CAPS[i % len(CAPS)], 0.075, col(i), letterSpacingPct=55),
+                  txt([0.2, 0.82, 0.6, 0.1], "NAMITALY STUDIO", DIDOT[i % len(DIDOT)], 0.06, col(i), letterSpacingPct=40)]
+        emit_text(title + (" · 囍" if i % 2 == 0 else ""), 2.4, texts, style="Nghi lễ", tags=["lễ cưới"])
+    OVER = ["with love", "forever", "two families", "one promise", "blessed", "together", "always", "today", "our day", "for life"]
+    for i, (title, caps, cjk, cfont) in enumerate(CER):  # N2 spaced caps ceremony + script overlay + CJK + brand
+        use_xi = i in (2, 7)
+        accent, afont = (XI, [XI_FONT]) if use_xi else (cjk, cfont)
+        emit_text(caps.title() + " (chữ lồng)", 3.0, [
+            txt([0, 0.08, 1, 0.38], caps.replace("THE ", ""), DIDOT[(i + 2) % len(DIDOT)], 0.3, col(i), letterSpacingPct=18),
+            txt([0.1, 0.32, 0.8, 0.42], OVER[i], THIN[i % len(THIN)], 0.34, col(i)),
+            txt([0.3, 0.72, 0.4, 0.12], accent, afont[i % len(afont)], 0.1, col(i), letterSpacingPct=20),
+            txt([0.15, 0.87, 0.7, 0.09], "NAMITALY  ·  GLOW HOUSE", CAPS[(i + 1) % len(CAPS)], 0.05, col(i), letterSpacingPct=60)],
+            style="Nghi lễ", tags=["lễ cưới"])
+    for i, (title, caps, cjk, cfont) in enumerate(CER[:8]):  # N3 in a hairline frame
+        emit_text(title + " (khung)", 3.33, [
+            txt([0.1, 0.16, 0.8, 0.42], title, DIDOT[i % len(DIDOT)], 0.34, col(i)),
+            txt([0.15, 0.6, 0.7, 0.12], caps, CAPS[(i + 2) % len(CAPS)], 0.08, col(i), letterSpacingPct=50),
+            txt([0.3, 0.74, 0.4, 0.1], "NAMITALY", CAPS[i % len(CAPS)], 0.06, col(i), letterSpacingPct=80)],
+            [deco("frame-09" if i % 2 == 0 else "frame-11", [0.0, 0.0, 1.0, 1.0], col(i))], style="Nghi lễ", tags=["lễ cưới", "khung"])
+    for i in range(6):  # N4 GLOW HOUSE masthead for the ceremony set
+        title, caps, cjk, cfont = CER[(i * 3) % len(CER)]
+        texts = [txt([0, 0.04, 1, 0.42], "GLOW HOUSE", DIDOT[(i + 1) % len(DIDOT)], 0.34, col(i), uppercase=True, letterSpacingPct=12),
+                 txt([0.15, 0.34, 0.7, 0.34], title.lower(), ROMAN[(i + 3) % len(ROMAN)], 0.25, col(i)),
+                 txt([0.1, 0.72, 0.8, 0.1], caps + "  ·  NAMITALY", CAPS[i % len(CAPS)], 0.06, col(i), letterSpacingPct=45)]
+        if i % 3 == 0:
+            texts.append(txt([0.44, 0.84, 0.12, 0.14], XI, XI_FONT, 0.12, col(i)))
+        emit_text("GLOW HOUSE · " + title, 2.6, texts, style="Nghi lễ", tags=["lễ cưới"])
+
+    # ================================================================ text: more Phóng sự (documentary)
+    for i in range(12):  # R1 chapter card: number, moment, hour stamp, documentary line
+        hm, en, zh, ko = M[(i * 3) % len(M)]
+        emit_text(f"Chương {i + 1:02d} · {en}", 2.4, [
+            txt([0.0, 0.0, 0.3, 0.62], f"{i + 1:02d}", DIDOT[i % len(DIDOT)], 0.5, col(i), align="left"),
+            txt([0.3, 0.08, 0.7, 0.32], en, DIDOT[(i + 3) % len(DIDOT)], 0.22, col(i), align="left"),
+            txt([0.3, 0.42, 0.7, 0.14], (zh if i % 2 == 0 else ko), (ZH if i % 2 == 0 else KR)[i % 2], 0.09, col(i), align="left", letterSpacingPct=15),
+            txt([0.0, 0.72, 0.4, 0.12], "• " + hm, STAMP[0], 0.08, STAMP_ORANGE, align="left"),
+            txt([0.4, 0.74, 0.6, 0.1], "A WEDDING DAY DOCUMENTARY  ·  NAMITALY", CAPS[i % len(CAPS)], 0.05, col(i), align="right", letterSpacingPct=35)],
+            [deco("reportage-03", [0.0, 0.66, 1.0, 0.03], col(i))], style="Phóng sự", tags=["fanpage", "chương"])
+    ROLL = ["the in-between moments", "nothing staged", "as it happened", "the quiet before", "unposed, unhurried",
+            "real tears, real laughs", "every little thing", "the day in frames"]
+    for i in range(8):  # R2 film roll label
+        emit_text("Cuộn phim · " + ROLL[i], 3.0, [
+            txt([0.0, 0.02, 0.6, 0.14], f"ROLL {i + 3:02d}  ·  FRAME {12 + i * 3:02d}A", STAMP[0], 0.09, STAMP_ORANGE, align="left"),
+            txt([0.0, 0.2, 1.0, 0.5], ROLL[i], THIN[(i + 1) % len(THIN)], 0.36, col(i), align="left"),
+            txt([0.0, 0.8, 0.7, 0.12], "NAMITALY  ·  GLOW HOUSE", CAPS[(i + 3) % len(CAPS)], 0.06, col(i), align="left", letterSpacingPct=60)],
+            [deco("reportage-05", [0.0, 0.74, 0.62, 0.02], col(i))], style="Phóng sự", tags=["fanpage", "phim"])
+    MAST = [("WEDDING DAY", "unposed  ·  unscripted  ·  unforgettable"), ("GLOW HOUSE", "a documentary of the day"),
+            ("THE DAY", "from the first light to the last dance"), ("GLOW HOUSE", "the story, exactly as it was"),
+            ("REAL LOVE", "candid frames by namitaly"), ("WEDDING FILM", "moments you were too busy to see")]
+    for i, (big, sub) in enumerate(MAST):  # R3 condensed masthead
+        emit_text(big.title() + " (phóng sự)", 2.8, [
+            txt([0, 0.02, 1, 0.5], big, BIG[i % len(BIG)], 0.42, col(i), letterSpacingPct=8),
+            txt([0.05, 0.56, 0.9, 0.14], sub, DIDOT[(i + 4) % len(DIDOT)], 0.1, col(i)),
+            txt([0.1, 0.78, 0.8, 0.1], "NAMITALY DOCUMENTARY", CAPS[(i + 2) % len(CAPS)], 0.055, col(i), letterSpacingPct=70),
+            txt([0.42, 0.9, 0.16, 0.08], "REC •", STAMP[0], 0.05, STAMP_ORANGE)], style="Phóng sự", tags=["fanpage"])
+
+    # ================================================================ social: tall "truyền thông" posts and dense grids
+    SOC = {"2:3": 2 / 3, "4:5": 0.8, "1:1": 1.0, "9:16": 0.5625}
+    TT = ["truyền thông", "phóng sự"]
+
+    def emit_s(kind, name, a, frames, texts=(), decos=(), tags=(), radius=0.0, frame_kw=None):
+        sl = slots(frames, a, radius, **(frame_kw or {}))
+        emit({"id": nid(kind), "kind": kind, "name": name, "aspect": a, "tags": list(tags) + [f"{len(frames)} ảnh"], "slots": sl,
+              "texts": list(texts), "decorations": list(decos)})
+
+    def typo_block(i, a, y, h, x0=0.08, x1=0.92, align="center"):
+        """Ceremony title + caps line + small signature inside [x0, y, x1-x0, h] of the page."""
+        title, caps, cjk, cfont = CER[i % len(CER)]
+        w = x1 - x0
+        return [txt([x0, y, w, h * 0.5], title, ROMAN[i % len(ROMAN)], h * 0.36, INK, align=align),
+                txt([x0, y + h * 0.52, w, h * 0.18], caps, CAPS[i % len(CAPS)], h * 0.1, CHARCOAL, align=align, letterSpacingPct=50),
+                txt([x0, y + h * 0.74, w, h * 0.16], cjk, cfont[i % len(cfont)], h * 0.09, GREY, align=align, letterSpacingPct=15)]
+
+    for label, a in SOC.items():
+        short = min(a, 1.0)
+        reps = {"2:3": 6, "4:5": 6, "1:1": 3, "9:16": 3}[label]
+        for v in range(reps):  # S1 cover post: photo with white mat, ceremony typo under it
+            m = 0.05
+            photo = [m * short / a, m * short, 1 - 2 * m * short / a, 0.72 if a < 0.9 else 0.66]
+            y = photo[1] + photo[3] + 0.02
+            h = 0.94 - y
+            emit_s("social", f"{label} — bìa truyền thông", a, [photo],
+                   typo_block(v + int(a * 7), a, y, h) + [brand([0.1, 0.955, 0.8, 0.025], 0.009, v)], tags=[label] + TT + ["bìa"])
+    for label in ("2:3", "4:5"):
+        a = SOC[label]
+        for k in (3, 4):  # S2 hero + a row of small frames, thin white lines like fanpage posts
+            for top in (True, False):
+                gut = 0.008
+                g = gut * min(a, 1) 
+                hero_h = 0.6 if a < 0.7 else 0.56
+                band = 0.12
+                if top:
+                    hero = [0, 0, 1, hero_h]
+                    row = [0, hero_h + g, 1, 1 - hero_h - g - band]
+                    ty = 1 - band
+                else:
+                    row = [0, band, 1, 1 - hero_h - g - band]
+                    hero = [0, 1 - hero_h, 1, hero_h]
+                    ty = 0.0
+                cells = grid(1, k, a, 0, gut, row)
+                i = k * 2 + (0 if top else 1)
+                title, caps, cjk, cfont = CER[i % len(CER)]
+                texts = [txt([0.06, ty + band * 0.12, 0.6, band * 0.5], title, ROMAN[i % len(ROMAN)], band * 0.32, INK, align="left"),
+                         txt([0.06, ty + band * 0.62, 0.6, band * 0.24], caps, CAPS[i % len(CAPS)], band * 0.12, GREY, align="left", letterSpacingPct=45),
+                         brand([0.6, ty + band * 0.4, 0.34, band * 0.24], 0.0085, i, align="right", line="{{studio}}")]
+                emit_s("social", f"{label} — ảnh lớn + {k} ảnh nhỏ", a, [hero] + cells, texts, tags=[label] + TT)
+        for rows, cols, extra in ((3, 2, ""), (4, 2, ""), (3, 3, ""), (5, 2, ""), (4, 3, "")):  # S3 dense documentary grids
+            head = 0.1
+            body = [0, head, 1, 1 - head - 0.04]
+            cells = grid(rows, cols, a, 0.02, 0.008, body)
+            cnt = rows * cols
+            i = cnt + int(a * 10)
+            emit_s("social", f"{label} — lưới phóng sự {cnt} ảnh", a, cells, [
+                txt([0.05, 0.025, 0.55, 0.05], "The Wedding Day", DIDOT[i % len(DIDOT)], 0.035, INK, align="left"),
+                txt([0.05, 0.068, 0.55, 0.022], f"{cnt} FRAMES  ·  NO POSING", CAPS[i % len(CAPS)], 0.011, GREY, align="left", letterSpacingPct=45),
+                txt([0.6, 0.035, 0.35, 0.03], M[i % len(M)][0] + "  ·  " + M[(i + 9) % len(M)][0], STAMP[0], 0.014, STAMP_ORANGE, align="right"),
+                brand([0.1, 0.965, 0.8, 0.022], 0.0085, i)], tags=[label] + TT + ["lưới"])
+    for label in ("2:3", "9:16"):
+        a = SOC[label]
+        for v, pattern in enumerate(([2, 1, 2], [1, 2, 1], [3, 1, 3])):  # S4 three bands with a quiet line in the middle
+            gut = 0.006
+            ys = [0.0, 0.0, 0.0]
+            hs = [0.36, 0.28, 0.36] if v != 1 else [0.3, 0.4, 0.3]
+            frames, y = [], 0.0
+            for r, (cnt, h) in enumerate(zip(pattern, hs)):
+                h *= 0.955  # leave a white foot for the signature
+                frames += grid(1, cnt, a, 0, gut, [0, y, 1, h - gut * min(a, 1)])
+                y += h
+            i = v + (3 if label == "9:16" else 0)
+            title, caps, cjk, cfont = CER[(i + 4) % len(CER)]
+            emit_s("social", f"{label} — ba dải ảnh", a, frames, [
+                brand([0.1, 0.975, 0.8, 0.02], 0.008, i, line="{{studio}}  ·  {{set}}")], tags=[label] + TT + ["dải"])
+        for v in range(2):  # S5 timeline: frames on one side, hour stamps on the other
+            picks = (1, 4, 7, 12) if v == 0 else (6, 9, 14, 17)
+            left = v == 1
+            cells = grid(4, 1, a, 0, 0.012, [0.38 if not left else 0.06, 0.08, 0.56, 0.84])
+            texts = [txt([0.06, 0.02, 0.88, 0.05], "From Morning to Night", DIDOT[v], 0.03, INK, align="left")]
+            for c, p in zip(cells, picks):
+                tx = 0.06 if not left else 0.66
+                texts.append(txt([tx, c[1] + c[3] * 0.32, 0.28, 0.04], M[p][0], STAMP[0], 0.02, STAMP_ORANGE, align="left"))
+                texts.append(txt([tx, c[1] + c[3] * 0.32 + 0.042, 0.3, 0.035], M[p][1], DIDOT[(v + 2) % len(DIDOT)], 0.016, INK, align="left"))
+            texts.append(brand([0.06, 0.95, 0.88, 0.022], 0.0085, v + 2, align="left"))
+            emit_s("social", f"{label} — dòng thời gian", a, cells, texts,
+                   [deco("reportage-04", [0.33 if not left else 0.64, 0.08, 0.008, 0.84], LIGHT)], tags=[label] + TT + ["dòng thời gian"])
+        for v, k in enumerate((4, 5)):  # S6 vertical film strip with frame numbers
+            cells = grid(k, 1, a, 0, 0.014, [0.16, 0.06, 0.68, 0.86])
+            texts = [txt([0.03, c[1] + c[3] / 2 - 0.02, 0.12, 0.04], f"{14 + j * 2:02d}A", STAMP[0], 0.018, GREY) for j, c in enumerate(cells)]
+            texts.append(txt([0.85, 0.06, 0.13, 0.04], "ISO 400", STAMP[0], 0.016, STAMP_ORANGE))
+            texts.append(brand([0.1, 0.94, 0.8, 0.022], 0.0085, v + 4))
+            emit_s("social", f"{label} — dải phim dọc {k} ảnh", a, cells, texts, tags=[label] + TT + ["phim"])
+
+    # ================================================================ collage: contact sheet, instax, bento, magazine
+    for v, (rows, cols, a) in enumerate(((4, 3, 0.707), (5, 4, 0.707), (4, 3, 0.8), (3, 3, 1.0), (6, 4, 0.707), (4, 4, 1.0))):
+        body = [0.06, 0.1, 0.88, 0.8]
+        cells = grid(rows, cols, a, 0, 0.0, body)
+        pad_y = 0.03 / rows * 4
+        frames = [[c[0] + 0.006, c[1] + 0.004, c[2] - 0.012, c[3] - pad_y] for c in cells]
+        texts = [txt([f[0], f[1] + f[3] + 0.002, f[2] * 0.5, pad_y * 0.7], f"{j + 1}A", STAMP[0], pad_y * 0.45, STAMP_ORANGE, align="left")
+                 for j, f in enumerate(frames)]
+        texts += [txt([0.06, 0.03, 0.5, 0.045], "CONTACT SHEET", CAPS[v % len(CAPS)], 0.022, INK, align="left", letterSpacingPct=60),
+                  txt([0.5, 0.035, 0.44, 0.04], f"ROLL {v + 1:02d}  ·  GLOW HOUSE", STAMP[0], 0.014, GREY, align="right"),
+                  brand([0.06, 0.93, 0.88, 0.025], 0.009, v, align="left")]
+        emit_s("collage", f"Contact sheet {rows * cols} ảnh", a, frames, texts, tags=["contact sheet", "phóng sự", "phim"])
+    for v, (rows, cols, a) in enumerate(((2, 2, 1.0), (3, 3, 1.0), (3, 2, 0.8), (2, 2, 0.8), (4, 3, 0.75), (2, 3, 1.25))):
+        short = min(a, 1.0)
+        cell_area = [0.08, 0.08, 0.84, 0.78]
+        cells = grid(rows, cols, a, 0, 0.05, cell_area)
+        frames, texts = [], []
+        for j, c in enumerate(cells):  # square instax-style photo inside each cell, caption under it
+            side = min(c[2] * a, c[3] * 0.8)
+            w, h = side / a, side
+            fx, fy = c[0] + (c[2] - w) / 2, c[1]
+            frames.append([fx, fy, w, h])
+            texts.append(txt([fx, fy + h + 0.008, w, min(0.05, c[3] - h)], ["our day", "the vows", "smile", "cheers", "us", "hello, love"][j % 6],
+                             THIN[(v + j) % len(THIN)], min(0.035, (c[3] - h) * 0.7), CHARCOAL))
+        texts.append(brand([0.1, 0.92, 0.8, 0.025], 0.01, v + 1))
+        emit_s("collage", f"Instax {len(frames)} ảnh", a, frames, texts, tags=["instax", "phóng sự"],
+               frame_kw={"border": 0.05, "borderColor": "#FFEDEDED"})
+    BENTO = [((3, 3), [(0, 0, 2, 2), (0, 2, 1, 1), (1, 2, 1, 1), (2, 0, 1, 1), (2, 1, 1, 1), (2, 2, 1, 1)]),
+             ((3, 3), [(0, 0, 1, 2), (0, 2, 2, 1), (1, 0, 2, 1), (1, 1, 1, 1), (2, 1, 1, 2)]),
+             ((4, 3), [(0, 0, 2, 2), (0, 2, 1, 1), (1, 2, 1, 1), (2, 0, 2, 1), (2, 1, 1, 2), (3, 1, 1, 1), (3, 2, 1, 1)]),
+             ((4, 4), [(0, 0, 2, 2), (0, 2, 1, 2), (1, 2, 1, 1), (1, 3, 1, 1), (2, 0, 1, 1), (2, 1, 1, 1), (2, 2, 2, 2), (3, 0, 1, 2)])]
+    for v, ((R, C), spans) in enumerate(BENTO):
+        for a in (1.0, 0.8):
+            body = inset([0, 0, 1, 1], a, 0.04)
+            gx, gy = 0.012 * min(a, 1) / a, 0.012 * min(a, 1)
+            cw, ch = (body[2] - (C - 1) * gx) / C, (body[3] - (R - 1) * gy) / R
+            frames = [[body[0] + c * (cw + gx), body[1] + r * (ch + gy), cs * cw + (cs - 1) * gx, rs * ch + (rs - 1) * gy] for r, c, rs, cs in spans]
+            emit_s("collage", f"Bento {len(frames)} ảnh", a, frames, [brand([0.1, 0.968, 0.8, 0.022], 0.0095, v)], tags=["bento", "phóng sự"])
+    for v, a in enumerate((0.707, 0.8, 0.707, 0.8)):  # magazine reportage
+        hero = [0.06, 0.2, 0.52, 0.72]
+        col3 = grid(3, 1, a, 0, 0.012, [0.61, 0.2, 0.33, 0.72])
+        title, caps, cjk, cfont = CER[(v * 2 + 4) % len(CER)]
+        emit_s("collage", "Tạp chí phóng sự", a, [hero] + col3, [
+            txt([0.06, 0.04, 0.88, 0.09], "THE WEDDING DAY" if v % 2 == 0 else "GLOW HOUSE", DIDOT[v % len(DIDOT)], 0.06, INK, letterSpacingPct=8),
+            txt([0.06, 0.135, 0.6, 0.03], caps + "  ·  " + M[(v * 5) % len(M)][0], CAPS[v % len(CAPS)], 0.012, GREY, align="left", letterSpacingPct=45),
+            txt([0.66, 0.13, 0.28, 0.04], cjk, cfont[v % len(cfont)], 0.016, GREY, align="right", letterSpacingPct=15),
+            brand([0.06, 0.94, 0.88, 0.022], 0.0095, v, align="right")],
+            [deco("line-01", [0.06, 0.175, 0.88, 0.004], LIGHT)], tags=["tạp chí", "phóng sự"])
+
+    # ================================================================ album: covers and reportage spreads, every size
+    for key, (pw, ph) in ALBUM_PAGES.items():
+        sa, pa = 2 * pw / ph, pw / ph
+        mm = lambda v, pw=pw: v / (2 * pw)
+        mmy = lambda v, ph=ph: v / ph
+        fold = mm(25)
+        safe = mm(15)
+        text_w = 0.5 - safe - fold
+        sz = key.replace('-p', ' dọc').replace('-l', ' ngang')
+        L, R = [0, 0, 0.5, 1], [0.5, 0, 0.5, 1]
+
+        def pin(box, m=15):
+            return [box[0] + mm(m), box[1] + mmy(m), box[2] - 2 * mm(m), box[3] - 2 * mmy(m)]
+
+        def spread(name, frames, texts=(), decos=(), tags=()):
+            emit({"id": nid("album"), "kind": "album", "name": f"{name} ({sz})", "aspect": round(sa, 4), "spread": True,
+                  "tags": [key, "phóng sự"] + list(tags), "slots": slots(frames, sa), "texts": list(texts), "decorations": list(decos)})
+
+        def cover(name, frames, texts, decos=()):
+            emit({"id": nid("album"), "kind": "album", "name": f"Bìa · {name} ({sz})", "aspect": round(pa, 4), "spread": False,
+                  "tags": [key, "bìa"], "slots": slots(frames, pa), "texts": list(texts), "decorations": list(decos)})
+
+        # covers (front, single page): full-bleed title, matted photo, text-only
+        ps = min(pa, 1.0)
+        cover("Ảnh tràn + GLOW HOUSE", [[0, 0, 1, 1]], [
+            txt([0.08, 0.07, 0.84, 0.1], "GLOW HOUSE", DIDOT[0], 0.07, WHITE, letterSpacingPct=14),
+            txt([0.08, 0.17, 0.84, 0.03], "WEDDING ALBUM", CAPS[0], 0.014, WHITE, letterSpacingPct=80),
+            txt([0.08, 0.92, 0.84, 0.025], "NAMITALY STUDIO", CAPS[1], 0.011, WHITE, letterSpacingPct=70)])
+        mat = inset([0, 0, 1, 0.74], pa, 0.09)
+        cover("Ảnh có lề + tên album", [mat], [
+            txt([0.1, 0.78, 0.8, 0.08], "Our Wedding", ROMAN[0], 0.055, INK),
+            txt([0.1, 0.865, 0.8, 0.025], "NAMITALY STUDIO  ·  GLOW HOUSE", CAPS[2], 0.012, GREY, letterSpacingPct=60)],
+            [deco("line-01", [0.42, 0.9, 0.16, 0.004], LIGHT)])
+        cover("Chữ trên nền trắng", [], [
+            txt([0.1, 0.36, 0.8, 0.08], "THE WEDDING", DIDOT[1], 0.05, INK, letterSpacingPct=30),
+            txt([0.2, 0.43, 0.6, 0.1], "of us", THIN[0], 0.07, INK),
+            txt([0.1, 0.58, 0.8, 0.025], "GLOW HOUSE  ·  NAMITALY", CAPS[3], 0.012, GREY, letterSpacingPct=60)],
+            [deco("line-01", [0.45, 0.55, 0.1, 0.004], LIGHT)])
+        # wraparound cover spread: quiet back on the left, front on the right
+        spread("Bìa trải (sau + trước)", [pin([0.5, 0, 0.5, 0.82], 30)], [
+            txt([0.5 + mm(30), 0.86, 0.5 - mm(60), 0.05], "GLOW HOUSE", DIDOT[2], 0.035, INK, letterSpacingPct=20),
+            txt([0.5 + mm(30), 0.915, 0.5 - mm(60), 0.025], "WEDDING ALBUM  ·  NAMITALY", CAPS[0], 0.011, GREY, letterSpacingPct=60),
+            txt([mm(40), 0.9, 0.5 - mm(80), 0.025], "NAMITALY STUDIO", CAPS[1], 0.01, GREY, letterSpacingPct=70)], tags=["bìa"])
+        # chapter spread: ceremony title on the left page, 2×2 on the right
+        for ci, c in enumerate((0, 4)):
+            title, caps, cjk, cfont = CER[c]
+            spread(f"Mở chương · {title}", [pin([0, 0.42, 0.5, 0.58], 18)] + grid(2, 2, sa, 0, 0.01, pin(R, 18)), [
+                txt([safe + mm(10), 0.1, text_w - mm(10), 0.08], title, ROMAN[ci], 0.05, INK, align="left"),
+                txt([safe + mm(10), 0.19, text_w - mm(10), 0.03], caps, CAPS[ci], 0.012, GREY, align="left", letterSpacingPct=50),
+                txt([safe + mm(10), 0.24, text_w - mm(10), 0.03], cjk, cfont[ci % len(cfont)], 0.014, GREY, align="left", letterSpacingPct=15),
+                txt([safe + mm(10), 0.3, text_w - mm(10), 0.03], M[(c * 2 + 3) % len(M)][0], STAMP[0], 0.013, STAMP_ORANGE, align="left")],
+                [deco("line-01", [safe + mm(10), 0.285, 0.06, 0.003], LIGHT)], ["chương", "5 ảnh"])
+        # dense documentary spreads: 5 + 5, 6 + 6, 4 + 4 small with stamps
+        left5 = [pin([0, 0, 0.5, 0.55], 18)] + grid(1, 2, sa, 0, 0.01, [mm(18), 0.55 + mmy(4), 0.5 - mm(36), 0.45 - mmy(22)])
+        left5 = [left5[0]] + grid(2, 2, sa, 0, 0.01, [mm(18), 0.55, 0.5 - mm(36), 0.45 - mmy(18)])
+        right5 = grid(2, 2, sa, 0, 0.01, [0.5 + mm(18), mmy(18), 0.5 - mm(36), 0.45 - mmy(18)]) + [pin([0.5, 0.45, 0.5, 0.55], 18)]
+        spread("Phóng sự 10 ảnh", left5 + right5, tags=["10 ảnh"])
+        spread("Phóng sự 12 ảnh", grid(3, 2, sa, 0, 0.01, pin(L, 18)) + grid(3, 2, sa, 0, 0.01, pin(R, 18)), tags=["12 ảnh", "lưới"])
+        strip_l = grid(1, 4, sa, 0, 0.008, [mm(18), 0.3, 0.5 - mm(36), 0.4])
+        strip_r = grid(1, 4, sa, 0, 0.008, [0.5 + mm(18), 0.3, 0.5 - mm(36), 0.4])
+        texts = [txt([c[0], c[1] + c[3] + 0.015, c[2], 0.03], M[(j * 2 + 1) % len(M)][0], STAMP[0], 0.012, GREY, align="left")
+                 for j, c in enumerate(strip_l + strip_r)]
+        texts.append(txt([mm(18), 0.17, text_w, 0.06], "As It Happened", DIDOT[3], 0.035, INK, align="left"))
+        spread("Dải 8 khoảnh khắc", strip_l + strip_r, texts, [deco("reportage-03", [mm(18), 0.8, 0.5 - mm(36), 0.01], LIGHT)], ["8 ảnh", "dòng thời gian"])
+        # bento spread: big photo left, bento 3×3 right
+        bx = pin(R, 18)
+        gx, gy = 0.006, 0.006 * sa
+        cw, ch = (bx[2] - 2 * gx) / 3, (bx[3] - 2 * gy) / 3
+        bento = [[bx[0] + c * (cw + gx), bx[1] + r * (ch + gy), cs * cw + (cs - 1) * gx, rs * ch + (rs - 1) * gy]
+                 for r, c, rs, cs in BENTO[0][1]]
+        spread("Ảnh lớn + bento", [pin(L, 18)] + bento, tags=["7 ảnh", "bento"])
+        # quote page + matted photo
+        title, caps, cjk, cfont = CER[2]
+        spread("Trang chữ + ảnh", [pin(R, 40)], [
+            txt([safe + mm(20), 0.42, text_w - mm(20), 0.08], "every little thing", THIN[2], 0.045, INK, align="left"),
+            txt([safe + mm(20), 0.51, text_w - mm(20), 0.03], caps, CAPS[2], 0.012, GREY, align="left", letterSpacingPct=50),
+            brand([safe + mm(20), 0.9, text_w - mm(20), 0.025], 0.01, 3, align="left")], tags=["1 ảnh", "tối giản"])
+        # contact-sheet spread with frame numbers
+        cl = grid(4, 3, sa, 0, 0.006, pin(L, 22))
+        cr = grid(4, 3, sa, 0, 0.006, pin(R, 22))
+        spread("Contact sheet 24 ảnh", cl + cr, [txt([mm(22), mmy(10), 0.3, 0.03], "CONTACT SHEET  ·  ROLL 07", STAMP[0], 0.012, GREY, align="left")],
+               tags=["24 ảnh", "contact sheet"])
+        # staggered pair + caption, small photo left bottom, full right
+        spread("Lệch trang", [[mm(25), 0.55, 0.5 - mm(80), 0.45 - mmy(25)], R], [
+            txt([mm(25), 0.42, text_w - mm(10), 0.05], M[11][1], DIDOT[4], 0.03, INK, align="left"),
+            txt([mm(25), 0.48, text_w - mm(10), 0.03], M[11][0], STAMP[0], 0.013, STAMP_ORANGE, align="left")], tags=["2 ảnh"])
+        # three verticals, none on the fold
+        tl = [pin(L, 22)]
+        tr = grid(1, 2, sa, 0, 0.01, pin(R, 22))
+        spread("Ba ảnh dọc", tl + tr, tags=["3 ảnh"])
+
 
 def main():
     if os.path.isdir(OUT):
@@ -1038,6 +1372,7 @@ def main():
     minimal_photo_templates()
     album_templates()
     reportage_templates()
+    fanpage_templates()
     print(counts, sum(counts.values()))
 
 

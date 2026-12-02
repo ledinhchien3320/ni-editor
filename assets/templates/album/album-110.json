@@ -1,0 +1,30 @@
+{
+ "id": "album-110",
+ "kind": "album",
+ "name": "Một ảnh tràn trang (25x35 dọc)",
+ "aspect": 0.7143,
+ "spread": false,
+ "tags": [
+  "25x35-p",
+  "1 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 1
+}

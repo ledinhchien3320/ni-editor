@@ -1,0 +1,60 @@
+{
+ "id": "album-136",
+ "kind": "album",
+ "name": "Bốn ảnh (25x35 ngang)",
+ "aspect": 1.4,
+ "spread": false,
+ "tags": [
+  "25x35-l",
+  "4 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.04286,
+    0.06,
+    0.45,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.50714,
+    0.06,
+    0.45,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04286,
+    0.51,
+    0.45,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.50714,
+    0.51,
+    0.45,
+    0.43
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 4
+}

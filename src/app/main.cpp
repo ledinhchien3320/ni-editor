@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <QApplication>
 #include <QDir>
 #include <QMainWindow>
@@ -17,7 +18,7 @@
 #include <QTimer>
 
 namespace {
-int renderTemplateSheets(const QString& outDir) {
+int renderTemplateSheets(const QString& outDir, const QString& filter) {
     ni::FontLibrary fonts;
     QString err;
     if (!fonts.loadBundled(ni::assetsDir() + "/fonts", &err)) {
@@ -31,7 +32,9 @@ int renderTemplateSheets(const QString& outDir) {
     QDir().mkpath(outDir);
     const int cols = 6, rows = 5, cell = 320, label = 22;
     for (const QString kind : {"text", "collage", "social", "album"}) {
-        const auto list = lib.query(kind);
+        auto list = lib.query(kind);
+        if (!filter.isEmpty())
+            list.erase(std::remove_if(list.begin(), list.end(), [&](const ni::Template* t) { return !t->id.contains(filter); }), list.end());
         for (int start = 0, sheetNo = 1; start < list.size(); start += cols * rows, ++sheetNo) {
             QImage sheet(cols * cell, rows * (cell + label), QImage::Format_RGB32);
             sheet.fill(QColor(225, 225, 225));
@@ -59,7 +62,8 @@ int main(int argc, char** argv) {
     QApplication::setApplicationVersion(QStringLiteral(NI_VERSION));
     const QStringList args = app.arguments();
     const int sheetIdx = args.indexOf("--render-template-sheet");
-    if (sheetIdx >= 0 && sheetIdx + 1 < args.size()) return renderTemplateSheets(args[sheetIdx + 1]);
+    if (sheetIdx >= 0 && sheetIdx + 1 < args.size())
+        return renderTemplateSheets(args[sheetIdx + 1], sheetIdx + 2 < args.size() ? args[sheetIdx + 2] : QString());
 
     ni::applyTheme(app);
     ni::FontLibrary fonts;

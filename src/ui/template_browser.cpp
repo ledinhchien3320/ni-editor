@@ -110,7 +110,7 @@ QString kindTitle(const QString& k) {
 
 QStringList TemplateBrowser::styleOrder() {
     return {QStringLiteral("Hàn Quốc"), QStringLiteral("Trung Quốc"), QStringLiteral("Việt Nam"), QStringLiteral("Tạp chí"),
-            QStringLiteral("Viết tay"), QStringLiteral("Tối giản"), QStringLiteral("Phóng sự")};
+            QStringLiteral("Viết tay"), QStringLiteral("Tối giản"), QStringLiteral("Phóng sự"), QStringLiteral("Nghi lễ")};
 }
 
 QString TemplateBrowser::thumbKey(const Template& t) {

@@ -16,7 +16,7 @@ class TestUiBrowser : public QObject {
     QTemporaryDir tmp;
     TemplateLibrary lib;
     static const QStringList& styles() {
-        static const QStringList s{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự"};
+        static const QStringList s{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự", "Nghi lễ"};
         return s;
     }
 

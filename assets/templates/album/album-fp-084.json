@@ -1,0 +1,51 @@
+{
+ "id": "album-fp-084",
+ "kind": "album",
+ "name": "Ba ảnh dọc (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "phóng sự",
+  "3 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03143,
+    0.088,
+    0.43714,
+    0.824
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53143,
+    0.088,
+    0.21679,
+    0.824
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75179,
+    0.088,
+    0.21679,
+    0.824
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 3
+}

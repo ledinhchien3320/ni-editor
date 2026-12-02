@@ -1,0 +1,121 @@
+{
+ "id": "album-fp-021",
+ "kind": "album",
+ "name": "Phóng sự 10 ảnh (25x30 ngang)",
+ "aspect": 2.4,
+ "spread": true,
+ "tags": [
+  "25x30-l",
+  "phóng sự",
+  "10 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03,
+    0.072,
+    0.44,
+    0.406
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.55,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25208,
+    0.55,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.03,
+    0.744,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25208,
+    0.744,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.072,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75208,
+    0.072,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.266,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75208,
+    0.266,
+    0.21792,
+    0.184
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.53,
+    0.522,
+    0.44,
+    0.406
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 10
+}

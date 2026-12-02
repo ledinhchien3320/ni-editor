@@ -1,0 +1,102 @@
+{
+ "id": "social-fp-007",
+ "kind": "social",
+ "name": "4:5 — bìa truyền thông",
+ "aspect": 0.8,
+ "tags": [
+  "4:5",
+  "truyền thông",
+  "phóng sự",
+  "bìa",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.04,
+    0.9,
+    0.72
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.78,
+    0.84,
+    0.08
+   ],
+   "text": "The Reception",
+   "style": {
+    "family": "Birthstone",
+    "sizeRel": 0.05759999999999997,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.8632,
+    0.84,
+    0.0288
+   ],
+   "text": "WEDDING RECEPTION",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.015999999999999993,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.8984,
+    0.84,
+    0.0256
+   ],
+   "text": "웨딩 파티",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.014399999999999993,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.955,
+    0.8,
+    0.025
+   ],
+   "text": "{{studio}}  ·  {{set}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.009,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

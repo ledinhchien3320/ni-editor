@@ -4,6 +4,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QRawFont>
+#include <QSet>
 #include <QStandardPaths>
 #include "font_library.h"
 #include "template.h"
@@ -173,7 +174,7 @@ private slots:
     void test_textDecorRebuiltForPhotoDecor() {
         // Text decor for photos: no couple names or dates, studio = NAMITALY, big brand text = GLOW HOUSE,
         // every line its own part, each template filed under one style.
-        static const QStringList styles{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự"};
+        static const QStringList styles{"Hàn Quốc", "Trung Quốc", "Việt Nam", "Tạp chí", "Viết tay", "Tối giản", "Phóng sự", "Nghi lễ"};
         QMap<QString, int> perStyle;
         int namitaly = 0, glowBiggest = 0;
         for (const Template* t : lib.query("text")) {
@@ -203,6 +204,48 @@ private slots:
         for (const QString& st : styles) QVERIFY2(perStyle[st] >= 12, qPrintable(st + " " + QString::number(perStyle[st])));
         QVERIFY2(namitaly >= 40, qPrintable(QString::number(namitaly)));
         QVERIFY2(glowBiggest >= 30, qPrintable(QString::number(glowBiggest)));
+    }
+    void test_ceremonyTypoInEnglish() {
+        // Typo per ceremony of a Vietnamese wedding day, worded in English (studio rule), CJK accents where fitting.
+        int n = 0, xi = 0;
+        QSet<QString> ceremonies;
+        const QStringList wanted{"TEA CEREMONY", "ENGAGEMENT", "WELCOMING THE BRIDE", "RECEPTION", "WEDDING CEREMONY", "FAMILY BLESSING"};
+        for (const Template* t : lib.query("text")) {
+            if (!t->tags.contains("Nghi lễ")) continue;
+            ++n;
+            for (const auto& x : t->texts) {
+                xi += x.text.contains(QChar(0x56CD));  // 囍
+                for (const QString& w : wanted) if (x.text.toUpper().contains(w)) ceremonies << w;
+            }
+        }
+        QVERIFY2(n >= 30, qPrintable(QString::number(n)));
+        QVERIFY2(xi >= 8 && xi <= n / 2, qPrintable(QString::number(xi)));  // an accent, not on everything
+        QCOMPARE(ceremonies.size(), wanted.size());
+    }
+    void test_moreReportageText() {
+        int n = 0;
+        for (const Template* t : lib.query("text")) n += t->tags.contains("Phóng sự");
+        QVERIFY2(n >= 85, qPrintable(QString::number(n)));  // 61 before the Dec 2026 fanpage update
+    }
+    void test_studioLayoutsLikeVietnameseFanpages() {
+        auto count = [&](const QString& kind, const QString& tag, std::optional<double> aspect = {}, bool spread = false) {
+            int n = 0;
+            for (const Template* t : lib.query(kind, {}, aspect))
+                n += t->tags.contains(tag) && (!aspect || kind != "album" || t->spread == spread);
+            return n;
+        };
+        QVERIFY2(count("social", "truyền thông", 2.0 / 3.0) >= 20, qPrintable(QString::number(count("social", "truyền thông", 2.0 / 3.0))));
+        QVERIFY(count("social", "truyền thông", 0.8) >= 10);
+        int dense = 0;
+        for (const Template* t : lib.query("social")) dense += t->imageCount >= 8;
+        QVERIFY2(dense >= 8, qPrintable(QString::number(dense)));
+        QVERIFY(count("collage", "contact sheet") >= 4);
+        QVERIFY(count("collage", "instax") >= 4);
+        QVERIFY(count("collage", "bento") >= 4);
+        QVERIFY2(count("album", "25x35-p", 500.0 / 350.0, true) >= 30, qPrintable(QString::number(count("album", "25x35-p", 500.0 / 350.0, true))));
+        int covers = 0;
+        for (const Template* t : lib.query("album")) covers += t->tags.contains("bìa") && !t->spread;
+        QVERIFY2(covers >= 18, qPrintable(QString::number(covers)));
     }
     void test_cjkFontsBundled() {
         QVERIFY(fonts.fonts(FontCategory::Cjk).size() >= 2);

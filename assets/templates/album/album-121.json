@@ -1,0 +1,80 @@
+{
+ "id": "album-121",
+ "kind": "album",
+ "name": "Lưới 6 ảnh (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "6 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.02857,
+    0.08,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02857,
+    0.364,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02857,
+    0.648,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52857,
+    0.08,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52857,
+    0.364,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.52857,
+    0.648,
+    0.44286,
+    0.272
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 6
+}

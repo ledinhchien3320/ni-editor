@@ -1,0 +1,70 @@
+{
+ "id": "text-fp-008",
+ "kind": "text",
+ "name": "Our Vows",
+ "aspect": 2.4,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.02,
+    0.0,
+    0.96,
+    0.5
+   ],
+   "text": "Our Vows",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.64,
+    0.8,
+    0.12
+   ],
+   "text": "THE WEDDING CEREMONY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.075,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.82,
+    0.6,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

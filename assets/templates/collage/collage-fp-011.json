@@ -1,0 +1,376 @@
+{
+ "id": "collage-fp-011",
+ "kind": "collage",
+ "name": "Instax 12 ảnh",
+ "aspect": 0.75,
+ "tags": [
+  "instax",
+  "phóng sự",
+  "12 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.11433,
+    0.08,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.411,
+    0.08,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.70767,
+    0.08,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.11433,
+    0.28437,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.411,
+    0.28437,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.70767,
+    0.28437,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.11433,
+    0.48875,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.411,
+    0.48875,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.70767,
+    0.48875,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.11433,
+    0.69312,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.411,
+    0.69312,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.70767,
+    0.69312,
+    0.178,
+    0.1335
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.11433,
+    0.2215,
+    0.178,
+    0.03337
+   ],
+   "text": "our day",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.411,
+    0.2215,
+    0.178,
+    0.03337
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.70767,
+    0.2215,
+    0.178,
+    0.03337
+   ],
+   "text": "smile",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.11433,
+    0.42588,
+    0.178,
+    0.03337
+   ],
+   "text": "cheers",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.411,
+    0.42588,
+    0.178,
+    0.03337
+   ],
+   "text": "us",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.70767,
+    0.42588,
+    0.178,
+    0.03337
+   ],
+   "text": "hello, love",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.11433,
+    0.63025,
+    0.178,
+    0.03337
+   ],
+   "text": "our day",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.411,
+    0.63025,
+    0.178,
+    0.03337
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.70767,
+    0.63025,
+    0.178,
+    0.03337
+   ],
+   "text": "smile",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.11433,
+    0.83462,
+    0.178,
+    0.03337
+   ],
+   "text": "cheers",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.411,
+    0.83462,
+    0.178,
+    0.03337
+   ],
+   "text": "us",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.70767,
+    0.83462,
+    0.178,
+    0.03337
+   ],
+   "text": "hello, love",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.02336249999999999,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.92,
+    0.8,
+    0.025
+   ],
+   "text": "{{set}}  /  {{studio}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 12
+}

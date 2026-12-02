@@ -1,0 +1,87 @@
+{
+ "id": "text-fp-014",
+ "kind": "text",
+ "name": "Family Blessing (chữ lồng)",
+ "aspect": 3.0,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.08,
+    1,
+    0.38
+   ],
+   "text": "FAMILY BLESSING",
+   "style": {
+    "family": "Fraunces",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 18
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.32,
+    0.8,
+    0.42
+   ],
+   "text": "one promise",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.72,
+    0.4,
+    0.12
+   ],
+   "text": "가족의 축복",
+   "style": {
+    "family": "Gowun Dodum",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.87,
+    0.7,
+    0.09
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

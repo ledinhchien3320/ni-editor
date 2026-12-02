@@ -1,0 +1,102 @@
+{
+ "id": "social-fp-003",
+ "kind": "social",
+ "name": "2:3 — bìa truyền thông",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "bìa",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.03333,
+    0.9,
+    0.72
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.77333,
+    0.84,
+    0.08333
+   ],
+   "text": "The Farewell",
+   "style": {
+    "family": "Dancing Script",
+    "sizeRel": 0.059999999999999984,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.86,
+    0.84,
+    0.03
+   ],
+   "text": "THE BRIDE'S FAREWELL",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.016666666666666663,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.89667,
+    0.84,
+    0.02667
+   ],
+   "text": "出嫁",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.014999999999999996,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.955,
+    0.8,
+    0.025
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.009,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

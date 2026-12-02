@@ -1,0 +1,143 @@
+{
+ "id": "collage-fp-022",
+ "kind": "collage",
+ "name": "Tạp chí phóng sự",
+ "aspect": 0.8,
+ "tags": [
+  "tạp chí",
+  "phóng sự",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.06,
+    0.2,
+    0.52,
+    0.72
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.61,
+    0.2,
+    0.33,
+    0.2336
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.61,
+    0.4432,
+    0.33,
+    0.2336
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.61,
+    0.6864,
+    0.33,
+    0.2336
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.04,
+    0.88,
+    0.09
+   ],
+   "text": "GLOW HOUSE",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.06,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 8
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.135,
+    0.6,
+    0.03
+   ],
+   "text": "THE BRIDE'S FAREWELL  ·  10:00",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.66,
+    0.13,
+    0.28,
+    0.04
+   ],
+   "text": "出嫁",
+   "style": {
+    "family": "ZCOOL XiaoWei",
+    "sizeRel": 0.016,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.94,
+    0.88,
+    0.022
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.0095,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.06,
+    0.175,
+    0.88,
+    0.004
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

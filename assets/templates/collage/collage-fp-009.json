@@ -1,0 +1,208 @@
+{
+ "id": "collage-fp-009",
+ "kind": "collage",
+ "name": "Instax 6 ảnh",
+ "aspect": 0.8,
+ "tags": [
+  "instax",
+  "phóng sự",
+  "6 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.16083,
+    0.08,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.60583,
+    0.08,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.16083,
+    0.35333,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.60583,
+    0.35333,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.16083,
+    0.62667,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.60583,
+    0.62667,
+    0.23333,
+    0.18667
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.16083,
+    0.27467,
+    0.23333,
+    0.04667
+   ],
+   "text": "our day",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.60583,
+    0.27467,
+    0.23333,
+    0.04667
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.16083,
+    0.548,
+    0.23333,
+    0.04667
+   ],
+   "text": "smile",
+   "style": {
+    "family": "Hurricane",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.60583,
+    0.548,
+    0.23333,
+    0.04667
+   ],
+   "text": "cheers",
+   "style": {
+    "family": "Corinthia",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.16083,
+    0.82133,
+    0.23333,
+    0.04667
+   ],
+   "text": "us",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.60583,
+    0.82133,
+    0.23333,
+    0.04667
+   ],
+   "text": "hello, love",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.03266666666666666,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.92,
+    0.8,
+    0.025
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

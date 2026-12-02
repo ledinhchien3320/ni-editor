@@ -1,0 +1,114 @@
+{
+ "id": "social-fp-020",
+ "kind": "social",
+ "name": "2:3 — ảnh lớn + 3 ảnh nhỏ",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0,
+    0.4,
+    1,
+    0.6
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0,
+    0.12,
+    0.328,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.336,
+    0.12,
+    0.328,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.672,
+    0.12,
+    0.328,
+    0.27467
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.06,
+    0.0144,
+    0.6,
+    0.06
+   ],
+   "text": "Our Vows",
+   "style": {
+    "family": "Great Vibes",
+    "sizeRel": 0.0384,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.06,
+    0.0744,
+    0.6,
+    0.0288
+   ],
+   "text": "THE WEDDING CEREMONY",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.0144,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.048,
+    0.34,
+    0.0288
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.0085,
+    "color": "#FF8A8A8A",
+    "align": "right",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

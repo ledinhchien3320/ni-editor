@@ -1,0 +1,50 @@
+{
+ "id": "album-108",
+ "kind": "album",
+ "name": "Ba ảnh so le (25x35 dọc)",
+ "aspect": 1.4286,
+ "spread": true,
+ "tags": [
+  "25x35-p",
+  "3 ảnh"
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [
+  {
+   "rect": [
+    0.036,
+    0.05143,
+    0.428,
+    0.51714
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.524,
+    0.03429,
+    0.202,
+    0.48143
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.536,
+    0.50143,
+    0.428,
+    0.44714
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "imageCount": 3
+}

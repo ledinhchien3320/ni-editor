@@ -1,0 +1,171 @@
+{
+ "id": "social-fp-024",
+ "kind": "social",
+ "name": "2:3 — lưới phóng sự 8 ảnh",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "lưới",
+  "8 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.02,
+    0.11333,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.504,
+    0.11333,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02,
+    0.323,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.504,
+    0.323,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02,
+    0.53267,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.504,
+    0.53267,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.02,
+    0.74233,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.504,
+    0.74233,
+    0.476,
+    0.20433
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.05,
+    0.025,
+    0.55,
+    0.05
+   ],
+   "text": "The Wedding Day",
+   "style": {
+    "family": "Playfair Display",
+    "sizeRel": 0.035,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.05,
+    0.068,
+    0.55,
+    0.022
+   ],
+   "text": "8 FRAMES  ·  NO POSING",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.011,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 45
+   }
+  },
+  {
+   "rect": [
+    0.6,
+    0.035,
+    0.35,
+    0.03
+   ],
+   "text": "19:15  ·  09:30",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.014,
+    "color": "#FFE07A2F",
+    "align": "right",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.965,
+    0.8,
+    0.022
+   ],
+   "text": "{{studio}} — {{set}}",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.0085,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 8
+}

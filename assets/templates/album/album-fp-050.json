@@ -1,0 +1,142 @@
+{
+ "id": "album-fp-050",
+ "kind": "album",
+ "name": "Phóng sự 12 ảnh (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "phóng sự",
+  "12 ảnh",
+  "lưới"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0225,
+    0.06,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25188,
+    0.06,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0225,
+    0.35667,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25188,
+    0.35667,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0225,
+    0.65333,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.25188,
+    0.65333,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5225,
+    0.06,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75187,
+    0.06,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5225,
+    0.35667,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75187,
+    0.35667,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5225,
+    0.65333,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.75187,
+    0.65333,
+    0.22563,
+    0.28667
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 12
+}

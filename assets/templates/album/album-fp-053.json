@@ -1,0 +1,84 @@
+{
+ "id": "album-fp-053",
+ "kind": "album",
+ "name": "Trang chữ + ảnh (30x40 ngang)",
+ "aspect": 2.6667,
+ "spread": true,
+ "tags": [
+  "30x40-l",
+  "phóng sự",
+  "1 ảnh",
+  "tối giản"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.55,
+    0.13333,
+    0.4,
+    0.73333
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.04375,
+    0.42,
+    0.425,
+    0.08
+   ],
+   "text": "every little thing",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.045,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.04375,
+    0.51,
+    0.425,
+    0.03
+   ],
+   "text": "WELCOMING THE BRIDE",
+   "style": {
+    "family": "Be Vietnam Pro",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.04375,
+    0.9,
+    0.425,
+    0.025
+   ],
+   "text": "© {{studio}}",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "left",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

@@ -1,0 +1,152 @@
+{
+ "id": "collage-fp-007",
+ "kind": "collage",
+ "name": "Instax 4 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "instax",
+  "phóng sự",
+  "4 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.1315,
+    0.08,
+    0.292,
+    0.292
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.5765,
+    0.08,
+    0.292,
+    0.292
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.1315,
+    0.495,
+    0.292,
+    0.292
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  },
+  {
+   "rect": [
+    0.5765,
+    0.495,
+    0.292,
+    0.292
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0,
+   "border": 0.05,
+   "borderColor": "#FFEDEDED"
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1315,
+    0.38,
+    0.292,
+    0.05
+   ],
+   "text": "our day",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5765,
+    0.38,
+    0.292,
+    0.05
+   ],
+   "text": "the vows",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1315,
+    0.795,
+    0.292,
+    0.05
+   ],
+   "text": "smile",
+   "style": {
+    "family": "Ms Madi",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.5765,
+    0.795,
+    0.292,
+    0.05
+   ],
+   "text": "cheers",
+   "style": {
+    "family": "The Nautigal",
+    "sizeRel": 0.035,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.92,
+    0.8,
+    0.025
+   ],
+   "text": "Photographed by {{studio}}",
+   "style": {
+    "family": "Josefin Sans",
+    "sizeRel": 0.01,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 4
+}

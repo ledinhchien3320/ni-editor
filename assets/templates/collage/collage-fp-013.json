@@ -1,0 +1,100 @@
+{
+ "id": "collage-fp-013",
+ "kind": "collage",
+ "name": "Bento 6 ảnh",
+ "aspect": 1.0,
+ "tags": [
+  "bento",
+  "phóng sự",
+  "6 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.04,
+    0.04,
+    0.60933,
+    0.60933
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66133,
+    0.04,
+    0.29867,
+    0.29867
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66133,
+    0.35067,
+    0.29867,
+    0.29867
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.04,
+    0.66133,
+    0.29867,
+    0.29867
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.35067,
+    0.66133,
+    0.29867,
+    0.29867
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.66133,
+    0.66133,
+    0.29867,
+    0.29867
+   ],
+   "orientation": "any",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.968,
+    0.8,
+    0.022
+   ],
+   "text": "{{studio}}  ·  {{set}}",
+   "style": {
+    "family": "Montserrat",
+    "sizeRel": 0.0095,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 6
+}

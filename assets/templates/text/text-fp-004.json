@@ -1,0 +1,70 @@
+{
+ "id": "text-fp-004",
+ "kind": "text",
+ "name": "Family Blessing",
+ "aspect": 2.4,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.02,
+    0.0,
+    0.96,
+    0.5
+   ],
+   "text": "Family Blessing",
+   "style": {
+    "family": "Pinyon Script",
+    "sizeRel": 0.36,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.64,
+    0.8,
+    0.12
+   ],
+   "text": "FAMILY BLESSING",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.075,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.82,
+    0.6,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "Cormorant Garamond",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

@@ -1,0 +1,86 @@
+{
+ "id": "text-fp-005",
+ "kind": "text",
+ "name": "Wedding Ceremony · 囍",
+ "aspect": 2.4,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.4,
+    0.0,
+    0.2,
+    0.2
+   ],
+   "text": "囍",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.17,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.02,
+    0.2,
+    0.96,
+    0.42
+   ],
+   "text": "Wedding Ceremony",
+   "style": {
+    "family": "Imperial Script",
+    "sizeRel": 0.26,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.64,
+    0.8,
+    0.12
+   ],
+   "text": "THE WEDDING CEREMONY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.075,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 55
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.82,
+    0.6,
+    0.1
+   ],
+   "text": "NAMITALY STUDIO",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.06,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 40
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

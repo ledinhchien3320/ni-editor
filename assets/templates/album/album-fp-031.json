@@ -1,0 +1,82 @@
+{
+ "id": "album-fp-031",
+ "kind": "album",
+ "name": "Bìa · Chữ trên nền trắng (30x40 dọc)",
+ "aspect": 0.75,
+ "spread": false,
+ "tags": [
+  "30x40-p",
+  "bìa"
+ ],
+ "slots": [],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.36,
+    0.8,
+    0.08
+   ],
+   "text": "THE WEDDING",
+   "style": {
+    "family": "Libre Bodoni",
+    "sizeRel": 0.05,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 30
+   }
+  },
+  {
+   "rect": [
+    0.2,
+    0.43,
+    0.6,
+    0.1
+   ],
+   "text": "of us",
+   "style": {
+    "family": "WindSong",
+    "sizeRel": 0.07,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.58,
+    0.8,
+    0.025
+   ],
+   "text": "GLOW HOUSE  ·  NAMITALY",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.012,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [
+  {
+   "svg": "line-01",
+   "rect": [
+    0.45,
+    0.55,
+    0.1,
+    0.004
+   ],
+   "tint": "#FFC8C8C8",
+   "rotation": 0
+  }
+ ],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 0
+}

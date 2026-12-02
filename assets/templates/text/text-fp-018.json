@@ -1,0 +1,87 @@
+{
+ "id": "text-fp-018",
+ "kind": "text",
+ "name": "The Wedding Ceremony (chữ lồng)",
+ "aspect": 3.0,
+ "tags": [
+  "Nghi lễ",
+  "lễ cưới"
+ ],
+ "texts": [
+  {
+   "rect": [
+    0,
+    0.08,
+    1,
+    0.38
+   ],
+   "text": "WEDDING CEREMONY",
+   "style": {
+    "family": "Prata",
+    "sizeRel": 0.3,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 18
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.32,
+    0.8,
+    0.42
+   ],
+   "text": "today",
+   "style": {
+    "family": "Ephesis",
+    "sizeRel": 0.34,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.3,
+    0.72,
+    0.4,
+    0.12
+   ],
+   "text": "囍",
+   "style": {
+    "family": "Noto Serif SC",
+    "sizeRel": 0.1,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 20
+   }
+  },
+  {
+   "rect": [
+    0.15,
+    0.87,
+    0.7,
+    0.09
+   ],
+   "text": "NAMITALY  ·  GLOW HOUSE",
+   "style": {
+    "family": "Raleway",
+    "sizeRel": 0.05,
+    "color": "#FFFFFFFF",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 60
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "slots": [],
+ "imageCount": 0
+}

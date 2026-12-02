@@ -1,0 +1,74 @@
+{
+ "id": "album-fp-083",
+ "kind": "album",
+ "name": "Lệch trang (25x35 ngang)",
+ "aspect": 2.8,
+ "spread": true,
+ "tags": [
+  "25x35-l",
+  "phóng sự",
+  "2 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.03571,
+    0.55,
+    0.38571,
+    0.35
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.5,
+    0,
+    0.5,
+    1
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.03571,
+    0.42,
+    0.42857,
+    0.05
+   ],
+   "text": "Guests Arrive",
+   "style": {
+    "family": "EB Garamond",
+    "sizeRel": 0.03,
+    "color": "#FF1E1E1E",
+    "align": "left",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.03571,
+    0.48,
+    0.42857,
+    0.03
+   ],
+   "text": "18:00",
+   "style": {
+    "family": "Chakra Petch",
+    "sizeRel": 0.013,
+    "color": "#FFE07A2F",
+    "align": "left",
+    "fitToBox": true
+   }
+  }
+ ],
+ "decorations": [],
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 2
+}

@@ -230,3 +230,10 @@ Phản hồi sau khi dùng thử bản 0.1.0, đã chốt với chủ studio:
 - Xuất nhanh: In ấn, Facebook, Instagram 4:5, Story 9:16, Ảnh gốc.
 - Bảng lớp, Ctrl+K, bảng phím tắt, menu chuột phải (căn đều, phân bố, thứ tự, khóa), giữ "\" so trước/sau, F toàn màn hình.
 - Bỏ: gợi ý màu chữ theo ảnh.
+
+## 16. Cập nhật mẫu 12/2026 — tham khảo fanpage phóng sự cưới Việt Nam và Tizino Design
+
+- Khổ mới: Album 25×35 (dọc/ngang), bài "truyền thông" dọc 2:3 (1080×1620).
+- Chữ: nhóm mới "Nghi lễ" (Tea Ceremony, The Engagement, Welcoming the Bride, Family Blessing, Wedding Ceremony, The Reception…) — vẫn theo quy tắc chỉ tiếng Anh, điểm nhấn 囍 / chữ Hàn–Trung; thêm 26 mẫu phóng sự (thẻ chương có giờ, nhãn cuộn phim, masthead tài liệu).
+- Bố cục: bìa truyền thông, ảnh lớn + hàng ảnh nhỏ, lưới phóng sự 6–12 ảnh, ba dải ảnh, dòng thời gian, dải phim dọc; contact sheet, instax, bento, tạp chí phóng sự; bìa album (trang đơn + bìa trải) và 10 trải phóng sự cho mọi khổ album.
+- Mọi mẫu đều tự dựng, nền trắng, mỗi ký tự có trong font của nó (kiểm tra tự động).

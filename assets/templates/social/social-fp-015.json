@@ -1,0 +1,102 @@
+{
+ "id": "social-fp-015",
+ "kind": "social",
+ "name": "1:1 — bìa truyền thông",
+ "aspect": 1.0,
+ "tags": [
+  "1:1",
+  "truyền thông",
+  "phóng sự",
+  "bìa",
+  "1 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.05,
+    0.05,
+    0.9,
+    0.66
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.08,
+    0.73,
+    0.84,
+    0.105
+   ],
+   "text": "Happy Wedding",
+   "style": {
+    "family": "Alex Brush",
+    "sizeRel": 0.07559999999999995,
+    "color": "#FF1E1E1E",
+    "align": "center",
+    "fitToBox": true
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.8392,
+    0.84,
+    0.0378
+   ],
+   "text": "THE TEA CEREMONY",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.020999999999999987,
+    "color": "#FF3C3C3C",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 50
+   }
+  },
+  {
+   "rect": [
+    0.08,
+    0.8854,
+    0.84,
+    0.0336
+   ],
+   "text": "결혼식",
+   "style": {
+    "family": "Nanum Myeongjo",
+    "sizeRel": 0.018899999999999986,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "letterSpacingPct": 15
+   }
+  },
+  {
+   "rect": [
+    0.1,
+    0.955,
+    0.8,
+    0.025
+   ],
+   "text": "{{studio}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.009,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 1
+}

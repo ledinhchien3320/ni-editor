@@ -1,0 +1,112 @@
+{
+ "id": "social-fp-039",
+ "kind": "social",
+ "name": "2:3 — ba dải ảnh",
+ "aspect": 0.6666666666666666,
+ "tags": [
+  "2:3",
+  "truyền thông",
+  "phóng sự",
+  "dải",
+  "7 ảnh"
+ ],
+ "slots": [
+  {
+   "rect": [
+    0.0,
+    0.0,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.33533,
+    0.0,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67067,
+    0.0,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0,
+    0.3438,
+    1.0,
+    0.2634
+   ],
+   "orientation": "landscape",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.0,
+    0.6112,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.33533,
+    0.6112,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  },
+  {
+   "rect": [
+    0.67067,
+    0.6112,
+    0.32933,
+    0.3398
+   ],
+   "orientation": "portrait",
+   "cornerRadius": 0.0
+  }
+ ],
+ "texts": [
+  {
+   "rect": [
+    0.1,
+    0.975,
+    0.8,
+    0.02
+   ],
+   "text": "{{studio}}  ·  {{set}}",
+   "style": {
+    "family": "Questrial",
+    "sizeRel": 0.008,
+    "color": "#FF8A8A8A",
+    "align": "center",
+    "fitToBox": true,
+    "uppercase": true,
+    "letterSpacingPct": 45
+   }
+  }
+ ],
+ "decorations": [],
+ "spread": false,
+ "background": {
+  "kind": "color",
+  "color": "#FFFFFFFF"
+ },
+ "imageCount": 7
+}
