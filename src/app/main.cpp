@@ -15,6 +15,7 @@
 #include "canvas_view.h"
 #include <QLineEdit>
 #include "command_palette.h"
+#include "template_browser.h"
 #include <QTimer>
 
 namespace {
@@ -88,7 +89,8 @@ int main(int argc, char** argv) {
             if (!texts.isEmpty()) w.insertTextDecor(texts[texts.size() / 3]->id);
             QTimer::singleShot(2500, &w, [&w, dir] {
                 w.canvas()->zoomToFit();
-                QTimer::singleShot(400, &w, [&w, dir] {
+                if (auto* tb = w.findChild<ni::TemplateBrowser*>()) tb->setStyleFilter(QStringLiteral("Nghi lễ"));
+                QTimer::singleShot(1500, &w, [&w, dir] {
                     w.grab().save(dir + "/editor.png");
                     w.canvas()->setGridFlags(ni::CanvasView::GridThirds | ni::CanvasView::GridCenter);
                     w.showLayers();
