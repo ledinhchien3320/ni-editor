@@ -32,6 +32,18 @@
 #include "exporter.h"
 #include "face_detector.h"
 #include "page_strip.h"
+#include "photo_tray.h"
+#include "photo_tray_widget.h"
+#include "theme.h"
+#include "toast.h"
+#include "welcome_screen.h"
+#include <QButtonGroup>
+#include <QHBoxLayout>
+#include <QScrollArea>
+#include <QSplitter>
+#include <QStackedWidget>
+#include <QToolButton>
+#include <QVBoxLayout>
 #include "properties_panel.h"
 #include "template_browser.h"
 
@@ -78,6 +90,9 @@ MainWindow::~MainWindow() {
         m_model->undoStack()->disconnect(this);
         m_model->disconnect(this);
     }
+    // Background work that reads images must stop before m_prov (a member) is destroyed.
+    if (m_tray) m_tray->stopThumbnails();
+    if (m_exports) m_exports->waitForDone();
     // Clean exit: this session's autosave is no longer needed (other running sessions keep theirs).
     QFile::remove(autosavePath());
     QFile::remove(autosavePath() + ".path");
@@ -85,36 +100,66 @@ MainWindow::~MainWindow() {
 }
 
 void MainWindow::buildUi() {
+    m_exports = std::make_unique<ExportQueue>(m_prov.get(), m_fonts);
     m_canvas = new CanvasView(m_model.get(), m_prov.get(), m_fonts);
-    setCentralWidget(m_canvas);
     m_browser = new TemplateBrowser(&m_lib, m_prov.get());
-    auto* left = new QDockWidget(QStringLiteral("Mẫu thiết kế"), this);
-    left->setObjectName("templatesDock");
-    left->setWidget(m_browser);
-    left->setFeatures(QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
-    left->setMinimumWidth(360);
-    addDockWidget(Qt::LeftDockWidgetArea, left);
     m_props = new PropertiesPanel(m_model.get(), m_fonts, m_prov.get());
-    auto* right = new QDockWidget(QStringLiteral("Thuộc tính"), this);
-    right->setObjectName("propsDock");
-    right->setWidget(m_props);
-    right->setFeatures(QDockWidget::DockWidgetMovable | QDockWidget::DockWidgetFloatable);
-    addDockWidget(Qt::RightDockWidgetArea, right);
     m_strip = new PageStrip(m_model.get(), m_prov.get());
-    auto* bottom = new QDockWidget(QStringLiteral("Trang"), this);
-    bottom->setObjectName("pagesDock");
-    bottom->setWidget(m_strip);
-    bottom->setFeatures(QDockWidget::DockWidgetMovable);
-    addDockWidget(Qt::BottomDockWidgetArea, bottom);
-    m_stripDock = bottom;
-    m_zoomLabel = new QLabel;
-    statusBar()->addPermanentWidget(m_zoomLabel);
-    statusBar()->showMessage(QStringLiteral("Kéo ảnh từ thư mục vào khung · Nhấp đúp ảnh để cắt · Ctrl + kéo để đổi chỗ ảnh · Alt khi kéo để tắt hít"));
+    m_tray = new PhotoTrayWidget(m_prov.get());
+
+    m_stack = new QStackedWidget;
+    m_welcome = new WelcomeScreen;
+    m_stack->addWidget(m_welcome);
+
+    m_editor = new QWidget;
+    auto* ev = new QVBoxLayout(m_editor);
+    ev->setContentsMargins(0, 0, 0, 0);
+    ev->setSpacing(0);
+    ev->addWidget(buildTopBar());
+    auto* row = new QHBoxLayout;
+    row->setSpacing(0);
+    row->addWidget(buildRail());
+    auto* split = new QSplitter(Qt::Horizontal);
+    split->setChildrenCollapsible(false);
+    m_leftStack = new QStackedWidget;
+    m_leftStack->setObjectName("panel");
+    m_leftStack->setAttribute(Qt::WA_StyledBackground);
+    m_leftStack->addWidget(m_browser);
+    m_leftStack->setMinimumWidth(300);
+    split->addWidget(m_leftStack);
+    auto* center = new QWidget;
+    auto* cv = new QVBoxLayout(center);
+    cv->setContentsMargins(0, 0, 0, 0);
+    cv->setSpacing(0);
+    cv->addWidget(m_canvas, 1);
+    m_bottom = new QStackedWidget;
+    m_bottom->addWidget(m_tray);
+    m_bottom->addWidget(m_strip);
+    cv->addWidget(m_bottom);
+    split->addWidget(center);
+    auto* propsScroll = new QScrollArea;
+    propsScroll->setObjectName("panel");
+    propsScroll->setWidget(m_props);
+    propsScroll->setWidgetResizable(true);
+    propsScroll->setMinimumWidth(320);
+    propsScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    split->addWidget(propsScroll);
+    split->setStretchFactor(0, 0);
+    split->setStretchFactor(1, 1);
+    split->setStretchFactor(2, 0);
+    split->setSizes({380, 900, 340});
+    row->addWidget(split, 1);
+    ev->addLayout(row, 1);
+    m_stack->addWidget(m_editor);
+    setCentralWidget(m_stack);
+    m_stripDock = m_bottom;
+
+    statusBar()->showMessage(QStringLiteral("Kéo ảnh vào khay hoặc khung · Nhấp đúp ảnh để cắt · Bấm đúp vào cụm chữ để chọn từng dòng · Alt khi kéo để tắt hít"));
 
     connect(m_canvas, &CanvasView::selectionChanged, this, [this](const QStringList& ids) { m_props->setSelection(currentPage(), ids); });
     connect(m_canvas, &CanvasView::zoomChanged, this, [this](double z) {
         const double screenPxPerMm = logicalDpiX() / 25.4;
-        m_zoomLabel->setText(QStringLiteral("Thu phóng %1%").arg(qRound(z / screenPxPerMm * 100)));
+        m_zoomLabel->setText(QStringLiteral("%1%").arg(qRound(z / screenPxPerMm * 100)));
     });
     connect(m_canvas, &CanvasView::templateDropped, this, [this](const QString& id, QPointF pos) { insertTextDecor(id, pos); });
     connect(m_strip, &PageStrip::pageSelected, this, &MainWindow::setPage);
@@ -123,6 +168,236 @@ void MainWindow::buildUi() {
     connect(m_props, &PropertiesPanel::requestCropTool, this, &MainWindow::openCropTool);
     connect(m_props, &PropertiesPanel::requestReplaceImage, this, &MainWindow::replaceImage);
     connect(m_props, &PropertiesPanel::requestBlurredBackground, this, &MainWindow::chooseBlurredBackground);
+
+    // photo tray
+    connect(m_tray, &PhotoTrayWidget::photoActivated, this, &MainWindow::openTrayPhoto);
+    connect(m_tray, &PhotoTrayWidget::saveAndNextRequested, this, &MainWindow::saveAndNext);
+    connect(m_tray, &PhotoTrayWidget::syncRequested, this, &MainWindow::syncTo);
+    connect(m_tray, &PhotoTrayWidget::photosAdded, this, [this](const QStringList& added) {
+        if (m_trayPhoto.isEmpty() && !added.isEmpty()) openTrayPhoto(added.first());
+    });
+    connect(m_tray, &PhotoTrayWidget::addRequested, this, [this] {
+        const QStringList fs = QFileDialog::getOpenFileNames(this, QStringLiteral("Thêm ảnh vào khay"), QSettings().value("lastImageDir").toString(), kImageFilter);
+        if (fs.isEmpty()) return;
+        QSettings().setValue("lastImageDir", QFileInfo(fs.first()).absolutePath());
+        m_tray->addPhotos(collectPhotos(fs));
+    });
+    connect(m_exports.get(), &ExportQueue::pendingChanged, m_tray, &PhotoTrayWidget::setPendingExports);
+    connect(m_exports.get(), &ExportQueue::finished, this, [this](const QString& photo, bool ok, const QString& err) {
+        m_tray->refreshStatus(photo);
+        if (ok) showToast(m_stack, QStringLiteral("Đã lưu %1").arg(QFileInfo(trayPaths(photo).exportFile).fileName()), ToastKind::Success);
+        else showToast(m_stack, QStringLiteral("Không xuất được %1: %2").arg(QFileInfo(photo).fileName(), err), ToastKind::Error, 6000);
+    });
+
+    // welcome screen
+    connect(m_welcome, &WelcomeScreen::photosDropped, this, [this](const QStringList& paths) {
+        const QStringList photos = collectPhotos(paths);
+        if (photos.isEmpty()) {
+            const QStringList designs = paths.filter(".nidesign");
+            if (!designs.isEmpty()) openFile(designs.first());
+            return;
+        }
+        openPhotos(photos);
+    });
+    connect(m_welcome, &WelcomeScreen::choosePhotosRequested, this, [this] {
+        const QStringList fs = QFileDialog::getOpenFileNames(this, QStringLiteral("Chọn ảnh để decor"), QSettings().value("lastImageDir").toString(), kImageFilter);
+        if (fs.isEmpty()) return;
+        QSettings().setValue("lastImageDir", QFileInfo(fs.first()).absolutePath());
+        openPhotos(collectPhotos(fs));
+    });
+    connect(m_welcome, &WelcomeScreen::chooseFolderRequested, this, [this] {
+        const QString dir = QFileDialog::getExistingDirectory(this, QStringLiteral("Chọn thư mục ảnh"), QSettings().value("lastImageDir").toString());
+        if (dir.isEmpty()) return;
+        QSettings().setValue("lastImageDir", dir);
+        openPhotos(collectPhotos({dir}));
+    });
+    connect(m_welcome, &WelcomeScreen::newDesignRequested, this, [this](const QString& k) { newDocument(k); });
+    connect(m_welcome, &WelcomeScreen::openFileRequested, this, [this](const QString& f) {
+        if (!f.isEmpty()) {
+            openFile(f);
+            return;
+        }
+        const QString pick = QFileDialog::getOpenFileName(this, QStringLiteral("Mở thiết kế"), QSettings().value("lastDir").toString(), QStringLiteral("Thiết kế NI Editor (*.nidesign)"));
+        if (!pick.isEmpty()) openFile(pick);
+    });
+    m_stack->setCurrentWidget(m_welcome);
+}
+
+QWidget* MainWindow::buildTopBar() {
+    auto* bar = new QWidget;
+    bar->setObjectName("topbar");
+    bar->setAttribute(Qt::WA_StyledBackground);
+    bar->setFixedHeight(48);
+    auto* l = new QHBoxLayout(bar);
+    l->setContentsMargins(10, 4, 10, 4);
+    l->setSpacing(4);
+    auto tool = [&](const QString& icon, const QString& tip, auto fn) {
+        auto* b = new QToolButton;
+        b->setIcon(nicon(icon));
+        b->setIconSize(QSize(18, 18));
+        b->setToolTip(tip);
+        connect(b, &QToolButton::clicked, this, fn);
+        l->addWidget(b);
+        return b;
+    };
+    auto* home = tool("layout-template", QStringLiteral("Màn hình chào"), [this] { if (maybeSave()) showWelcome(); });
+    home->setObjectName("homeButton");
+    m_docTitle = new QLabel;
+    m_docTitle->setObjectName("title");
+    m_saveState = new QLabel;
+    m_saveState->setObjectName("muted");
+    l->addSpacing(6);
+    l->addWidget(m_docTitle);
+    l->addSpacing(8);
+    l->addWidget(m_saveState);
+    l->addStretch();
+    tool("undo-2", QStringLiteral("Hoàn tác (Ctrl+Z)"), [this] { m_model->undoStack()->undo(); });
+    tool("redo-2", QStringLiteral("Làm lại (Ctrl+Shift+Z)"), [this] { m_model->undoStack()->redo(); });
+    l->addSpacing(12);
+    tool("zoom-out", QStringLiteral("Thu nhỏ"), [this] { m_canvas->setZoom(m_canvas->zoom() / 1.25); });
+    l->addWidget(m_zoomLabel = new QLabel);
+    m_zoomLabel->setMinimumWidth(44);
+    m_zoomLabel->setAlignment(Qt::AlignCenter);
+    tool("zoom-in", QStringLiteral("Phóng to"), [this] { m_canvas->setZoom(m_canvas->zoom() * 1.25); });
+    tool("scan-eye", QStringLiteral("Vừa màn hình (Ctrl+0)"), [this] { m_canvas->zoomToFit(); });
+    l->addSpacing(12);
+    auto* save = new QPushButton(nicon("save"), QStringLiteral(" Lưu"));
+    connect(save, &QPushButton::clicked, this, [this] { if (!m_trayPhoto.isEmpty()) saveTrayDesign(); else this->save(); });
+    l->addWidget(save);
+    auto* exp = new QPushButton(nicon("download"), QStringLiteral(" Xuất"));
+    exp->setObjectName("primary");
+    exp->setObjectName("primary");
+    connect(exp, &QPushButton::clicked, this, [this] { exportFile(); });
+    l->addWidget(exp);
+    return bar;
+}
+
+QWidget* MainWindow::buildRail() {
+    auto* rail = new QWidget;
+    rail->setObjectName("rail");
+    rail->setAttribute(Qt::WA_StyledBackground);
+    rail->setFixedWidth(76);
+    auto* l = new QVBoxLayout(rail);
+    l->setContentsMargins(0, 10, 0, 10);
+    l->setSpacing(2);
+    m_rail = new QButtonGroup(this);
+    m_rail->setExclusive(true);
+    const struct { const char* icon; QString label; } items[] = {
+        {"layout-template", QStringLiteral("Mẫu")}, {"type", QStringLiteral("Chữ")}, {"sparkles", QStringLiteral("Decor")},
+        {"star", QStringLiteral("Yêu thích")}, {"layers", QStringLiteral("Lớp")}};
+    int i = 0;
+    for (const auto& it : items) {
+        auto* b = new QToolButton;
+        b->setObjectName("railButton");
+        b->setIcon(nicon(it.icon));
+        b->setIconSize(QSize(22, 22));
+        b->setText(it.label);
+        b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+        b->setCheckable(true);
+        b->setFixedWidth(64);
+        m_rail->addButton(b, i++);
+        l->addWidget(b, 0, Qt::AlignHCenter);
+    }
+    l->addStretch();
+    m_rail->button(0)->setChecked(true);
+    connect(m_rail, &QButtonGroup::idClicked, this, &MainWindow::showLeftPanel);
+    return rail;
+}
+
+void MainWindow::showLeftPanel(int i) {
+    if (m_rail && m_rail->button(i)) m_rail->button(i)->setChecked(true);
+    m_leftStack->setCurrentWidget(m_browser);
+    const DocKind k = m_model->doc().settings.kind;
+    switch (i) {
+        case 0: m_browser->showKind(k == DocKind::Album ? "album" : k == DocKind::Social ? "social" : k == DocKind::PhotoDecor ? "text" : "collage"); break;
+        case 1: m_browser->showKind("text"); break;
+        case 2: m_browser->showKind("decor"); break;
+        case 3: m_browser->showKind("favorites"); break;
+        default: break;
+    }
+}
+
+bool MainWindow::isWelcomeVisible() const { return m_stack->currentWidget() == m_welcome; }
+
+void MainWindow::showWelcome() {
+    m_welcome->refreshRecent();
+    m_stack->setCurrentWidget(m_welcome);
+}
+
+void MainWindow::showEditor() { m_stack->setCurrentWidget(m_editor); }
+
+void MainWindow::openPhotos(const QStringList& photos) {
+    if (photos.isEmpty()) return;
+    m_tray->addPhotos(photos);
+    openTrayPhoto(photos.first());
+}
+
+void MainWindow::openTrayPhoto(const QString& photo) {
+    if (photo.isEmpty()) return;
+    if (!m_trayPhoto.isEmpty() && m_trayPhoto != photo && m_model->isDirty()) saveTrayDesign();
+    const TrayPaths p = trayPaths(photo);
+    Document d;
+    QString err;
+    if (auto loaded = QFileInfo::exists(p.designFile) ? loadDocument(p.designFile, &err) : std::nullopt) d = *loaded;
+    else d = photoDecorDocument(photo);
+    d.filePath = p.designFile;
+    m_trayPhoto = photo;
+    setDocument(d);
+    m_tray->addPhotos({photo});
+    m_tray->setCurrentPhoto(photo);
+}
+
+bool MainWindow::saveTrayDesign() {
+    if (m_trayPhoto.isEmpty()) return false;
+    const TrayPaths p = trayPaths(m_trayPhoto);
+    QDir().mkpath(p.folder);
+    Document d = m_model->doc();
+    QString err;
+    if (!saveDocument(d, p.designFile, &err)) {
+        showToast(m_stack, QStringLiteral("Không lưu được thiết kế: %1").arg(err), ToastKind::Error, 6000);
+        return false;
+    }
+    m_model->setFilePath(p.designFile);
+    m_model->markSaved();
+    m_tray->refreshStatus(m_trayPhoto);
+    updateTitle();
+    return true;
+}
+
+void MainWindow::saveAndNext() {
+    if (m_trayPhoto.isEmpty()) {
+        save();
+        return;
+    }
+    if (!saveTrayDesign()) return;
+    const QString done = m_trayPhoto;
+    m_exports->enqueue(done, m_model->doc());
+    showToast(m_stack, QStringLiteral("Đang xuất %1 (chạy nền)…").arg(QFileInfo(trayPaths(done).exportFile).fileName()));
+    const QString next = m_tray->nextAfter(done);
+    if (!next.isEmpty() && next != done) openTrayPhoto(next);
+    else showToast(m_stack, QStringLiteral("Đã decor xong tất cả ảnh trong khay"), ToastKind::Success);
+}
+
+void MainWindow::syncTo(const QStringList& photos) {
+    if (m_trayPhoto.isEmpty() || photos.isEmpty()) return;
+    saveTrayDesign();
+    const Document source = m_model->doc();
+    int n = 0;
+    for (const QString& photo : photos) {
+        if (photo == m_trayPhoto) continue;
+        const TrayPaths p = trayPaths(photo);
+        Document base;
+        QString err;
+        if (auto loaded = QFileInfo::exists(p.designFile) ? loadDocument(p.designFile, &err) : std::nullopt) base = *loaded;
+        else base = photoDecorDocument(photo);
+        Document out = syncDecor(source, base);
+        QDir().mkpath(p.folder);
+        if (!saveDocument(out, p.designFile, &err)) continue;
+        m_exports->enqueue(photo, out);
+        m_tray->refreshStatus(photo);
+        ++n;
+    }
+    showToast(m_stack, QStringLiteral("Đã đồng bộ decor cho %1 ảnh · đang xuất chạy nền").arg(n), ToastKind::Success);
 }
 
 void MainWindow::buildMenus() {
@@ -240,14 +515,14 @@ void MainWindow::buildMenus() {
         QMessageBox::information(this, QStringLiteral("Profile màn hình"), QStringLiteral("Khởi động lại NI Editor để áp dụng."));
     });
 
-    QToolBar* tb = addToolBar(QStringLiteral("Công cụ"));
-    tb->setObjectName("mainToolbar");
-    tb->setMovable(false);
-    tb->setToolButtonStyle(Qt::ToolButtonTextOnly);
-    for (QAction* a : {aNew, aOpen, aSave, aExport}) tb->addAction(a);
-    tb->addSeparator();
-    tb->addAction(aUndo);
-    tb->addAction(aRedo);
+    QAction* aNext = file->addAction(QStringLiteral("Lưu && ảnh tiếp"));
+    aNext->setShortcuts({QKeySequence(Qt::CTRL | Qt::Key_Return), QKeySequence(Qt::CTRL | Qt::Key_Enter)});
+    connect(aNext, &QAction::triggered, this, &MainWindow::saveAndNext);
+    addAction(aNext);
+    Q_UNUSED(aNew);
+    Q_UNUSED(aOpen);
+    Q_UNUSED(aSave);
+    Q_UNUSED(aExport);
 }
 
 void MainWindow::attachModel() {
@@ -255,10 +530,14 @@ void MainWindow::attachModel() {
     m_props->setModel(m_model.get());
     m_strip->setModel(m_model.get());
     connect(m_model->undoStack(), &QUndoStack::cleanChanged, this, &MainWindow::updateTitle);
-    connect(m_model.get(), &DocumentModel::documentChanged, this, [this] {
-        m_stripDock->setVisible(m_model->doc().settings.kind == DocKind::Album || m_model->doc().pages.size() > 1);
-    });
-    m_stripDock->setVisible(m_model->doc().settings.kind == DocKind::Album || m_model->doc().pages.size() > 1);
+    auto updateBottom = [this] {
+        const bool tray = m_model->doc().settings.kind == DocKind::PhotoDecor && !m_trayPhoto.isEmpty();
+        const bool pages = m_model->doc().settings.kind == DocKind::Album || m_model->doc().pages.size() > 1;
+        m_bottom->setCurrentWidget(tray ? static_cast<QWidget*>(m_tray) : m_strip);
+        m_bottom->setVisible(tray || pages);
+    };
+    connect(m_model.get(), &DocumentModel::documentChanged, this, updateBottom);
+    updateBottom();
     const QString kind = m_model->doc().settings.kind == DocKind::Album ? "album" : m_model->doc().settings.kind == DocKind::Social ? "social"
                        : m_model->doc().settings.kind == DocKind::PhotoDecor ? "text" : "collage";
     m_browser->showKind(kind);
@@ -270,9 +549,15 @@ void MainWindow::attachModel() {
 }
 
 void MainWindow::setDocument(const Document& d) {
+    if (d.settings.kind != DocKind::PhotoDecor || d.filePath.isEmpty() || !d.filePath.contains(kDecorFolderName)) m_trayPhoto.clear();
+    if (m_model) {
+        m_model->undoStack()->disconnect(this);
+        m_model->disconnect(this);
+    }
     auto old = std::move(m_model);
     m_model = std::make_unique<DocumentModel>(d);
     attachModel();
+    showEditor();
 }
 
 int MainWindow::currentPage() const { return m_canvas->page(); }
@@ -284,8 +569,24 @@ void MainWindow::setPage(int page) {
 }
 
 void MainWindow::updateTitle() {
-    const QString name = m_model->doc().filePath.isEmpty() ? QStringLiteral("Thiết kế mới") : QFileInfo(m_model->doc().filePath).completeBaseName();
+    const QString name = !m_trayPhoto.isEmpty() ? QFileInfo(m_trayPhoto).fileName()
+                         : m_model->doc().filePath.isEmpty() ? QStringLiteral("Thiết kế mới") : QFileInfo(m_model->doc().filePath).completeBaseName();
     setWindowTitle(QStringLiteral("%1%2 — NI Editor").arg(name, m_model->isDirty() ? "*" : ""));
+    if (m_docTitle) m_docTitle->setText(name);
+    if (m_saveState) m_saveState->setText(m_model->isDirty() ? QStringLiteral("● Chưa lưu") : QStringLiteral("Đã lưu"));
+}
+
+bool MainWindow::newDocument(const QString& preset) {
+    if (!maybeSave()) return false;
+    NewDocumentDialog dlg(this);
+    if (preset == "collage") dlg.selectCollage("collage-30x30");
+    else if (preset == "social") dlg.selectSocial("social-4x5");
+    else if (preset == "album-25x30") dlg.selectAlbum("25x30", true, true, 10);
+    else if (preset == "album-30x40") dlg.selectAlbum("30x40", true, true, 10);
+    else if (preset == "custom") dlg.selectCustom(QSizeF(20, 30), 300, 3, 1);
+    if (dlg.exec() != QDialog::Accepted) return false;
+    setDocument(dlg.document());
+    return true;
 }
 
 bool MainWindow::newDocument() {
@@ -311,13 +612,8 @@ bool MainWindow::openFile(const QString& path) {
         return false;
     }
     setDocument(*d);
-    QSettings s;
-    QStringList rec = s.value("recentFiles").toStringList();
-    rec.removeAll(path);
-    rec.prepend(path);
-    while (rec.size() > 10) rec.removeLast();
-    s.setValue("recentFiles", rec);
-    s.setValue("lastDir", QFileInfo(path).absolutePath());
+    addRecentFile(path);
+    QSettings().setValue("lastDir", QFileInfo(path).absolutePath());
     showRelinkIfNeeded();
     return true;
 }
@@ -355,6 +651,7 @@ bool MainWindow::saveAs() {
 
 bool MainWindow::maybeSave() {
     if (!m_model->isDirty()) return true;
+    if (!m_trayPhoto.isEmpty()) return saveTrayDesign();  // tray designs save silently, like a photo editor
     const auto r = QMessageBox::question(this, QStringLiteral("Lưu thay đổi?"), QStringLiteral("Thiết kế có thay đổi chưa lưu. Lưu trước khi tiếp tục?"),
                                          QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel);
     if (r == QMessageBox::Save) return save();

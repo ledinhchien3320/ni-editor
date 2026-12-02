@@ -205,7 +205,8 @@ ExportResult exportDocument(const Document& d, const ExportSettings& s, ImagePro
             r.error = unreadableError(failed);
             return r;
         }
-        const QString path = uniquePath(s.outputDir, expandName(s.namePattern, d, pi), ext);
+        const QString path = s.overwrite ? QDir(s.outputDir).filePath(expandName(s.namePattern, d, pi) + "." + ext)
+                                         : uniquePath(s.outputDir, expandName(s.namePattern, d, pi), ext);
         QString err;
         bool ok = false;
         if (s.format == ExportFormat::Tiff8 || s.format == ExportFormat::Tiff16) {

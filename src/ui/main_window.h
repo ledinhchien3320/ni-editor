@@ -6,14 +6,19 @@
 #include "image_source.h"
 #include "template.h"
 
+class QButtonGroup;
 class QLabel;
 class QLockFile;
+class QStackedWidget;
 class QTimer;
 
 namespace ni {
 
 class CanvasView;
+class ExportQueue;
 class PageStrip;
+class PhotoTrayWidget;
+class WelcomeScreen;
 class PropertiesPanel;
 class TemplateBrowser;
 
@@ -40,6 +45,19 @@ public:
     void applyTemplateToPage(const QString& templateId);
     void insertTextDecor(const QString& templateId, std::optional<QPointF> posMm = {});
     bool checkAutosaveRecovery();  // true if a crashed session was restored
+
+    // Photo tray workflow (decorate photos one after another; results in "Namitaly Decor" next to the originals).
+    void openPhotos(const QStringList& photos);  // adds to the tray and opens the first one
+    void openTrayPhoto(const QString& photo);
+    void saveAndNext();
+    void syncTo(const QStringList& photos);
+    PhotoTrayWidget* trayWidget() const { return m_tray; }
+    ExportQueue* exportQueue() const { return m_exports.get(); }
+    WelcomeScreen* welcomeScreen() const { return m_welcome; }
+    bool isWelcomeVisible() const;
+    void showWelcome();
+    bool newDocument(const QString& preset);  // welcome-screen cards: collage | social | album-25x30 | album-30x40 | custom
+    const TemplateLibrary& templateLibrary() const { return m_lib; }
     void autosaveNow() { autosave(); }
     QString autosavePath() const;
 
@@ -59,6 +77,11 @@ private:
     void replaceImage(const QString& id);
     void chooseBlurredBackground();
     void savePageAsTemplate();
+    bool saveTrayDesign();
+    void showEditor();
+    void showLeftPanel(int railIndex);
+    QWidget* buildTopBar();
+    QWidget* buildRail();
 
     FontLibrary* m_fonts;
     TemplateLibrary m_lib;
@@ -71,6 +94,17 @@ private:
     QWidget* m_stripDock = nullptr;
     QLabel* m_zoomLabel = nullptr;
     QTimer* m_autosave = nullptr;
+    QStackedWidget* m_stack = nullptr;
+    WelcomeScreen* m_welcome = nullptr;
+    QWidget* m_editor = nullptr;
+    QStackedWidget* m_leftStack = nullptr;
+    QStackedWidget* m_bottom = nullptr;
+    QButtonGroup* m_rail = nullptr;
+    PhotoTrayWidget* m_tray = nullptr;
+    QLabel* m_docTitle = nullptr;
+    QLabel* m_saveState = nullptr;
+    std::unique_ptr<ExportQueue> m_exports;
+    QString m_trayPhoto;  // photo being decorated from the tray (empty for ordinary designs)
     QString m_sessionId;
     std::unique_ptr<QLockFile> m_sessionLock;
 };

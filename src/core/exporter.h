@@ -22,6 +22,7 @@ struct ExportSettings {
     QString outputDir;
     QString namePattern = QStringLiteral("{name}_{page:02}");
     QList<int> pages;  // empty = all
+    bool overwrite = false;  // write exactly <outputDir>/<name>.<ext>, replacing an earlier export
 };
 
 ExportSettings defaultExportSettings(DocKind);
