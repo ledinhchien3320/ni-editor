@@ -1,5 +1,6 @@
 #include "main_window.h"
 #include "layers_panel.h"
+#include "command_palette.h"
 #include "renderer.h"
 #include <QJsonObject>
 #include <QJsonDocument>
@@ -20,6 +21,7 @@
 #include <QMessageBox>
 #include <QProgressDialog>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QMenu>
 #include <QGuiApplication>
@@ -346,6 +348,49 @@ void MainWindow::buildGridMenu() {
     m_canvas->setGridFlags(saved);
 }
 
+CommandPalette* MainWindow::buildCommandPalette() {
+    auto* pal = new CommandPalette(this);
+    auto clean = [](QString t) { return t.remove(QRegularExpression("&(?!&)")).replace("&&", "&"); };
+    std::function<void(QMenu*, const QString&)> walk = [&](QMenu* m, const QString& group) {
+        for (QAction* a : m->actions()) {
+            if (a->menu()) walk(a->menu(), group + QStringLiteral(" › ") + clean(a->text()));
+            else if (!a->isSeparator() && a->isEnabled() && !a->text().isEmpty() && a->objectName() != "paletteAction") pal->addAction(a, group);
+        }
+    };
+    for (QAction* m : menuBar()->actions())
+        if (m->menu()) walk(m->menu(), clean(m->text()));
+    if (auto* q = findChild<QToolButton*>("quickExportButton"); q && q->menu())
+        for (QAction* a : q->menu()->actions()) {
+            pal->addCommand(a->text(), QStringLiteral("Xuất nhanh"), "zap", [a] { a->trigger(); });
+        }
+    const struct { int i; const char* icon; QString name; } panels[] = {
+        {0, "layout-template", QStringLiteral("Mở bảng Mẫu bố cục")}, {1, "type", QStringLiteral("Mở bảng Chữ")},
+        {2, "sparkles", QStringLiteral("Mở bảng Decor")}, {3, "star", QStringLiteral("Mở Mẫu yêu thích")}, {4, "layers", QStringLiteral("Mở bảng Lớp")}};
+    for (const auto& p : panels) pal->addCommand(p.name, QStringLiteral("Bảng bên trái"), p.icon, [this, i = p.i] { showLeftPanel(i); });
+    pal->addCommand(QStringLiteral("Xem toàn màn hình"), QStringLiteral("Xem"), "maximize", [this] { setFocusMode(true); }, "F");
+    for (const Template* t : m_lib.query("text")) {
+        QStringList lines;
+        for (const auto& tt : t->texts) lines << tt.text.simplified();
+        pal->addCommand(QStringLiteral("Chèn chữ: ") + lines.join(QStringLiteral(" · ")).left(70), QStringLiteral("Mẫu chữ · ") + t->tags.join(", "), "type",
+                        [this, id = t->id] { insertTextDecor(id); });
+    }
+    const DocKind k = m_model->doc().settings.kind;
+    const QString layoutKind = k == DocKind::Album ? "album" : k == DocKind::Social ? "social" : k == DocKind::Collage ? "collage" : QString();
+    if (!layoutKind.isEmpty())
+        for (const Template* t : m_lib.query(layoutKind))
+            pal->addCommand(QStringLiteral("Áp bố cục: ") + t->name, QStringLiteral("%1 ảnh · ").arg(t->imageCount) + t->tags.join(", "), "layout-template",
+                            [this, id = t->id] { applyTemplateToPage(id); });
+    return pal;
+}
+
+void MainWindow::openCommandPalette() {
+    if (m_stack->currentWidget() != m_editor) return;
+    std::unique_ptr<CommandPalette> pal(buildCommandPalette());
+    const QRect g = geometry();
+    pal->move(g.center().x() - pal->width() / 2, g.top() + 90);
+    pal->exec();
+}
+
 void MainWindow::setFocusMode(bool on) {
     if (on == m_focusMode) return;
     if (on && m_stack->currentWidget() != m_editor) return;
@@ -633,6 +678,12 @@ void MainWindow::buildMenus() {
         QSettings().setValue("view/gpuCanvas", on);
         showToast(m_stack, QStringLiteral("Khởi động lại NI Editor để áp dụng."));
     });
+
+    QMenu* help = menuBar()->addMenu(QStringLiteral("&Trợ giúp"));
+    QAction* palette = act(help, QStringLiteral("Tìm lệnh / mẫu…"), QKeySequence(Qt::CTRL | Qt::Key_K), [this] { openCommandPalette(); });
+    palette->setObjectName("paletteAction");
+    QAction* keys = act(help, QStringLiteral("Bảng phím tắt"), QKeySequence(Qt::CTRL | Qt::Key_Slash), [this] { ShortcutsDialog(this).exec(); });
+    keys->setObjectName("shortcutsAction");
 
     QMenu* settings = menuBar()->addMenu(QStringLiteral("&Cài đặt"));
     act(settings, QStringLiteral("Profile màu màn hình…"), {}, [this] {

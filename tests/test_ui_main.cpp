@@ -1,4 +1,6 @@
 #include <QtTest>
+#include "command_palette.h"
+#include <QTableWidget>
 #include "layers_panel.h"
 #include <QListWidget>
 #include "photo_tray.h"
@@ -213,6 +215,25 @@ private slots:
         QCOMPARE(w.canvas()->selectedIds(), QStringList{top});
         w.canvas()->selectIds({});
         QVERIFY(panel->findChild<QListWidget*>("layerList")->selectedItems().isEmpty());
+    }
+    void test_commandPaletteListsMenusAndTemplates() {
+        MainWindow w(&fonts);
+        w.openPhotos({photos[3]});
+        std::unique_ptr<CommandPalette> pal(w.buildCommandPalette());
+        QVERIFY(pal->visibleCount() > 40);  // menu actions + text templates
+        pal->findChild<QLineEdit*>("paletteSearch")->setText(QStringLiteral("glow house"));
+        QVERIFY(pal->visibleCount() >= 1);
+        pal->findChild<QLineEdit*>("paletteSearch")->setText(QStringLiteral("xuat nhanh instagram"));
+        QCOMPARE(pal->visibleCount(), 1);
+    }
+    void test_shortcutSheetListsKeys() {
+        ShortcutsDialog dlg;
+        auto* table = dlg.findChild<QTableWidget*>("shortcutTable");
+        QVERIFY(table);
+        QVERIFY(table->rowCount() >= 18);
+        QStringList keys;
+        for (int r = 0; r < table->rowCount(); ++r) keys << table->item(r, 1)->text();
+        for (const char* k : {"Ctrl+K", "Ctrl+G", "F", "\\"}) QVERIFY2(keys.contains(QString::fromUtf8(k)) || keys.join("|").contains(QString::fromUtf8(k)), k);
     }
     void test_saveAndTitle() {
         MainWindow w(&fonts);

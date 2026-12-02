@@ -20,6 +20,7 @@ namespace ni {
 class CanvasView;
 class ExportQueue;
 class FloatingTextBar;
+class CommandPalette;
 class LayersPanel;
 class PageStrip;
 class PhotoTrayWidget;
@@ -68,6 +69,8 @@ public:
     const TemplateLibrary& templateLibrary() const { return m_lib; }
     void autosaveNow() { autosave(); }
     void showLayers() { showLeftPanel(4); }
+    CommandPalette* buildCommandPalette();  // caller owns; menus, quick export, panels and every template
+    void openCommandPalette();
     void setFocusMode(bool on);  // F: canvas only, full screen; Esc leaves
     bool isFocusMode() const { return m_focusMode; }
     void quickExport(QuickPreset);
