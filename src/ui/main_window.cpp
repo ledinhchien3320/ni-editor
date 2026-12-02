@@ -280,7 +280,7 @@ QWidget* MainWindow::buildRail() {
     auto* rail = new QWidget;
     rail->setObjectName("rail");
     rail->setAttribute(Qt::WA_StyledBackground);
-    rail->setFixedWidth(76);
+    rail->setFixedWidth(84);
     auto* l = new QVBoxLayout(rail);
     l->setContentsMargins(0, 10, 0, 10);
     l->setSpacing(2);
@@ -298,7 +298,7 @@ QWidget* MainWindow::buildRail() {
         b->setText(it.label);
         b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
         b->setCheckable(true);
-        b->setFixedWidth(64);
+        b->setFixedWidth(74);
         m_rail->addButton(b, i++);
         l->addWidget(b, 0, Qt::AlignHCenter);
     }
@@ -543,9 +543,7 @@ void MainWindow::attachModel() {
     };
     connect(m_model.get(), &DocumentModel::documentChanged, this, updateBottom);
     updateBottom();
-    const QString kind = m_model->doc().settings.kind == DocKind::Album ? "album" : m_model->doc().settings.kind == DocKind::Social ? "social"
-                       : m_model->doc().settings.kind == DocKind::PhotoDecor ? "text" : "collage";
-    m_browser->showKind(kind);
+    showLeftPanel(m_model->doc().settings.kind == DocKind::PhotoDecor ? 1 : 0);  // decor on a photo starts with text
     const QSizeF canvas = m_model->doc().canvasSizeMm();
     m_browser->setDocumentShape(canvas.width() / canvas.height(), m_model->doc().settings.spread);
     setPage(0);

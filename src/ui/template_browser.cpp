@@ -27,6 +27,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 #include <cmath>
+#include "flow_layout.h"
 #include "paths.h"
 #include "theme.h"
 
@@ -133,9 +134,7 @@ TemplateBrowser::TemplateBrowser(TemplateLibrary* lib, ImageProvider* prov, QWid
     m_search->setPlaceholderText(QStringLiteral("Tìm: hàn, poster, glow house, 3 ảnh…"));
     lay->addWidget(m_search);
     m_chips = new QWidget;
-    m_chipLay = new QHBoxLayout(m_chips);
-    m_chipLay->setContentsMargins(0, 0, 0, 0);
-    m_chipLay->setSpacing(4);
+    m_chipLay = new FlowLayout(m_chips, 5);
     lay->addWidget(m_chips);
     m_count = new QComboBox;
     m_count->addItem(QStringLiteral("Mọi số ảnh"), 0);
@@ -278,7 +277,6 @@ void TemplateBrowser::updateChips() {
                                                    {"album", QStringLiteral("Album")}, {"user", QStringLiteral("Của tôi")}};
         for (const auto& [k, label] : kinds) chip(label, m_kind == k, [this, k = k] { showKind(k); });
     }
-    m_chipLay->addStretch();
 }
 
 bool TemplateBrowser::isFavorite(const QString& id) const { return QSettings().value("favoriteTemplates").toStringList().contains(id); }

@@ -13,7 +13,7 @@ class QListWidgetItem;
 class QStackedWidget;
 class QTimer;
 class QToolButton;
-class QHBoxLayout;
+class QLayout;
 
 namespace ni {
 
@@ -60,7 +60,7 @@ private:
     QLabel* m_title;
     QLineEdit* m_search;
     QWidget* m_chips;
-    QHBoxLayout* m_chipLay;
+    QLayout* m_chipLay;
     QComboBox* m_count;
     QStackedWidget* m_stack;
     QHash<QString, QListWidget*> m_lists;
