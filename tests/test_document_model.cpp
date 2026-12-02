@@ -98,6 +98,33 @@ private slots:
         moveToIndex(m, 0, "e0", -5);  // clamped
         QCOMPARE(m.doc().pages[0].elements[0].id, QStringLiteral("e0"));
     }
+    void test_photoPoolAndUsage() {
+        DocumentModel m(docWith3());
+        addToPhotoPool(m, {"/a.jpg", "/b.jpg", "/a.jpg"});
+        QCOMPARE(m.doc().photoPool, (QStringList{"/a.jpg", "/b.jpg"}));
+        addToPhotoPool(m, {"/b.jpg", "/c.jpg"});
+        QCOMPARE(m.doc().photoPool.size(), 3);
+        const auto back = fromJson(toJson(m.doc()), nullptr);
+        QCOMPARE(back->photoPool, m.doc().photoPool);
+        m.undoStack()->undo();
+        QCOMPARE(m.doc().photoPool.size(), 2);
+        removeFromPhotoPool(m, {"/a.jpg"});
+        QCOMPARE(m.doc().photoPool, QStringList{"/b.jpg"});
+
+        Document d = docWith3();
+        for (int i = 0; i < 2; ++i) {
+            Element e;
+            e.id = newId();
+            e.kind = ElementKind::Image;
+            ImageElement im;
+            im.path = "/a.jpg";
+            e.data = im;
+            d.pages[0].elements << e;
+        }
+        const auto use = photoUsage(d);
+        QCOMPARE(use.value("/a.jpg"), 2);
+        QCOMPARE(use.value("/b.jpg"), 0);
+    }
     void test_undoRedoMove() {
         DocumentModel m(docWith3());
         QSignalSpy spy(&m, &DocumentModel::pageChanged);

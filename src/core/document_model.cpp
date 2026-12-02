@@ -350,4 +350,25 @@ void distributeElements(DocumentModel& m, int page, const QStringList& ids, Qt::
     shiftUnits(m, page, delta, QStringLiteral("Phân bố đều"));
 }
 
+void addToPhotoPool(DocumentModel& m, const QStringList& paths) {
+    QStringList add;
+    for (const QString& p : paths)
+        if (!p.isEmpty() && !m.doc().photoPool.contains(p) && !add.contains(p)) add << p;
+    if (add.isEmpty()) return;
+    m.editDocument([&](Document& d) { d.photoPool += add; }, QStringLiteral("Thêm ảnh vào kho"));
+}
+
+void removeFromPhotoPool(DocumentModel& m, const QStringList& paths) {
+    m.editDocument([&](Document& d) { for (const QString& p : paths) d.photoPool.removeAll(p); }, QStringLiteral("Bỏ ảnh khỏi kho"));
+}
+
+QHash<QString, int> photoUsage(const Document& d) {
+    QHash<QString, int> use;
+    for (const QString& p : d.photoPool) use.insert(p, 0);
+    for (const auto& page : d.pages)
+        for (const auto& e : page.elements)
+            if (auto* im = std::get_if<ImageElement>(&e.data); im && !im->path.isEmpty()) use[im->path] += 1;
+    return use;
+}
+
 }  // namespace ni

@@ -23,6 +23,7 @@ class ExportQueue;
 class FloatingTextBar;
 class CommandPalette;
 class LayersPanel;
+class LayoutSuggestionBar;
 class PageStrip;
 class PhotoTrayWidget;
 class WelcomeScreen;
@@ -129,6 +130,8 @@ private:
     PhotoTrayWidget* m_tray = nullptr;
     FloatingTextBar* m_floatBar = nullptr;
     LayersPanel* m_layers = nullptr;
+    class PhotoPoolPanel* m_pool = nullptr;
+    LayoutSuggestionBar* m_suggest = nullptr;
     QLabel* m_docTitle = nullptr;
     QLabel* m_saveState = nullptr;
     std::unique_ptr<ExportQueue> m_exports;

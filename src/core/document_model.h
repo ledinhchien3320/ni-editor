@@ -1,4 +1,5 @@
 #pragma once
+#include <QHash>
 #include <QObject>
 #include <QUndoStack>
 #include <functional>
@@ -62,6 +63,12 @@ QStringList selectionUnit(const Page&, const QString& id);
 Element scaledElement(const Element&, QPointF anchorMm, double scale);
 // Replaces each element (matched by id) with its original scaled about the anchor; one undo step per mergeKey.
 void scaleElements(DocumentModel&, int page, const QVector<Element>& originals, QPointF anchorMm, double scale, int mergeKey);
+// Album photo pool: adds keep order and skip what is already there; one undo step each.
+void addToPhotoPool(DocumentModel&, const QStringList& paths);
+void removeFromPhotoPool(DocumentModel&, const QStringList& paths);
+// How many image frames show each photo (pool photos that are not placed count 0).
+QHash<QString, int> photoUsage(const Document&);
+
 enum class AlignHow { Left, HCenter, Right, Top, VCenter, Bottom };
 // Aligns to the bounds of the selection; grouped parts move together as one unit.
 void alignElements(DocumentModel&, int page, const QStringList& ids, AlignHow);

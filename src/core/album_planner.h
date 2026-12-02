@@ -64,4 +64,8 @@ struct AlbumPlan {
 // album's size and page mode. Deterministic.
 AlbumPlan planAlbumSmart(QVector<AlbumPhoto> photos, const TemplateLibrary&, const DocSettings&, const AlbumOptions& = {});
 
+// Layouts for this page with exactly as many frames as it has photos (same kind, size and page mode), best
+// orientation match first, alternating compositions. `portraits[i]` describes the i-th photo on the page.
+QVector<const Template*> suggestLayouts(const TemplateLibrary&, const Document&, int page, const QVector<bool>& portraits, int max);
+
 }  // namespace ni

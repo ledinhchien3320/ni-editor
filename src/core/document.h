@@ -115,6 +115,7 @@ struct Document {
     QVector<Page> pages;
     CoupleInfo couple;
     LogoSettings logo;
+    QStringList photoPool;  // album: every photo brought in, placed or not ("Kho ảnh")
     QString filePath;
 
     QSizeF canvasSizeMm() const;

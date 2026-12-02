@@ -1,6 +1,8 @@
 #include "main_window.h"
 #include "auto_album_dialog.h"
 #include "layers_panel.h"
+#include "layout_suggestion_bar.h"
+#include "photo_pool_panel.h"
 #include "command_palette.h"
 #include "renderer.h"
 #include <QJsonObject>
@@ -104,6 +106,8 @@ MainWindow::~MainWindow() {
     }
     // Background work that reads images must stop before m_prov (a member) is destroyed.
     if (m_tray) m_tray->stopThumbnails();
+    if (m_suggest) m_suggest->stop();
+    if (m_pool) m_pool->stop();
     if (m_exports) m_exports->waitForDone();
     // Clean exit: this session's autosave is no longer needed (other running sessions keep theirs).
     QFile::remove(autosavePath());
@@ -143,6 +147,16 @@ void MainWindow::buildUi() {
     m_leftStack->addWidget(m_browser);
     m_layers = new LayersPanel;
     m_leftStack->addWidget(m_layers);
+    m_pool = new PhotoPoolPanel(m_prov.get());
+    m_leftStack->addWidget(m_pool);
+    connect(m_pool, &PhotoPoolPanel::addRequested, this, [this] {
+        const QStringList fs = QFileDialog::getOpenFileNames(this, QStringLiteral("Thêm ảnh vào kho"), QSettings().value("lastImageDir").toString(), kImageFilter);
+        if (fs.isEmpty()) return;
+        QSettings().setValue("lastImageDir", QFileInfo(fs.first()).absolutePath());
+        addToPhotoPool(*m_model, fs);
+    });
+    connect(m_pool, &PhotoPoolPanel::photosDropped, this, [this](const QStringList& fs) { addToPhotoPool(*m_model, fs); });
+    connect(m_pool, &PhotoPoolPanel::autoAlbumRequested, this, &MainWindow::openAutoAlbum);
     m_leftStack->setMinimumWidth(300);
     split->addWidget(m_leftStack);
     auto* center = new QWidget;
@@ -150,6 +164,14 @@ void MainWindow::buildUi() {
     cv->setContentsMargins(0, 0, 0, 0);
     cv->setSpacing(0);
     cv->addWidget(m_canvas, 1);
+    m_suggest = new LayoutSuggestionBar(&m_lib, m_prov.get());
+    connect(m_suggest, &LayoutSuggestionBar::hovered, this, &MainWindow::previewTemplate);
+    connect(m_suggest, &LayoutSuggestionBar::left, this, &MainWindow::clearTemplatePreview);
+    connect(m_suggest, &LayoutSuggestionBar::activated, this, [this](const QString& id) {
+        clearTemplatePreview();
+        applyTemplateToPage(id);
+    });
+    cv->addWidget(m_suggest);
     m_bottom = new QStackedWidget;
     m_bottom->addWidget(m_tray);
     m_bottom->addWidget(m_strip);
@@ -398,6 +420,8 @@ void MainWindow::setFocusMode(bool on) {
     m_focusMode = on;
     for (QWidget* w : {m_topBar, m_railWidget, static_cast<QWidget*>(m_leftStack), static_cast<QWidget*>(m_props), static_cast<QWidget*>(m_bottom)})
         w->setVisible(!on);
+    if (on) m_suggest->hide();
+    else m_suggest->setPage(m_model->doc(), currentPage());
     menuBar()->setVisible(!on);
     statusBar()->setVisible(!on);
     if (m_floatBar) m_floatBar->setVisible(false);
@@ -441,7 +465,7 @@ QWidget* MainWindow::buildRail() {
     m_rail->setExclusive(true);
     const struct { const char* icon; QString label; } items[] = {
         {"layout-template", QStringLiteral("Mẫu")}, {"type", QStringLiteral("Chữ")}, {"sparkles", QStringLiteral("Decor")},
-        {"star", QStringLiteral("Yêu thích")}, {"layers", QStringLiteral("Lớp")}};
+        {"star", QStringLiteral("Yêu thích")}, {"layers", QStringLiteral("Lớp")}, {"images", QStringLiteral("Kho ảnh")}};
     int i = 0;
     for (const auto& it : items) {
         auto* b = new QToolButton;
@@ -463,7 +487,7 @@ QWidget* MainWindow::buildRail() {
 
 void MainWindow::showLeftPanel(int i) {
     if (m_rail && m_rail->button(i)) m_rail->button(i)->setChecked(true);
-    m_leftStack->setCurrentWidget(i == 4 ? static_cast<QWidget*>(m_layers) : m_browser);
+    m_leftStack->setCurrentWidget(i == 4 ? static_cast<QWidget*>(m_layers) : i == 5 ? static_cast<QWidget*>(m_pool) : m_browser);
     const DocKind k = m_model->doc().settings.kind;
     switch (i) {
         case 0: m_browser->showKind(k == DocKind::Album ? "album" : k == DocKind::Social ? "social" : k == DocKind::PhotoDecor ? "text" : "collage"); break;
@@ -717,6 +741,16 @@ void MainWindow::attachModel() {
     };
     connect(m_model.get(), &DocumentModel::documentChanged, this, updateBottom);
     updateBottom();
+    const bool album = m_model->doc().settings.kind == DocKind::Album;
+    if (auto* b = m_rail->button(5)) b->setVisible(album);
+    auto refreshPool = [this] { m_pool->setDocument(m_model->doc()); };
+    connect(m_model.get(), &DocumentModel::documentChanged, this, refreshPool);
+    connect(m_model.get(), &DocumentModel::pageChanged, this, refreshPool);
+    refreshPool();
+    auto refreshSuggestions = [this] { if (!m_focusMode) m_suggest->setPage(m_model->doc(), currentPage()); };
+    connect(m_model.get(), &DocumentModel::pageChanged, this, [this, refreshSuggestions](int p) { if (p == currentPage()) refreshSuggestions(); });
+    connect(m_model.get(), &DocumentModel::documentChanged, this, refreshSuggestions);
+    refreshSuggestions();
     showLeftPanel(m_model->doc().settings.kind == DocKind::PhotoDecor ? 1 : 0);  // decor on a photo starts with text
     const QSizeF canvas = m_model->doc().canvasSizeMm();
     m_browser->setDocumentShape(canvas.width() / canvas.height(), m_model->doc().settings.spread);
@@ -741,6 +775,7 @@ int MainWindow::currentPage() const { return m_canvas->page(); }
 
 void MainWindow::setPage(int page) {
     m_canvas->setPage(page);
+    m_suggest->setPage(m_model->doc(), page);
     m_strip->setCurrentPage(page);
     m_layers->setPage(page);
     m_props->setSelection(page, {});
@@ -948,9 +983,13 @@ void MainWindow::applyAlbumPlan(const AlbumPlan& plan, bool append) {
     }
     progress.setValue(int(plan.spreads.size()));
     const int first = append ? int(m_model->doc().pages.size()) : 0;
+    QStringList used;
+    for (const auto& sp : plan.spreads) used += sp.images;
     m_model->editDocument([&](Document& d) {
         if (append) d.pages += pages;
         else d.pages = pages;
+        for (const QString& f : used)
+            if (!d.photoPool.contains(f)) d.photoPool << f;
     }, append ? QStringLiteral("Thêm tờ vào album") : QStringLiteral("Dàn album"));
     setPage(first);
     showToast(m_stack, QStringLiteral("Đã %1 %2 tờ · %3 chương").arg(append ? QStringLiteral("thêm") : QStringLiteral("dàn")).arg(pages.size()).arg(plan.chapters.size()),

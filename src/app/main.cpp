@@ -18,6 +18,9 @@
 #include "command_palette.h"
 #include "template_browser.h"
 #include <QTimer>
+#include "document_model.h"
+#include <QToolButton>
+#include <QUndoStack>
 
 namespace {
 int renderTemplateSheets(const QString& outDir, const QString& filter) {
@@ -99,6 +102,35 @@ int main(int argc, char** argv) {
         QTimer::singleShot(3500, dlg, [dlg, dir] {
             dlg->grab().save(dir + "/auto-album.png");
             QApplication::quit();
+        });
+        return app.exec();
+    }
+
+    const int edIdx = args.indexOf("--screenshot-album-editor");
+    if (edIdx >= 0 && edIdx + 1 < args.size()) {
+        // The album editor: two thirds of the photos laid out, all of them in "Kho ảnh", suggestions under the page.
+        const QString dir = args[edIdx + 1];
+        QDir().mkpath(dir);
+        ni::Document d;
+        d.settings.kind = ni::DocKind::Album;
+        d.settings.pageSizeMm = QSizeF(250, 350);
+        d.settings.spread = true;
+        d.pages << ni::Page{ni::newId(), {}, {}};
+        w.setDocument(d);
+        w.resize(1680, 1020);
+        w.show();
+        const QStringList photos = args.mid(edIdx + 2);
+        w.autoLayoutAlbum(photos.mid(0, photos.size() * 2 / 3));
+        ni::addToPhotoPool(*w.model(), photos);
+        for (auto* b : w.findChildren<QToolButton*>("railButton"))
+            if (b->text() == QStringLiteral("Kho ảnh")) b->click();
+        QTimer::singleShot(4000, &w, [&w, dir] {
+            w.canvas()->zoomToFit();
+            QTimer::singleShot(2500, &w, [&w, dir] {
+                w.grab().save(dir + "/album-editor.png");
+                w.model()->undoStack()->setClean();  // no "save changes?" on the way out
+                QApplication::quit();
+            });
         });
         return app.exec();
     }

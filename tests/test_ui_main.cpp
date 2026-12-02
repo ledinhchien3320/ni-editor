@@ -1,4 +1,5 @@
 #include <QtTest>
+#include "layout_suggestion_bar.h"
 #include "album_planner.h"
 #include "command_palette.h"
 #include <QTableWidget>
@@ -18,6 +19,7 @@
 #include "document_json.h"
 #include "font_library.h"
 #include "main_window.h"
+#include "photo_pool_panel.h"
 
 using namespace ni;
 
@@ -267,6 +269,84 @@ private slots:
         QCOMPARE(w.model()->doc().pages.size(), plan.spreads.size() * 2);
         w.model()->undoStack()->undo();
         QCOMPARE(w.model()->doc().pages.size(), plan.spreads.size());
+    }
+    void test_layoutSuggestionsUseThePagesPhotos() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.kind = DocKind::Album;
+        d.settings.pageSizeMm = QSizeF(250, 350);
+        d.settings.spread = true;
+        Page p;
+        p.id = newId();
+        d.pages << p;
+        w.setDocument(d);
+        QVector<AlbumPhoto> ph;
+        for (int i = 0; i < 4; ++i) ph << loadAlbumPhoto(photos[i]);
+        AlbumPlan plan;
+        PlannedSpread sp;
+        for (const Template* t : w.templateLibrary().query("album"))
+            if (t->imageCount == 4 && t->spread && t->tags.contains("25x35-p")) { sp.templateId = t->id; break; }
+        for (int i = 0; i < 4; ++i) sp.images << photos[i];
+        plan.spreads << sp;
+        w.applyAlbumPlan(plan, false);
+        w.show();
+        auto* bar = w.findChild<LayoutSuggestionBar*>();
+        QVERIFY(bar);
+        QTRY_VERIFY(bar->count() >= 6);
+        QVERIFY(bar->isVisible());
+        for (int i = 0; i < bar->count(); ++i) QCOMPARE(w.templateLibrary().byId(bar->idAt(i))->imageCount, 4);
+        QTRY_VERIFY_WITH_TIMEOUT(bar->renderedCount() >= 3, 10000);  // thumbnails drawn with the page's own photos
+        emit bar->hovered(bar->idAt(1));
+        QVERIFY(w.findChild<CanvasView*>()->hasPreview());
+        emit bar->left();
+        QVERIFY(!w.findChild<CanvasView*>()->hasPreview());
+        const QString pick = bar->idAt(2);
+        emit bar->activated(pick);
+        QStringList placed;
+        for (const auto& e : w.model()->doc().pages[0].elements)
+            if (auto* im = std::get_if<ImageElement>(&e.data); im && !im->path.isEmpty()) placed << im->path;
+        QCOMPARE(placed.size(), 4);
+        QVERIFY(w.model()->undoStack()->canUndo());
+    }
+    void test_photoPoolForAlbums() {
+        MainWindow w(&fonts);
+        Document d;
+        d.settings.kind = DocKind::Album;
+        d.settings.pageSizeMm = QSizeF(250, 350);
+        d.settings.spread = true;
+        Page p;
+        p.id = newId();
+        d.pages << p;
+        w.setDocument(d);
+        w.show();
+        auto* pool = w.findChild<PhotoPoolPanel*>();
+        QVERIFY(pool);
+        QToolButton* rail = nullptr;
+        for (auto* b : w.findChildren<QToolButton*>("railButton"))
+            if (b->text() == QStringLiteral("Kho ảnh")) rail = b;
+        QVERIFY(rail && rail->isVisible());
+        rail->click();
+        QVERIFY(pool->isVisible());
+        addToPhotoPool(*w.model(), {photos[0], photos[1], photos[2], photos[3], photos[4], photos[5]});
+        QCOMPARE(pool->visiblePhotos().size(), 6);
+        QVector<AlbumPhoto> ph;
+        for (int i = 0; i < 4; ++i) ph << loadAlbumPhoto(photos[i + 3]);  // 3 already pooled + 1 new
+        const AlbumPlan plan = planAlbumSmart(ph, w.templateLibrary(), d.settings, {});
+        w.applyAlbumPlan(plan, false);
+        QCOMPARE(w.model()->doc().photoPool.size(), 7);  // laid-out photos join the pool
+        QCOMPARE(pool->usageOf(photos[0]), 0);
+        QCOMPARE(pool->usageOf(photos[6]), 1);
+        pool->setFilter(PhotoPoolPanel::Unused);
+        QCOMPARE(pool->visiblePhotos(), (QStringList{photos[0], photos[1], photos[2]}));
+        w.model()->undoStack()->undo();
+        QCOMPARE(w.model()->doc().photoPool.size(), 6);  // layout + pool are one step
+
+        Document c;
+        c.settings.kind = DocKind::Collage;
+        c.settings.pageSizeMm = QSizeF(200, 200);
+        c.pages << p;
+        w.setDocument(c);
+        QVERIFY(!rail->isVisible());  // only albums have a pool
     }
     void test_saveAndTitle() {
         MainWindow w(&fonts);

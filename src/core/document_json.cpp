@@ -155,8 +155,11 @@ QJsonObject toJsonCtx(const Document& d, const PathCtx& ctx) {
                        {"blur", p.background.blurRadiusMm}};
         pages.append(QJsonObject{{"id", p.id}, {"background", bg}, {"elements", els}});
     }
+    QJsonArray pool;
+    for (const QString& p : d.photoPool) pool.append(pathToJson(p, ctx));
     return {{"format", "nidesign"},
             {"version", 1},
+            {"photoPool", pool},
             {"settings", settings},
             {"couple", QJsonObject{{"bride", d.couple.bride}, {"groom", d.couple.groom},
                                    {"date", d.couple.date}, {"venue", d.couple.venue},
@@ -188,6 +191,7 @@ std::optional<Document> fromJsonCtx(const QJsonObject& o, const PathCtx& ctx, QS
     auto c = o["couple"].toObject();
     d.couple = {c["bride"].toString(), c["groom"].toString(), c["date"].toString(), c["venue"].toString(),
                 c["studio"].toString(kDefaultStudio), c["set"].toString(kDefaultSet)};
+    for (const auto& v : o["photoPool"].toArray()) d.photoPool << pathFromJson(v, ctx);
     auto l = o["logo"].toObject();
     d.logo.enabled = l["enabled"].toBool();
     d.logo.path = pathFromJson(l["path"], ctx);

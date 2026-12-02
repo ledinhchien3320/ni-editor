@@ -343,4 +343,43 @@ AlbumPlan planAlbumSmart(QVector<AlbumPhoto> photos, const TemplateLibrary& lib,
     return plan;
 }
 
+QVector<const Template*> suggestLayouts(const TemplateLibrary& lib, const Document& d, int page, const QVector<bool>& portraits, int max) {
+    QVector<const Template*> out;
+    if (page < 0 || page >= d.pages.size()) return out;
+    int photos = 0;
+    for (const auto& e : d.pages[page].elements)
+        if (auto* im = std::get_if<ImageElement>(&e.data); im && !im->path.isEmpty()) ++photos;
+    if (photos == 0) return out;
+    const QString kind = d.settings.kind == DocKind::Album ? "album" : d.settings.kind == DocKind::Social ? "social" : "collage";
+    const QSizeF c = d.canvasSizeMm();
+    const double aspect = c.width() / c.height();
+    QVector<QPair<int, const Template*>> scored;
+    for (const Template* t : lib.query(kind)) {
+        if (t->imageCount != photos || t->spread != d.settings.spread || t->tags.contains("bìa")) continue;
+        if (std::abs(std::log(t->aspect / aspect)) > std::log(1.04)) continue;
+        int m = 0;
+        for (int i = 0; i < portraits.size() && i < t->frames.size(); ++i) {
+            const QString& o = t->frames[i].orientation;
+            if (o != "any" && (o == "portrait") != portraits[i]) ++m;
+        }
+        scored.push_back({m, t});
+    }
+    std::stable_sort(scored.begin(), scored.end(), [](auto a, auto b) { return a.first < b.first; });
+    QVector<const Template*> ranked;
+    for (const auto& s : scored) ranked << s.second;
+    ranked = interleaveByLayout(ranked);
+    std::stable_sort(ranked.begin(), ranked.end(), [&](const Template* a, const Template* b) {  // keep the good matches first
+        auto score = [&](const Template* t) {
+            for (const auto& s : scored) if (s.second == t) return s.first;
+            return 99;
+        };
+        return score(a) < score(b);
+    });
+    for (const Template* t : ranked) {
+        if (out.size() >= max) break;
+        out << t;
+    }
+    return out;
+}
+
 }  // namespace ni

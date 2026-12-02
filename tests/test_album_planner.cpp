@@ -166,6 +166,42 @@ private slots:
         }
         QVERIFY(lib().byId(plan.spreads.first().templateId)->tags.contains("intro"));
     }
+    void test_suggestionsMatchThePagesPhotos() {
+        Document d;
+        d.settings = album2535();
+        Page p;
+        p.id = newId();
+        for (int i = 0; i < 4; ++i) {
+            Element e;
+            e.id = newId();
+            e.kind = ElementKind::Image;
+            e.rectMm = QRectF(20 + i * 60, 20, 50, 70);
+            ImageElement im;
+            im.path = QString("/x/%1.jpg").arg(i);
+            e.data = im;
+            p.elements << e;
+        }
+        Element empty;  // an empty frame does not count
+        empty.id = newId();
+        empty.kind = ElementKind::Image;
+        empty.data = ImageElement{};
+        p.elements << empty;
+        d.pages << p;
+        const auto list = suggestLayouts(lib(), d, 0, {true, false, false, true}, 12);
+        QVERIFY(list.size() >= 8);
+        QVERIFY(list.size() <= 12);
+        QSet<QString> ids;
+        for (const Template* t : list) {
+            QCOMPARE(t->imageCount, 4);
+            QVERIFY(t->spread);
+            QVERIFY(t->tags.contains("25x35-p"));
+            QVERIFY(!t->tags.contains("bìa"));
+            ids << t->id;
+        }
+        QCOMPARE(ids.size(), list.size());
+        d.pages[0].elements.clear();
+        QVERIFY(suggestLayouts(lib(), d, 0, {}, 12).isEmpty());
+    }
     void test_deterministicAndEmpty() {
         const auto a = planAlbumSmart(weddingDay(), lib(), album2535(), {});
         const auto b = planAlbumSmart(weddingDay(), lib(), album2535(), {});
