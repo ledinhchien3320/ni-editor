@@ -1,4 +1,6 @@
 #pragma once
+#include <optional>
+#include <QVector>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -37,6 +39,16 @@ struct ExportResult {
 using ExportProgress = std::function<bool(int done, int total)>;  // return false to cancel
 
 ExportResult exportDocument(const Document&, const ExportSettings&, ImageProvider&, const FontLibrary&, ExportProgress progress);
+// "Xuất nhiều thiết kế": each .nidesign file is opened and exported with its own kind's defaults into outDir
+// ({name}_{page:02}); `format` overrides the file type for all of them. Progress counts pages over every design.
+struct DesignExport {
+    QString design;
+    bool ok = false;
+    QStringList files;
+    QString error;
+};
+QVector<DesignExport> exportDesigns(const QStringList& designs, const QString& outDir, std::optional<ExportFormat> format,
+                                    ImageProvider&, const FontLibrary&, ExportProgress progress);
 QString expandName(const QString& pattern, const Document&, int pageIndex);
 QString uniquePath(const QString& dir, const QString& base, const QString& ext);
 QColorSpace resolveColorTarget(const ExportSettings&, const Document&, int pageIndex, ImageProvider&);

@@ -3,6 +3,10 @@
 #include <QComboBox>
 #include <QDialogButtonBox>
 #include <QDir>
+#include <QUrl>
+#include <QMimeData>
+#include <QDragEnterEvent>
+#include <QDirIterator>
 #include <QDoubleSpinBox>
 #include <QFileDialog>
 #include <QFileInfo>
@@ -367,6 +371,141 @@ ExportDialog::ExportDialog(const Document& d, int current, QWidget* parent) : QD
     connect(m_format, qOverload<int>(&QComboBox::currentIndexChanged), this, &ExportDialog::updatePreview);
     connect(this, &QDialog::accepted, this, [this] { QSettings().setValue("export/dir", m_dir->text()); });
     updatePreview();
+}
+
+BatchExportDialog::BatchExportDialog(const QStringList& designs, QWidget* parent) : QDialog(parent) {
+    setWindowTitle(QStringLiteral("Xuất nhiều thiết kế"));
+    setAcceptDrops(true);
+    resize(620, 520);
+    auto* v = new QVBoxLayout(this);
+    v->setSpacing(10);
+    auto* lead = new QLabel(QStringLiteral("Mỗi thiết kế xuất toàn bộ trang theo cài đặt của loại đó (album: Adobe RGB có lề xén, mạng xã hội: sRGB). Kéo tệp .nidesign hoặc cả thư mục vào đây."));
+    lead->setWordWrap(true);
+    v->addWidget(lead);
+    m_list = new QListWidget;
+    m_list->setObjectName("batchList");
+    m_list->setSelectionMode(QAbstractItemView::ExtendedSelection);
+    v->addWidget(m_list, 1);
+    auto* row = new QHBoxLayout;
+    auto* addFiles = new QPushButton(QStringLiteral("Thêm thiết kế…"));
+    auto* addDir = new QPushButton(QStringLiteral("Thêm thư mục…"));
+    auto* remove = new QPushButton(QStringLiteral("Bỏ khỏi danh sách"));
+    remove->setObjectName("batchRemove");
+    m_count = new QLabel;
+    row->addWidget(addFiles);
+    row->addWidget(addDir);
+    row->addWidget(remove);
+    row->addStretch();
+    row->addWidget(m_count);
+    v->addLayout(row);
+    auto* f = new QFormLayout;
+    m_format = new QComboBox;
+    m_format->setObjectName("batchFormat");
+    m_format->addItem(QStringLiteral("Theo loại thiết kế (JPEG)"), -1);
+    m_format->addItem("JPEG", int(ExportFormat::Jpeg));
+    m_format->addItem("PNG", int(ExportFormat::Png));
+    m_format->addItem("TIFF 8-bit", int(ExportFormat::Tiff8));
+    m_format->addItem("TIFF 16-bit", int(ExportFormat::Tiff16));
+    m_format->addItem(QStringLiteral("PDF (in album)"), int(ExportFormat::Pdf));
+    f->addRow(QStringLiteral("Định dạng"), m_format);
+    m_dir = new QLineEdit(QSettings().value("export/dir", QStandardPaths::writableLocation(QStandardPaths::PicturesLocation)).toString());
+    m_dir->setObjectName("batchDir");
+    auto* browse = new QPushButton(QStringLiteral("Chọn thư mục…"));
+    auto* dirRow = new QHBoxLayout;
+    dirRow->addWidget(m_dir, 1);
+    dirRow->addWidget(browse);
+    f->addRow(QStringLiteral("Thư mục xuất"), dirRow);
+    v->addLayout(f);
+    auto* bb = okCancel(this, QStringLiteral("Xuất tất cả"));
+    m_start = bb->button(QDialogButtonBox::Ok);
+    m_start->setObjectName("batchStart");
+    m_start->setProperty("primary", true);
+    v->addWidget(bb);
+    connect(addFiles, &QPushButton::clicked, this, [this] {
+        addDesigns(QFileDialog::getOpenFileNames(this, QStringLiteral("Chọn thiết kế"), QSettings().value("lastDesignDir").toString(),
+                                                 QStringLiteral("Thiết kế NI Editor (*.nidesign)")));
+    });
+    connect(addDir, &QPushButton::clicked, this, [this] {
+        const QString d = QFileDialog::getExistingDirectory(this, QStringLiteral("Thư mục chứa thiết kế"), QSettings().value("lastDesignDir").toString());
+        if (!d.isEmpty()) addDesigns({d});
+    });
+    connect(remove, &QPushButton::clicked, this, [this] {
+        qDeleteAll(m_list->selectedItems());
+        refresh();
+    });
+    connect(browse, &QPushButton::clicked, this, [this] {
+        const QString dir = QFileDialog::getExistingDirectory(this, QStringLiteral("Thư mục xuất"), m_dir->text());
+        if (!dir.isEmpty()) m_dir->setText(dir);
+    });
+    connect(m_dir, &QLineEdit::textChanged, this, &BatchExportDialog::refresh);
+    connect(this, &QDialog::accepted, this, [this] { QSettings().setValue("export/dir", m_dir->text()); });
+    addDesigns(designs);
+    refresh();
+}
+
+void BatchExportDialog::addDesigns(const QStringList& paths) {
+    const QStringList have = designs();
+    QStringList add;
+    auto take = [&](const QString& p) {
+        const QString c = QFileInfo(p).absoluteFilePath();
+        if (c.endsWith(".nidesign", Qt::CaseInsensitive) && QFileInfo(c).isFile() && !have.contains(c) && !add.contains(c)) add << c;
+    };
+    for (const QString& p : paths) {
+        if (QFileInfo(p).isDir()) {
+            QDirIterator it(p, {QStringLiteral("*.nidesign")}, QDir::Files, QDirIterator::Subdirectories);
+            QStringList inside;
+            while (it.hasNext()) inside << it.next();
+            inside.sort();
+            for (const QString& f : inside) take(f);
+        } else {
+            take(p);
+        }
+    }
+    for (const QString& f : add) {
+        auto* it = new QListWidgetItem(QFileInfo(f).completeBaseName());
+        it->setData(Qt::UserRole, f);
+        it->setToolTip(f);
+        m_list->addItem(it);
+    }
+    if (!add.isEmpty()) QSettings().setValue("lastDesignDir", QFileInfo(add.last()).absolutePath());
+    refresh();
+}
+
+QStringList BatchExportDialog::designs() const {
+    QStringList out;
+    for (int i = 0; i < m_list->count(); ++i) out << m_list->item(i)->data(Qt::UserRole).toString();
+    return out;
+}
+
+std::optional<ExportFormat> BatchExportDialog::format() const {
+    const int v = m_format->currentData().toInt();
+    if (v < 0) return std::nullopt;
+    return ExportFormat(v);
+}
+
+QString BatchExportDialog::outputDir() const { return m_dir->text().trimmed(); }
+
+void BatchExportDialog::refresh() {
+    m_count->setText(QStringLiteral("%1 thiết kế").arg(m_list->count()));
+    m_start->setEnabled(m_list->count() > 0 && !outputDir().isEmpty());
+}
+
+bool BatchExportDialog::handleMime(const QMimeData* mime) {
+    if (!mime || !mime->hasUrls()) return false;
+    QStringList paths;
+    for (const QUrl& u : mime->urls())
+        if (u.isLocalFile()) paths << u.toLocalFile();
+    const int before = m_list->count();
+    addDesigns(paths);
+    return m_list->count() > before;
+}
+
+void BatchExportDialog::dragEnterEvent(QDragEnterEvent* e) {
+    if (e->mimeData()->hasUrls()) e->acceptProposedAction();
+}
+
+void BatchExportDialog::dropEvent(QDropEvent* e) {
+    if (handleMime(e->mimeData())) e->acceptProposedAction();
 }
 
 void ExportDialog::updatePreview() {

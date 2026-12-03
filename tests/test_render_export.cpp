@@ -336,6 +336,46 @@ private slots:
         QVERIFY(!r.ok);
         QVERIFY(r.files.size() <= 1);
     }
+    void test_exportManyDesigns() {
+        // two designs of different kinds, one broken file: each exports with its own kind's defaults
+        Document album = simpleDoc(QSizeF(30, 20), 3);
+        album.settings.kind = DocKind::Album;
+        album.pages.append(album.pages[0]);
+        album.pages[0].elements << imageEl(blue, QRectF(0, 0, 30, 20));
+        Document social = simpleDoc(QSizeF(20, 25));
+        social.settings.kind = DocKind::Social;
+        const QString fa = tmp.filePath("many/album-lan.nidesign"), fs = tmp.filePath("many/post-lan.nidesign");
+        QDir().mkpath(tmp.filePath("many"));
+        QString err;
+        QVERIFY(saveDocument(album, fa, &err));
+        QVERIFY(saveDocument(social, fs, &err));
+        const QString broken = tmp.filePath("many/broken.nidesign");
+        QFile b(broken);
+        QVERIFY(b.open(QIODevice::WriteOnly));
+        b.write("not json");
+        b.close();
+        ImageProvider prov(tmp.filePath("c12"));
+        QList<int> seen;
+        const auto items = exportDesigns({fa, fs, broken}, tmp.filePath("many-out"), std::nullopt, prov, fonts,
+                                         [&](int d, int t) { seen << d * 100 / std::max(1, t); return true; });
+        QCOMPARE(items.size(), 3);
+        QVERIFY(items[0].ok);
+        QCOMPARE(items[0].files.size(), 2);
+        QVERIFY(QFileInfo(items[0].files[0]).fileName().startsWith("album-lan_01"));
+        QVERIFY(items[1].ok);
+        QCOMPARE(items[1].files.size(), 1);
+        QImageReader social1(items[1].files[0]);
+        QCOMPARE(social1.read().colorSpace(), QColorSpace(QColorSpace::SRgb));  // social keeps its sRGB default
+        QVERIFY(!items[2].ok);
+        QVERIFY(!items[2].error.isEmpty());
+        QVERIFY(!seen.isEmpty() && seen.last() == 100);
+
+        const auto png = exportDesigns({fs}, tmp.filePath("many-png"), ExportFormat::Png, prov, fonts, {});
+        QVERIFY(png[0].ok && png[0].files[0].endsWith(".png"));
+        const auto stop = exportDesigns({fa, fs}, tmp.filePath("many-stop"), std::nullopt, prov, fonts, [](int, int) { return false; });
+        QVERIFY(!stop[0].ok);
+        QVERIFY(!stop[1].ok && stop[1].files.isEmpty());  // nothing after a cancel
+    }
 };
 QTEST_MAIN(TestRenderExport)
 #include "test_render_export.moc"

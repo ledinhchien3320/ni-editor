@@ -3,6 +3,8 @@
 #include "document.h"
 #include "document_model.h"
 #include "exporter.h"
+class QPushButton;
+class QMimeData;
 
 class QButtonGroup;
 class QCheckBox;
@@ -76,6 +78,31 @@ private:
     QLineEdit *m_range, *m_dir, *m_pattern;
     QLabel* m_preview;
     QString m_icc;
+};
+
+// "Xuất nhiều thiết kế": a list of .nidesign files (add files, a folder, or drop them in), one output folder,
+// and an optional file type that overrides each design's own default.
+class BatchExportDialog : public QDialog {
+    Q_OBJECT
+public:
+    explicit BatchExportDialog(const QStringList& designs, QWidget* parent = nullptr);
+    void addDesigns(const QStringList& pathsOrFolders);
+    QStringList designs() const;
+    std::optional<ExportFormat> format() const;
+    QString outputDir() const;
+    bool handleMime(const QMimeData*);
+
+protected:
+    void dragEnterEvent(QDragEnterEvent*) override;
+    void dropEvent(QDropEvent*) override;
+
+private:
+    void refresh();
+    QListWidget* m_list;
+    QComboBox* m_format;
+    QLineEdit* m_dir;
+    QLabel* m_count;
+    QPushButton* m_start;
 };
 
 class RelinkDialog : public QDialog {

@@ -49,6 +49,7 @@ public:
     bool save();
     bool saveAs();
     void exportFile();
+    void exportManyDesigns();
     void setCoupleInfo(const CoupleInfo&);
     void autoLayoutAlbum(const QStringList& imagePaths);
     void applyTemplateToPage(const QString& templateId);

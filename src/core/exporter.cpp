@@ -1,4 +1,5 @@
 #include "exporter.h"
+#include "document_json.h"
 #include <QDate>
 #include <QDir>
 #include <QFile>
@@ -54,6 +55,42 @@ ExportSettings defaultExportSettings(DocKind k) {
         s.includeBleed = false;
     }
     return s;
+}
+
+QVector<DesignExport> exportDesigns(const QStringList& designs, const QString& outDir, std::optional<ExportFormat> format,
+                                    ImageProvider& prov, const FontLibrary& fonts, ExportProgress progress) {
+    QVector<DesignExport> out;
+    QVector<std::optional<Document>> docs;
+    int total = 0;
+    for (const QString& f : designs) {
+        DesignExport item;
+        item.design = f;
+        QString err;
+        auto d = loadDocument(f, &err);
+        if (!d) item.error = err.isEmpty() ? QStringLiteral("Không mở được tệp thiết kế.") : err;
+        else total += int(d->pages.size());
+        docs << d;
+        out << item;
+    }
+    int before = 0;
+    bool cancelled = false;
+    for (int i = 0; i < out.size() && !cancelled; ++i) {
+        if (!docs[i]) continue;
+        const Document& d = *docs[i];
+        ExportSettings s = defaultExportSettings(d.settings.kind);
+        if (format) s.format = *format;
+        s.outputDir = outDir;
+        const ExportResult r = exportDocument(d, s, prov, fonts, [&](int done, int) {
+            if (progress && !progress(before + done, total)) cancelled = true;
+            return !cancelled;
+        });
+        out[i].ok = r.ok;
+        out[i].files = r.files;
+        out[i].error = r.error;
+        before += int(d.pages.size());
+    }
+    if (progress && !cancelled && total > 0) progress(total, total);
+    return out;
 }
 
 QString expandName(const QString& pattern, const Document& d, int pageIndex) {

@@ -613,6 +613,7 @@ void MainWindow::buildMenus() {
     act(file, QStringLiteral("Lưu thành…"), QKeySequence::SaveAs, [this] { saveAs(); });
     file->addSeparator();
     QAction* aExport = act(file, QStringLiteral("Xuất file…"), QKeySequence(Qt::CTRL | Qt::Key_E), [this] { exportFile(); });
+    act(file, QStringLiteral("Xuất nhiều thiết kế…"), QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_E), [this] { exportManyDesigns(); });
     act(file, QStringLiteral("Lưu trang thành mẫu…"), {}, [this] { savePageAsTemplate(); });
     file->addSeparator();
     act(file, QStringLiteral("Thoát"), QKeySequence::Quit, [this] { close(); });
@@ -1103,6 +1104,56 @@ void MainWindow::exportFile() {
     QPushButton* openDir = box.addButton(QStringLiteral("Mở thư mục"), QMessageBox::ActionRole);
     box.exec();
     if (box.clickedButton() == static_cast<QAbstractButton*>(openDir)) QDesktopServices::openUrl(QUrl::fromLocalFile(s.outputDir));
+}
+
+void MainWindow::exportManyDesigns() {
+    QStringList start;
+    const QString current = m_model->doc().filePath;
+    if (!current.isEmpty() && !m_model->isDirty() && !isWelcomeVisible()) start << current;  // the saved file is what gets exported
+    BatchExportDialog dlg(start, this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    const QStringList designs = dlg.designs();
+    const auto format = dlg.format();
+    const QString outDir = dlg.outputDir();
+    QProgressDialog progress(QStringLiteral("Đang xuất %1 thiết kế…").arg(designs.size()), QStringLiteral("Hủy"), 0, 100, this);
+    progress.setWindowModality(Qt::WindowModal);
+    progress.setMinimumDuration(0);
+    std::atomic<bool> cancel{false};
+    std::atomic<int> done{0}, total{1};
+    QVector<DesignExport> items;
+    QThread* worker = QThread::create([&] {
+        items = exportDesigns(designs, outDir, format, *m_prov, *m_fonts, [&](int d, int t) { done = d; total = std::max(1, t); return !cancel.load(); });
+    });
+    QEventLoop loop;
+    connect(worker, &QThread::finished, &loop, &QEventLoop::quit);
+    QTimer tick;
+    connect(&tick, &QTimer::timeout, this, [&] {
+        progress.setMaximum(total);
+        progress.setValue(done);
+        if (progress.wasCanceled()) cancel = true;
+    });
+    tick.start(100);
+    worker->start();
+    loop.exec();
+    worker->wait();
+    delete worker;
+    progress.close();
+    int ok = 0, files = 0;
+    QStringList failed;
+    for (const auto& it : items) {
+        if (it.ok) {
+            ++ok;
+            files += int(it.files.size());
+        } else if (!cancel || !it.error.isEmpty()) {
+            failed << QStringLiteral("• %1: %2").arg(QFileInfo(it.design).completeBaseName(), it.error.isEmpty() ? QStringLiteral("chưa xuất") : it.error);
+        }
+    }
+    QString text = QStringLiteral("Đã xuất %1/%2 thiết kế (%3 tệp) vào:\n%4").arg(ok).arg(items.size()).arg(files).arg(outDir);
+    if (!failed.isEmpty()) text += QStringLiteral("\n\nChưa xuất được:\n") + failed.join('\n');
+    QMessageBox box(failed.isEmpty() ? QMessageBox::Information : QMessageBox::Warning, QStringLiteral("Xuất nhiều thiết kế"), text, QMessageBox::Ok, this);
+    QPushButton* openDir = ok > 0 ? box.addButton(QStringLiteral("Mở thư mục"), QMessageBox::ActionRole) : nullptr;
+    box.exec();
+    if (openDir && box.clickedButton() == static_cast<QAbstractButton*>(openDir)) QDesktopServices::openUrl(QUrl::fromLocalFile(outDir));
 }
 
 QString MainWindow::autosavePath() const { return autosaveDir() + "/session-" + m_sessionId + ".nidesign"; }
