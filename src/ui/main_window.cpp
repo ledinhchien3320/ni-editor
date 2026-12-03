@@ -188,7 +188,15 @@ void MainWindow::buildUi() {
     setCentralWidget(m_stack);
     m_stripDock = m_bottom;
 
-    statusBar()->showMessage(QStringLiteral("Kéo ảnh vào khay hoặc khung · Nhấp đúp ảnh để cắt · Bấm đúp vào cụm chữ để chọn từng dòng · Alt khi kéo để tắt hít"));
+    // Editor tips only make sense in the editor; the welcome screen explains itself.
+    auto updateStatusTips = [this] {
+        if (m_stack->currentWidget() == m_editor)
+            statusBar()->showMessage(QStringLiteral("Kéo ảnh vào khay hoặc khung · Nhấp đúp ảnh để cắt · Bấm đúp vào cụm chữ để chọn từng dòng · Alt khi kéo để tắt hít"));
+        else
+            statusBar()->clearMessage();
+    };
+    connect(m_stack, &QStackedWidget::currentChanged, this, updateStatusTips);
+    updateStatusTips();
 
     connect(m_canvas, &CanvasView::selectionChanged, this, [this](const QStringList& ids) {
         m_props->setSelection(currentPage(), ids);

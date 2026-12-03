@@ -1,5 +1,7 @@
 #include "theme.h"
+#include <QAbstractButton>
 #include <QApplication>
+#include <QEvent>
 #include <QFile>
 #include <QFontDatabase>
 #include <QGuiApplication>
@@ -118,13 +120,41 @@ QStatusBar { background: @bg1; color: @muted; border-top: 1px solid @border; }
 QGroupBox { border: 1px solid @border; border-radius: 8px; margin-top: 14px; padding-top: 6px; }
 QGroupBox::title { subcontrol-origin: margin; left: 8px; color: @muted; }
 QDockWidget::title { background: @bg1; padding: 6px; }
+QToolButton:focus { border: 1px solid @accent; padding: 4px; }
+QToolButton#railButton:focus { padding: 7px; }
+QPushButton:focus { border-color: @accent; }
+QPushButton#primary:focus, QPushButton[primary="true"]:focus { border: 1px solid #FFE3C2; padding: 5px 13px; }
+QCheckBox:focus { color: @accent; }
+QSlider::handle:horizontal:focus { background: @accent; }
+QListView:focus, QListWidget:focus, QTreeView:focus, QTreeWidget:focus { border: 1px solid #4A4C53; border-radius: 8px; }
 )";
     s.replace("@bg0", hex(bg0)).replace("@bg1", hex(bg1)).replace("@bg2", hex(bg2)).replace("@border", hex(border));
     s.replace("@text", hex(text)).replace("@muted", hex(muted)).replace("@accent", hex(accent)).replace("@select", hex(select));
     return s;
 }
 
+namespace {
+// Icon-only buttons carry their meaning in the tooltip; give screen readers the same words as the button's name.
+class AccessibleNameFromTooltip : public QObject {
+public:
+    using QObject::QObject;
+    bool eventFilter(QObject* o, QEvent* e) override {
+        if (e->type() == QEvent::Polish || e->type() == QEvent::ToolTipChange) {
+            if (auto* b = qobject_cast<QAbstractButton*>(o)) {
+                const bool named = !b->accessibleName().isEmpty() && b->property("niAutoName").isNull();
+                if (!named && b->text().trimmed().isEmpty() && !b->toolTip().isEmpty()) {
+                    b->setAccessibleName(b->toolTip());
+                    b->setProperty("niAutoName", true);
+                }
+            }
+        }
+        return false;
+    }
+};
+}  // namespace
+
 void applyTheme(QApplication& app) {
+    app.installEventFilter(new AccessibleNameFromTooltip(&app));
     app.setStyle(QStyleFactory::create("Fusion"));
     QPalette p;
     p.setColor(QPalette::Window, theme::bg0);
