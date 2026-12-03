@@ -35,6 +35,7 @@ static QToolButton* card(const QString& icon, const QString& title, const QStrin
     b->setText(title + "\n" + sub);
     b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
     b->setMinimumSize(168, 112);
+    b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     b->setCursor(Qt::PointingHandCursor);
     return b;
 }
@@ -46,6 +47,7 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
         "QWidget#welcome { background: %1; }"
         "QToolButton#card { background: %2; border: 1px solid %3; border-radius: 12px; padding: 14px; font-size: 12px; text-align: left; }"
         "QToolButton#card:hover { border-color: %4; background: #26272C; }"
+        "QToolButton#card:focus { border-color: %4; }"
         "QWidget#dropZone { border: 1.5px dashed #4A4C53; border-radius: 16px; background: #1C1D21; }"
         "QWidget#dropZone[hot=\"true\"] { border-color: %4; background: #2A241D; }")
         .arg(theme::bg0.name(), theme::bg1.name(), theme::border.name(), theme::accent.name()));
@@ -54,7 +56,12 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
     outer->setContentsMargins(56, 44, 56, 44);
     outer->setSpacing(40);
 
-    auto* main = new QVBoxLayout;
+    // Two columns of capped width, centred: on a wide screen the empty space goes to the edges instead of
+    // stretching the recent-files list and its button across the window.
+    auto* mainBox = new QWidget;
+    mainBox->setMaximumWidth(780);
+    auto* main = new QVBoxLayout(mainBox);
+    main->setContentsMargins(0, 0, 0, 0);
     main->setSpacing(18);
     auto* brand = new QLabel(QStringLiteral("NI Editor"));
     brand->setObjectName("hero");
@@ -120,9 +127,14 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
     }
     main->addLayout(grid);
     main->addStretch();
-    outer->addLayout(main, 3);
+    outer->addStretch(1);
+    outer->addWidget(mainBox, 3);
 
-    auto* side = new QVBoxLayout;
+    auto* sideBox = new QWidget;
+    sideBox->setMinimumWidth(280);
+    sideBox->setMaximumWidth(380);
+    auto* side = new QVBoxLayout(sideBox);
+    side->setContentsMargins(0, 0, 0, 0);
     auto* recentTitle = new QLabel(QStringLiteral("GẦN ĐÂY"));
     recentTitle->setObjectName("sectionTitle");
     m_recent = new QListWidget;
@@ -135,7 +147,8 @@ WelcomeScreen::WelcomeScreen(QWidget* parent) : QWidget(parent) {
     side->addWidget(recentTitle);
     side->addWidget(m_recent, 1);
     side->addWidget(open);
-    outer->addLayout(side, 1);
+    outer->addWidget(sideBox, 1);
+    outer->addStretch(1);
     refreshRecent();
 }
 
